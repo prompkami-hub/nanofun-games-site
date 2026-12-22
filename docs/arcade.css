@@ -37,3 +37,21 @@ noscript .card{padding:20px;border:1px solid currentColor;border-radius:16px;mar
 
 #cabinet-dialog[data-game="signal-breaker"]{width:min(1400px,98vw);height:94dvh;max-height:100dvh;padding:10px;overflow:hidden}#cabinet-dialog[data-game="signal-breaker"] .play-area{height:calc(100% - 120px);display:block}#cabinet-dialog[data-game="signal-breaker"] #game-frame-host{width:100%;height:100%;aspect-ratio:auto;max-height:none;border-radius:14px;overflow:hidden}#cabinet-dialog[data-game="signal-breaker"] #mobile-controls,#cabinet-dialog[data-game="signal-breaker"] #touch-toggle{display:none!important}#cabinet-dialog[data-game="signal-breaker"] #fullscreen-toggle{position:static;min-height:30px;margin:0 0 6px;padding:5px 12px}#cabinet-dialog[data-game="signal-breaker"] .cabinet-bottom{margin-top:5px;font-size:10px}@media(max-width:600px){#cabinet-dialog[data-game="signal-breaker"]{width:100vw;height:100dvh;max-width:100vw;margin:0;padding:0;border:0;border-radius:0}#cabinet-dialog[data-game="signal-breaker"] .cabinet-header{padding:8px 12px;height:44px}#cabinet-dialog[data-game="signal-breaker"] .cabinet-header h2{font-size:18px}#cabinet-dialog[data-game="signal-breaker"] #cabinet-hint,#cabinet-dialog[data-game="signal-breaker"] .cabinet-bottom{display:none}#cabinet-dialog[data-game="signal-breaker"] .play-area{height:calc(100% - 44px)}#cabinet-dialog[data-game="signal-breaker"] #game-frame-host{border-radius:0}#cabinet-dialog[data-game="signal-breaker"] #fullscreen-toggle{position:absolute;right:135px;top:5px;font-size:10px}}
 .cover-signal{background:#203446}.cover-signal img{width:100%;height:100%;object-fit:cover}
+
+.cover-flight{background:#345961}.cover-flight img{image-rendering:auto;filter:none;object-position:center 53%}
+#swordflight{scroll-margin-top:75px}
+#cabinet-dialog[data-game="swordflight"]{width:min(1536px,98vw);height:96dvh;max-height:100dvh;max-width:100vw;padding:0;overflow:hidden;background:#101825}
+#cabinet-dialog[data-game="swordflight"] :is(#mobile-controls,#touch-toggle,#fullscreen-toggle,#cabinet-hint,.eyebrow){display:none!important}
+#cabinet-dialog[data-game="swordflight"] .cabinet-header{position:static;display:flex;align-items:center;gap:12px;padding:0 16px;height:46px;pointer-events:auto}
+#cabinet-dialog[data-game="swordflight"] .cabinet-header h2{font:700 18px system-ui;margin:0}
+#cabinet-dialog[data-game="swordflight"] .cabinet-header button{font-size:12px;padding:6px 10px}
+#cabinet-dialog[data-game="swordflight"] .play-area{width:100%;height:calc(100% - 82px);display:block}
+#cabinet-dialog[data-game="swordflight"] #game-frame-host{width:100%;height:100%;aspect-ratio:auto;max-height:none;border-radius:0;overflow:hidden}
+#cabinet-dialog[data-game="swordflight"] .cabinet-bottom{margin:0;align-items:center;padding:0 14px;height:36px;font-size:12px}
+@media(max-width:740px),(max-height:610px){
+ #cabinet-dialog[data-game="swordflight"]{width:100vw;height:100dvh;border:0;border-radius:0;margin:0}
+ #cabinet-dialog[data-game="swordflight"] .cabinet-header{padding:0 10px;height:38px}
+ #cabinet-dialog[data-game="swordflight"] .cabinet-header h2{font-size:15px}
+ #cabinet-dialog[data-game="swordflight"] .cabinet-bottom{display:none}
+ #cabinet-dialog[data-game="swordflight"] .play-area{height:calc(100% - 38px)}
+}

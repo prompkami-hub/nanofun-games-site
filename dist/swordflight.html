@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swordflight · Mirror Lake | NanoFun Games</title>
+<meta name="description" content="Fly on a sword above Mirror Lake. Race through 24 golden gates or take a quiet flight past waterfalls. Play in English or Chinese on desktop and mobile.">
+<link rel="canonical" href="https://nanofungames.com/swordflight.html">
+<meta property="og:title" content="Swordflight · Mirror Lake">
+<meta property="og:image" content="https://nanofungames.com/assets/swordflight.jpg">
+<meta property="og:url" content="https://nanofungames.com/swordflight.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="support.css">
+<style>
+body{background:#f7f6ed;color:#122f35}main{padding-top:24px}nav{margin-bottom:26px;gap:16px;align-items:center}nav a{color:#185852}
+nav button{margin-left:auto;color:#114644;background:none;border:1px solid #4d766d;border-radius:24px;padding:7px 16px;cursor:pointer}
+.hero{position:relative;overflow:hidden;border-radius:18px;background:#174541;color:white;isolation:isolate}
+.hero img{display:block;width:100%;min-height:325px;object-fit:cover;object-position:58% center}
+.headline{position:absolute;inset:0;display:flex;align-items:start;flex-direction:column;justify-content:center;padding:5%;background:linear-gradient(90deg,#0e3336de,transparent 53%)}
+h1{font:normal clamp(36px,6vw,62px)/1.1 Georgia,serif;margin:12px 0 26px;letter-spacing:-.05em}
+.headline span{letter-spacing:.2em;font-size:10px}a.play{background:#ffe2a1;color:#18393b;border-radius:5px;padding:10px 19px;font-weight:bold;text-decoration:none}
+section{border-top:1px solid #c8d4ca;margin-top:26px}h2{margin:22px 0 8px}p{margin:14px 0}
+@media(max-width:580px){main{padding:15px}nav{gap:10px}.hero img{min-height:220px}.headline{position:static;background:#153c3d;padding:20px}h1{margin:4px 0 16px}.play{font-size:15px}}
+</style></head>
+<body><main><nav><a href="./" class="brand">NANOFUN</a><a href="./#games">Arcade</a><a href="help.html">Help</a><button type="button" id="lang">中文</button></nav>
+<div class="hero"><img alt="A sword rider approaches a golden gate between two waterfalls" src="assets/swordflight.jpg">
+<div class="headline"><span>MIRROR LAKE / 01</span><h1>Swordflight</h1><a class="play" href="./?lang=en#swordflight">Play Swordflight →</a></div></div>
+<div id="en">
+<p>Skim the water between two waterfalls, then climb into the clouds. Choose <b>Cloud Race</b> to chase your best time through 24 gates, or <b>Free Flight</b> to explore the mountains without a finish line.</p>
+<section><h2>How to fly</h2>
+<p><b>Keyboard</b> · Steer with A and D, climb with W and dive with S. Arrow keys work too. Hold Shift to boost. Tap Q or E for a sharp turn. Hold Space as you turn, then release it when the charge builds for a burst of speed.</p>
+<p><b>Touch</b> · Drag the left stick to change direction and altitude. Hold Boost with your right thumb. Use Snap while steering for a sharp turn, or hold Drift through the curve and release on the way out.</p>
+<p>Press V for a side view, C to change camera distance, J to hide the display, M for sound, F for fullscreen and H to change graphics quality. Press Esc or P to pause. On a phone, use the pause icon.</p></section>
+<section><h2>Finding your line</h2><p>Fly through the gold gates in order. The center restores 29 Qi, the rest of the gate restores 15. Spend Qi on straights and drift out of corners. A missed gate, a crash or a manual reset with R adds three seconds in Cloud Race. Your best time stays in this browser.</p></section>
+<section><h2>Coins and compatibility</h2><p>Opening the game, choosing an outfit, pausing, resuming and resetting your position are free. Starting a flight in either mode or restarting costs one coin. Active VIP members play without spending coins. A recent browser with WebGL 2 is required.</p></section>
+</div>
+<div id="zh" lang="zh-CN" hidden>
+<p>从双瀑之间贴水掠过，再乘剑直上云巅。选「穿云竞速」依次通过 24 道剑门，挑战个人最佳成绩。选「自在御剑」就能随心探索湖谷与群山。</p>
+<section><h2>飞行操作</h2><p><b>键盘</b>　A、D 转向，W 拉升，S 俯冲，也可使用方向键。按住 Shift 加速，点按 Q 或 E 急转。转弯时按住空格漂移，蓄力后松开冲刺。</p><p><b>触屏</b>　左侧摇杆控制转向和升降，右侧长按加速。转向时点按急转，或按住漂移，在出弯时松手冲刺。</p><p>V 侧看，C 切换跟拍距离，J 隐藏界面，M 开关声音，F 全屏，H 切换画质。按 Esc、P 或点右上角暂停按钮可暂停。</p></section>
+<section><h2>穿门技巧</h2><p>依次通过金色剑门，穿心回 29 点剑气，普通通过回 15 点。直道用剑气加速，出弯靠漂移冲刺。竞速时，错过剑门、碰撞或按 R 归位，每次加罚 3 秒。个人最佳成绩保存在当前浏览器里。</p></section>
+<section><h2>能量与设备</h2><p>进入游戏、试装、暂停、继续和归位免费。两种模式每次起飞或重新开始消耗 1 枚能量，生效中的 VIP 不扣能量。请使用支持 WebGL 2 的新版浏览器。</p></section>
+</div>
+<footer><a href="help.html#billing">Help &amp; billing</a> · <a href="privacy.html">Privacy</a> · NanoFun Games</footer>
+</main>
+<script>
+let pref;
+try{pref=localStorage.getItem('nanofun.language.v1')}catch{}
+function show(cn){
+ document.documentElement.lang=cn?'zh-CN':'en';
+ document.getElementById('en').hidden=cn;document.getElementById('zh').hidden=!cn;
+ document.querySelector('h1').textContent=cn?'御剑凌云':'Swordflight';
+ document.querySelector('.headline span').textContent=cn?'镜湖春晓 / 01':'MIRROR LAKE / 01';
+ const play=document.querySelector('.play');play.textContent=cn?'进入御剑凌云 →':'Play Swordflight →';
+ play.href='./?lang='+document.documentElement.lang+'#swordflight';
+ const btn=document.getElementById('lang');btn.textContent=cn?'English':'中文';btn.onclick=()=>show(!cn);
+}
+show((new URLSearchParams(location.search).get('lang')||(pref&&pref!=='auto'?pref:navigator.language)).startsWith('zh'))
+</script></body></html>
