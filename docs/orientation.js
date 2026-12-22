@@ -6,7 +6,7 @@
     overlay.hidden = !(portrait.matches && (pending || playingDouble));
     document.getElementById('rotate-message').textContent = playingDouble
       ? '双人比赛已暂停。请横置手机，再点“暂停 / 继续”。'
-      : '双人模式需要横屏。横置后自动开赛，届时才扣 1 币。';
+      : '双人模式需要横屏。横置后请确认开局。';
   }
   function changed() {
     if (!portrait.matches && pending) { pending = false; nextCommand = 5; }

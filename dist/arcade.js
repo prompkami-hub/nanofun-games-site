@@ -4,7 +4,7 @@
   const endpoint='https://script.google.com/macros/s/AKfycbwoez3VLfp9FNF4AtlrY66bMPH99_YigtJegkjKnkok2mp7AvxHXRNBP11ry8_3jsDbJw/exec';
   const client=window.NanoFunWalletClient.createWalletClient({endpoint});
   let wallet=null,selectedGame='volleyball',toastTimer,loading=true,loginEmail='';
-  const games = {swordflight:{name:'御剑凌云',path:'swordflight/?v=ember1',hint:'方向键或 WASD 控制飞行 · Shift 加速 · 空格漂移 · Q/E 急转'},'signal-breaker':{name:'Saltline: Shuriken',path:'signal-breaker/?v=saltline1',hint:'WASD / Click throw / RMB aim / R restock / Space jump / C crouch / Hold E at seals',paid:'One coin covers all three relays and extraction. Pause and resume are free.'},'drift-coast':{name:'Drift Coast',path:'drift-coast/?v=race1',hint:'Arrows / WASD drive - Shift drift - Space nitro - Mobile auto throttle',paid:'One race includes your selected laps. Pause and resume are free.'},volleyball:{name:'皮卡丘打排球',path:'pikachu-volleyball/?v=wallet1',hint:'选择模式时扣 1 币 / 场 · 左侧 WASD＋R · 右侧方向键＋Enter',paid:'本场可玩到 15 分。'},'2048':{name:'2048',path:'2048/?v=wallet1',hint:'滑动棋盘或使用方向键 / WASD · 开始和重开扣 1 币',paid:'达到 2048 后可免费继续挑战。'},snake:{name:'贪吃蛇',path:'snake/?v=swipe2',hint:'滑动棋盘或使用方向键 / WASD · 开始和重开扣 1 币',paid:'吃果子得分，撞墙或撞到自己结束。'}};
+  const games = {swordflight:{name:'御剑凌云',path:'swordflight/?v=ember1',hint:'方向键或 WASD 控制飞行 · Shift 加速 · 空格漂移 · Q/E 急转'},'signal-breaker':{name:'Saltline: Shuriken',path:'signal-breaker/?v=saltline1',hint:'WASD / Click throw / RMB aim / R restock / Space jump / C crouch / Hold E at seals',paid:'One coin covers all three relays and extraction. Pause and resume are free.'},'drift-coast':{name:'Drift Coast',path:'drift-coast/?v=race1',hint:'Arrows / WASD drive - Shift drift - Space nitro - Mobile auto throttle',paid:'One race includes your selected laps. Pause and resume are free.'},volleyball:{name:'皮卡丘打排球',path:'pikachu-volleyball/?v=wallet1',hint:'确认开局后扣 1 币 / 场 · 左侧 WASD＋R · 右侧方向键＋Enter',paid:'本场可玩到 15 分。'},'2048':{name:'2048',path:'2048/?v=wallet1',hint:'滑动棋盘或使用方向键 / WASD · 开始和重开扣 1 币',paid:'达到 2048 后可免费继续挑战。'},snake:{name:'贪吃蛇',path:'snake/?v=swipe2',hint:'滑动棋盘或使用方向键 / WASD · 开始和重开扣 1 币',paid:'吃果子得分，撞墙或撞到自己结束。'}};
   const errors={mail_sender_not_ready:'邮件登录正在维护。已有钱包仍可继续游戏，请稍后重试。',login_required:'请用邮箱登录，恢复你的账户。',invalid_code:'验证码不正确，请重新输入。',code_expired:'验证码已过期，请重新发送。',try_later:'请求较多，请稍后再试。',insufficient_coins:'能量已用完，登录后领取每日能量。',verified_email_required:'请先验证邮箱。',previous_game_round_pending:'上次开局仍待确认，请先返回上一款游戏重试。',previous_account_round_pending:'上一账户有待确认的开局，请先恢复该账户。',checkout_not_ready:'请先登录邮箱，或稍后重试付款入口。',stripe_not_configured:'付款服务暂不可用，请稍后再试。',stripe_unavailable:'订单核验暂不可用，请稍后点击恢复购买。',order_owner_mismatch:'请登录付款时使用的同一邮箱。仍未到账时，请联系客服并提供订单号。',payment_not_verified:'付款尚未核验成功，请稍后点击恢复购买。不要重复付款。',multiple_subscriptions_need_review:'此账户已有订阅，请联系客服管理续费，避免重复订阅。',billing_coverage_incomplete:'订单仍在核对，请稍后恢复购买或联系客服。'};
   const message=e=>errors[e.message]||'连接暂时失败。请重试；开局请求会核对原编号，不会重复扣币。';
   function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
@@ -77,8 +77,10 @@
   $('wallet-button').addEventListener('click',()=>openWallet());$('claim-entry').addEventListener('click',()=>openWallet());$('game-wallet').addEventListener('click',()=>openWallet());
   ['how-button','privacy-button'].forEach(id=>$(id).addEventListener('click',()=>$('info-dialog').showModal()));
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-  $('wallet-play').addEventListener('click',()=>{$('wallet-dialog').close();if($('cabinet-dialog').open)$('cabinet-dialog').close();$('games').focus({preventScroll:true});$('games').scrollIntoView({block:'start'});});
+  $('wallet-play').addEventListener('click',()=>{$('wallet-dialog').close();if($('cabinet-dialog').open)return;if(document.body.classList.contains('nf-active'))return;$('games').focus({preventScroll:true});$('games').scrollIntoView({block:'start'});});
+  let roundStarted=false;
   function openCabinet(gameId){
+    roundStarted=false;
     selectedGame=games[gameId]?gameId:'volleyball';const game=games[selectedGame];
     const frame=document.createElement('iframe');frame.src='games/'+game.path;frame.title=game.name+' — NanoFun';frame.allow='autoplay; fullscreen';$('game-frame-host').replaceChildren(frame);
     $('cabinet-dialog').dataset.game=selectedGame;$('cabinet-title').textContent=game.name;$('cabinet-hint').textContent=game.hint.replaceAll('模拟币','能量');$('game-status').textContent='点击游戏内开始按钮，确认 1 枚能量后开局。';$('cabinet-dialog').showModal();window.NanoTouch?.enter();render();
@@ -93,6 +95,7 @@
   window.addEventListener('DOMContentLoaded',openFlight);
   window.addEventListener('hashchange',openFlight);
   $('cabinet-dialog').addEventListener('cancel',e=>{
+    if(roundStarted||gate.busy){e.preventDefault();leaveCabinet();return;}
     if(selectedGame==='swordflight'){
       e.preventDefault();
       $('game-frame-host').firstChild?.contentWindow?.postMessage('nanofun:pause',location.origin);
@@ -100,18 +103,51 @@
   });
   $('play-button').addEventListener('click',()=>openCabinet('volleyball'));$('play-2048').addEventListener('click',()=>openCabinet('2048'));$('play-snake').addEventListener('click',()=>openCabinet('snake'));$('play-drift-coast').addEventListener('click',()=>openCabinet('drift-coast'));$('play-signal-breaker').addEventListener('click',()=>openCabinet('signal-breaker'));
   $('cabinet-dialog').addEventListener('pointerdown',()=>{if(selectedGame==='volleyball')$('game-frame-host').firstChild?.contentWindow?.NanoPikaAudio?.unlock();},{capture:true,passive:true});
-  $('exit-game').addEventListener('click',()=>$('cabinet-dialog').close());$('cabinet-dialog').addEventListener('close',()=>{window.NanoTouch?.reset();$('game-frame-host').replaceChildren();});
+  async function leaveCabinet(){
+    const frame=$('game-frame-host').firstChild;
+    if(gate.busy||window.NanoRoundPrompt?.pending)return;
+    if(roundStarted){
+      window.NanoTouch?.pause();
+      frame?.contentWindow?.postMessage('nanofun:pause',location.origin);
+      if(!await window.NanoRoundPrompt?.ask({exit:true}))return;
+    }
+    if($('game-frame-host').firstChild===frame)$('cabinet-dialog').close();
+  }
+  // Mobile browsers sometimes swallow click just after a swipe inside the iframe.
+  const exitButton=$('exit-game');
+  let exitTouch=null;
+  exitButton.addEventListener('pointerdown',e=>{
+    exitTouch=e.isPrimary&&e.pointerType==='touch'?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+  });
+  exitButton.addEventListener('pointercancel',()=>{exitTouch=null;});
+  function checkExit(e){
+    if(exitTouch&&(exitTouch.id!==e.pointerId||Math.hypot(exitTouch.x-e.clientX,exitTouch.y-e.clientY)>10))exitTouch=null;
+  }
+  exitButton.addEventListener('pointermove',checkExit);
+  exitButton.addEventListener('pointerup',e=>{
+    checkExit(e);
+    if(!exitTouch)return;
+    exitTouch=null;
+    leaveCabinet();
+  });
+  exitButton.addEventListener('click',e=>{
+    if(e?.pointerType!=='touch'&&$('cabinet-dialog').open)return leaveCabinet();
+  });
+  $('cabinet-dialog').addEventListener('close',()=>{window.NanoTouch?.reset();$('game-frame-host').replaceChildren();});
   window.NanoArcade=Object.freeze({get isVip(){return !!wallet?.is_vip;},async requestMatch(single=true){
-    if(!$('cabinet-dialog').open||gate.busy)return false;
+    if(!$('cabinet-dialog').open||gate.busy||window.NanoRoundPrompt?.pending)return false;
     if(selectedGame==='volleyball'&&window.NanoOrientation&&!window.NanoOrientation.prepare(single))return false;
     const frame=$('game-frame-host').firstChild,gameId=selectedGame;
     await ready;
     if(!$('cabinet-dialog').open||$('game-frame-host').firstChild!==frame||selectedGame!==gameId)return false;
     if(!wallet){openWallet('请先恢复钱包连接或验证邮箱。');return false;}
+    const playerId=wallet.player_id;
+    const approved=await window.NanoRoundPrompt?.ask({vip:!!wallet.is_vip});
+    if(!approved||!$('cabinet-dialog').open||$('game-frame-host').firstChild!==frame||selectedGame!==gameId||wallet?.player_id!==playerId||gate.busy)return false;
     $('game-status').textContent='正在确认能量，请稍候…';
     try{
       const allowed=await gate.request({playerId:wallet.player_id,gameId,isCurrent:()=>$('cabinet-dialog').open&&$('game-frame-host').firstChild===frame&&selectedGame===gameId});
-      if(allowed){$('game-status').textContent=wallet.is_vip?'VIP 畅玩，本局不扣能量。':'已确认 1 枚能量，祝你玩得开心！';return true;}
+      if(allowed){roundStarted=true;$('game-status').textContent=wallet.is_vip?'VIP 畅玩，本局不扣能量。':'已确认 1 枚能量，祝你玩得开心！';return true;}
       return false;
     }catch(e){openWallet(message(e));return false;}
   }});

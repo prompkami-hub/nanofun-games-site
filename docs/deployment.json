@@ -1,14 +1,19 @@
 {
   "repository": "prompkami-hub/nanofun-games-site",
   "migration": "nanofun-2026-11-05",
-  "content_base_commit": "9ba8954650258708ae7f6ea90d4ccff85699ac32",
-  "release": "swordflight-ember-1",
-  "released_at": "2026-12-22T22:36:41.914Z",
+  "content_base_commit": "cb9b6b23da5109b51051b9e997ebe2a709b2013c",
+  "release": "arcade-swipe-1",
+  "released_at": "2026-12-22T23:14:49.033Z",
   "wallet_api_version": "ee-mail-relay-7",
   "game_pack": "wallet-v1.pck",
   "mail_sender_status": "actual_from_and_reply_to_verified",
   "paid_enabled": true,
   "ads_enabled": false,
   "game_source_commit": "a848817a1d90a8f5c63bc5185804da008f5045aa",
-  "games_available": 6
+  "games_available": 6,
+  "feed_locales": [
+    "en",
+    "zh-CN"
+  ],
+  "comments_version": 1
 }
