@@ -1,14 +1,14 @@
 {
   "repository": "prompkami-hub/nanofun-games-site",
   "migration": "nanofun-2026-11-05",
-  "content_base_commit": "b677167ee238b97eba876bf3f2b7e66d6fda34bd",
-  "release": "swordflight-mirror-lake-1",
-  "released_at": "2026-12-22T19:44:06.476Z",
+  "content_base_commit": "c3c47425ff6bed3511dacb2743e8ed6ae1b1b262",
+  "release": "swordflight-portrait-2",
+  "released_at": "2026-12-22T21:13:05.314Z",
   "wallet_api_version": "ee-mail-relay-7",
   "game_pack": "wallet-v1.pck",
   "mail_sender_status": "actual_from_and_reply_to_verified",
   "paid_enabled": true,
   "ads_enabled": false,
-  "game_source_commit": "01d9102a01803aaf1d0b3b480e55941cbbf3fc38",
+  "game_source_commit": "98f897d76b99c15898c6822b498c645e34fc5583",
   "games_available": 6
 }
