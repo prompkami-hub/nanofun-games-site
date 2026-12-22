@@ -101,7 +101,7 @@ section strong{font-size:2em;color:var(--gold);font-family:Georgia}
 .wardrobe button{color:#f2f6f8;border:1px solid #fbedd356;display:flex;align-items:center;justify-content:center;letter-spacing:.075em;gap:.59em;padding:.66em .86em;background:#0a192594;border-radius:3px;white-space:nowrap}
 .wardrobe button:hover,.wardrobe [aria-pressed=true]{border-color:#ffdd9e;color:#ffecbf;background:#54402ec7;box-shadow:inset 0 0 11px #ffda8a21}
 .wardrobe i{display:block;width:1em;height:1em;border:1px solid #fff6ccaa;transform:rotate(45deg);background:linear-gradient(130deg,#7acba5 50%,#fff09e 50%);border-radius:1px}
-#skyGirl i{background:linear-gradient(130deg,#1659a5 50%,#ecddbd 50%)}
+
 #zoom{color:#fff0d1}
 .modes{margin-top:1.55em}
 #twirl{position:fixed;right:4vw;bottom:5%;font-size:12px;letter-spacing:.13em;color:#ffeabf;pointer-events:none;text-shadow:0 1px 5px black}
@@ -114,7 +114,7 @@ body:not(.play) #world canvas:active{cursor:grabbing}
 @media(max-height:550px) and (min-aspect-ratio:1/1){.wardrobe{margin-top:.8em}.modes{margin-top:.55em}}
 
 #orbit[aria-pressed="true"],#follow[aria-pressed="true"]{border-color:#ffc977;color:#ffe8a9;background:#281b0fa8}@media(max-width:490px){.play nav{gap:4px}.play nav .icon{width:30px;height:30px}.play #timer{top:10.5%}}
-#mistGirl i{background:linear-gradient(130deg,#4f827a 50%,#d3e5da 50%)}
+
 .wardrobe.poses{margin-top:.65em}
 .poses button{min-width:5.1em;padding:.48em .68em;font-size:.93em}
 @media(min-aspect-ratio:1/1){main{top:49%}.wardrobe{margin-top:1.45em}.modes{margin-top:1em}}
@@ -124,7 +124,7 @@ body:not(.play) #world canvas:active{cursor:grabbing}
 #shade{background:linear-gradient(90deg,#eff9f6eb,#edfaf3b3 26%,#eff6f022 57%,transparent 74%),linear-gradient(0deg,#09203490,transparent 16%)}
 .wardrobe button,#zoom{background:#f5fbef77;color:#163e44;border-color:#16434869}
 .wardrobe button:hover,.wardrobe [aria-pressed=true],#zoom:hover{background:#17474a;color:#fff6da;border-color:#195451}
-#mistGirl i{background:linear-gradient(130deg,#57beb5 50%,#f5fcf4 50%)}
+
 #twirl{color:white}
 @media(max-aspect-ratio:1/1){#shade{background:linear-gradient(#edfcf9f0,#fff6dc99 41%,transparent 65%)}}
 
@@ -169,6 +169,39 @@ body:not(.play) #world canvas:active{cursor:grabbing}
 :lang(en) .go{gap:.67em}
 :lang(en) #brand{letter-spacing:2px}
 @media(max-height:420px) and (min-aspect-ratio:1/1){#actions{position:sticky;bottom:0;padding:5px 0;background:#102b30}#actions button{padding:.45em .67em;min-width:4em}h2{margin:0 auto}}
+body:not(.play) #shade{background:linear-gradient(90deg,rgba(5,20,30,.83),rgba(8,23,27,.57) 32%,transparent 60%),linear-gradient(0deg,#061329c9,transparent 22%)}
+body:not(.play) #home,body:not(.play) #brand,body:not(.play) h1{color:#fff3d9;text-shadow:0 2px 14px #04171c80}
+body:not(.play) #brand i,.over span{background:#ffdc98}
+#home .over,#home .verse{color:#f4d8a2;text-shadow:0 1px 5px #0b212b}
+#home .modes{border-bottom:1px solid #f5dea258}
+#home .modes button{color:#d9e3e1}
+#home .modes button.sel{color:#ffe1a3}
+#home .modes button.sel::after{background:#edcb8e}
+#home .wardrobe button,#home .wardrobe #zoom{background:#0a222c69;border:1px solid #f3e5c361;color:#e8eae1;letter-spacing:.06em;border-radius:2px;text-shadow:none}
+#home .wardrobe button[aria-pressed=true],#home .wardrobe button:hover,#home .wardrobe #zoom:hover{border-color:#ecdaa5;color:#ffe7b0;background:#967a4140;box-shadow:inset 0 0 14px #f1d39720}
+#home .go{background:linear-gradient(120deg,#f6d6a1,#ffebbf 37%,#d5ae74);color:#132e32;text-shadow:none;filter:drop-shadow(0 5px 18px #183135)}
+#home .go:before{border-color:#7250248a}
+#home .go .price{border-color:#604f3599}
+#home .go:hover{filter:brightness(1.12)}
+#home .poses{gap:.44em}
+#home .poses button{min-width:3.35em}
+#home .poses #seal{color:#ffde9d}
+@media(max-aspect-ratio:1/1){#home .poses button{min-width:0;padding-inline:.4em}}
+#home .poses button{border-color:transparent;box-shadow:none;background:none;padding:.39em .64em}
+#home .poses button[aria-pressed=true]{border-color:transparent;color:#ffde9d;border-bottom:1px solid #edcb8e;background:none;box-shadow:none}
+#world canvas{cursor:grab}#world canvas:active{cursor:grabbing}
+.play #world canvas{cursor:auto}
+@media(max-aspect-ratio:1/1){body:not(.play) #shade{background:linear-gradient(180deg,#071b26ef,#0c2230b5 35%,transparent 64%,#07172555)}#home .poses{gap:.38em}}
+body.study #home,body.study #keys,body.study #brand,body.study #twirl,body.study nav button:not(#inspect){visibility:hidden}
+body.study #shade{transition:none;opacity:0}
+body.study nav{justify-content:flex-end;right:3%;left:auto}
+body.study nav button:not(#inspect){display:none}
+body.study #inspect{opacity:.55}
+body.study #inspect:after{content:'×';font:24px Georgia}
+body.study #inspect svg{display:none}
+#home .poses #zoom{background:none;border-color:transparent;box-shadow:none}
+#home .poses #zoom:hover{color:#ffde9d;border-bottom-color:#edcb8e}
+@media(max-width:390px){nav{gap:6px}.icon{width:30px;height:30px}}
 </style></head>
 <body><script>if(self===top)location.replace("../../"+location.search+"#swordflight")</script>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -184,12 +217,12 @@ body:not(.play) #world canvas:active{cursor:grabbing}
 <img id="pines" src="pines.webp" hidden alt=""><img id="cliff" src="cliff.webp" hidden alt="">
 <div id="world"></div><div id="shade"></div><canvas id="fx"></canvas>
 <div id="brand"><svg><use href="#sword"/></svg>NANOFUN <i></i> 镜湖春晓</div>
-<nav><button id="language" class="icon" aria-label="English">EN</button><button id="orbit" class="icon" aria-label="侧看御剑" title="侧看 / 跟随 V" hidden><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button><button id="follow" class="icon" aria-label="切换跟拍距离" title="近跟 / 远跟 C" hidden><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="icon" id="hd" title="切换画质 H" aria-label="切换画质">高清</button><button class="icon" id="music" aria-label="开关声音" title="声音 M"><svg><use href="#sound"/></svg></button><button class="icon" id="full" aria-label="全屏" title="全屏 F"><svg><use href="#expand"/></svg></button><button class="icon" id="guide" aria-label="飞行指南" title="飞行指南"><svg><use href="#help"/></svg></button><button class="icon" id="stop" aria-label="暂停" title="暂停 Esc" hidden><svg><use href="#pause"/></svg></button></nav>
+<nav><button id="inspect" class="icon" title="赏鉴" aria-label="赏鉴" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button><button id="language" class="icon" aria-label="English">EN</button><button id="orbit" class="icon" aria-label="侧看御剑" title="侧看 / 跟随 V" hidden><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button><button id="follow" class="icon" aria-label="切换跟拍距离" title="近跟 / 远跟 C" hidden><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="icon" id="hd" title="切换画质 H" aria-label="切换画质">高清</button><button class="icon" id="music" aria-label="开关声音" title="声音 M"><svg><use href="#sound"/></svg></button><button class="icon" id="full" aria-label="全屏" title="全屏 F"><svg><use href="#expand"/></svg></button><button class="icon" id="guide" aria-label="飞行指南" title="飞行指南"><svg><use href="#help"/></svg></button><button class="icon" id="stop" aria-label="暂停" title="暂停 Esc" hidden><svg><use href="#pause"/></svg></button></nav>
 <main id="home">
  <div class="over"><span></span> S W O R D &nbsp; F L I G H T</div>
  <h1>御剑凌云<b>云<br>游</b></h1>
  <div class="verse">一剑乘风起，逍遥山海间。</div>
- <div class="wardrobe"><button id="mistGirl" aria-pressed="true"><i></i>青岚</button><button id="jadeGirl" aria-pressed="false"><i></i>忆春山</button><button id="skyGirl" aria-pressed="false"><i></i>玉宇璇玑</button></div><div class="wardrobe poses"><button id="turnBack" aria-pressed="true">侧身</button><button id="front" aria-pressed="false">正面</button><button id="zoom">全身</button></div><div class="modes"><button id="race" class="sel">穿云竞速</button><button id="free">自在御剑</button></div>
+ <div class="wardrobe poses"><button id="turnBack" aria-pressed="true">侧身</button><button id="front" aria-pressed="false">正面</button><button id="detail" aria-pressed="false">特写</button><button id="zoom">全身</button><button id="seal">剑诀</button></div><div class="modes"><button id="race" class="sel">穿云竞速</button><button id="free">自在御剑</button></div>
  <p id="sub">穿越 24 道剑门，争取最短用时。</p>
  <button id="start" class="go"><svg><use href="#sword"/></svg><span>踏剑起飞</span><small class="price"></small><em>⟶</em></button>
  <p id="best"></p>
@@ -320,4 +353,4 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="flight.js?v=pose2"></script></body></html>
+<script src="flight.js?v=ember1"></script></body></html>
