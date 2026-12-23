@@ -15,7 +15,8 @@
     const mailPending=wallet?.mail_ready===false;
     $('email-send').disabled=loading||mailPending;
     $('email-form').hidden=email;$('account-panel').hidden=!wallet;$('code-form').hidden=email||!loginEmail;
-    $('account-label').textContent=wallet?.email_label||'连接钱包中…';
+    $('switch-account').hidden=!email;
+    $('account-label').textContent=email?wallet.email_label||'':wallet?(window.NanoI18n?.lang==='zh-CN'?'游客钱包':'Guest wallet'):'连接钱包中…';
     $('guest-status').textContent=loading?'正在连接你的钱包…':email?'账户余额已同步，换设备登录也能恢复。':wallet?'游客体验：首次 5 枚能量，开局扣 1 枚；登录后恢复账户并领取每日能量。':'填写邮箱，恢复你的账户余额。';
     if(!loading&&mailPending)$('guest-status').textContent='邮箱登录与购买正在维护，已有钱包可继续游戏。';
     $('daily-button').hidden=!email;$('daily-button').disabled=!wallet?.daily_available;
@@ -80,9 +81,20 @@
   $('wallet-play').addEventListener('click',()=>{$('wallet-dialog').close();if($('cabinet-dialog').open)return;if(document.body.classList.contains('nf-active'))return;$('games').focus({preventScroll:true});$('games').scrollIntoView({block:'start'});});
   let roundStarted=false;
   function openCabinet(gameId){
+    if($('cabinet-dialog').open)return;
     roundStarted=false;
+    const back=$('cream-back');back.setAttribute?.('aria-label',window.NanoI18n?.lang==='zh-CN'?'返回游戏推荐':'Back to feed');
     selectedGame=games[gameId]?gameId:'volleyball';const game=games[selectedGame];
-    const frame=document.createElement('iframe');frame.src='games/'+game.path;frame.title=game.name+' — NanoFun';frame.allow='autoplay; fullscreen';$('game-frame-host').replaceChildren(frame);
+    const frame=document.createElement('iframe');frame.src='games/'+game.path+'&ui=cream1';frame.title=game.name+' — NanoFun';frame.allow='autoplay; fullscreen';
+    frame.addEventListener?.('load',()=>{
+      const doc=frame.contentDocument;
+      if(!doc?.head || selectedGame==='volleyball')return;
+      doc.documentElement.dataset.cabinet=selectedGame;
+      const style=doc.createElement('link');
+      style.rel='stylesheet';style.href='../../game-portrait.css?v=1';
+      doc.head.append(style);
+    });
+    $('game-frame-host').replaceChildren(frame);
     $('cabinet-dialog').dataset.game=selectedGame;$('cabinet-title').textContent=game.name;$('cabinet-hint').textContent=game.hint.replaceAll('模拟币','能量');$('game-status').textContent='点击游戏内开始按钮，确认 1 枚能量后开局。';$('cabinet-dialog').showModal();window.NanoTouch?.enter();render();
   }
   $('play-swordflight').addEventListener('click',()=>openCabinet('swordflight'));
@@ -114,6 +126,7 @@
     if($('game-frame-host').firstChild===frame)$('cabinet-dialog').close();
   }
   // Mobile browsers sometimes swallow click just after a swipe inside the iframe.
+  $('cream-back').addEventListener('click',leaveCabinet);
   const exitButton=$('exit-game');
   let exitTouch=null;
   exitButton.addEventListener('pointerdown',e=>{
@@ -138,18 +151,21 @@
     if(!$('cabinet-dialog').open||gate.busy||window.NanoRoundPrompt?.pending)return false;
     if(selectedGame==='volleyball'&&window.NanoOrientation&&!window.NanoOrientation.prepare(single))return false;
     const frame=$('game-frame-host').firstChild,gameId=selectedGame;
+    if(loading)$('cabinet-dialog').dataset.wait='wallet';
     await ready;
+    delete $('cabinet-dialog').dataset.wait;
     if(!$('cabinet-dialog').open||$('game-frame-host').firstChild!==frame||selectedGame!==gameId)return false;
     if(!wallet){openWallet('请先恢复钱包连接或验证邮箱。');return false;}
     const playerId=wallet.player_id;
     const approved=await window.NanoRoundPrompt?.ask({vip:!!wallet.is_vip});
     if(!approved||!$('cabinet-dialog').open||$('game-frame-host').firstChild!==frame||selectedGame!==gameId||wallet?.player_id!==playerId||gate.busy)return false;
+    $('cabinet-dialog').dataset.wait='start';
     $('game-status').textContent='正在确认能量，请稍候…';
     try{
       const allowed=await gate.request({playerId:wallet.player_id,gameId,isCurrent:()=>$('cabinet-dialog').open&&$('game-frame-host').firstChild===frame&&selectedGame===gameId});
       if(allowed){roundStarted=true;$('game-status').textContent=wallet.is_vip?'VIP 畅玩，本局不扣能量。':'已确认 1 枚能量，祝你玩得开心！';return true;}
       return false;
-    }catch(e){openWallet(message(e));return false;}
+    }catch(e){openWallet(message(e));return false;}finally{delete $('cabinet-dialog').dataset.wait;}
   }});
   window.addEventListener('storage',event=>{if(event.key==='nanofun.wallet.auth.v1')location.reload();});
   async function verifyReturn(){

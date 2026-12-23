@@ -11,6 +11,8 @@
  ].map(([id,zh,en,z,e,t])=>({id,zh,en,z,e,tags:t.split(' '),square:['2048','snake','volleyball'].includes(id),poster:id==='volleyball'?'assets/volleyball.png':'assets/swipe/'+id+'.jpg'}))
  const tags={flight:['飞行','Flying'],race:['竞速','Racing'],action:['动作','Action'],arcade:['街机','Arcade'],puzzle:['益智','Puzzle'],casual:['休闲','Casual'],duo:['双人','2 Player']};
  const paths={
+  pad:'M7.5 5h9c2.5 0 3.5 1.7 4 4l1.3 6.7c.6 3.5-2.2 4.7-4.2 2.5l-2.1-2.4h-7l-2.1 2.4c-2 2.2-4.8 1-4.2-2.5L3.5 9C4 6.7 5 5 7.5 5z M6 10.5h4M8 8.5v4M15 11h.1M17.5 9h.1',
+  more:'M4 6h16M4 12h16M4 18h12',
   discover:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M16.5 7.5l-3 6-6 3 3-6z',
   heart:'M12 21C9 18.5 2 14 2 8.4 2 2.7 9 1 12 6c3-5 10-3.3 10 2.4C22 14 15 18.5 12 21Z',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -25,7 +27,7 @@
  }
  const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','heart'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='pause'?3:1.85)+'"><path d="'+paths[k]+'"/></svg>'
  const btn=(k,txt,c='',label=txt)=>'<button type="button" class="'+c+'" data-act="'+k+'" aria-label="'+label+'">'+txt+'</button>'
- const logo='<div class="nf-brand"><svg viewBox="0 0 42 40" aria-hidden="true"><g transform="skewX(-11) translate(5 0)"><rect y="2" width="36" height="36" rx="11" fill="#ff365c"/><path d="M9 27V13h4l10 10V13h4v14h-4L13 17v10Z" fill="white"/></g><path d="M36 0l1.5 4.5L42 6l-4.5 1.5L36 12l-1.5-4.5L30 6l4.5-1.5Z" fill="#ffdf83"/></svg>NanoFun</div>'
+ const logo='<div class="nf-brand"><svg viewBox="0 0 54 48" aria-hidden="true"><g transform="rotate(-11 25 25)" stroke="#4c3429" stroke-width="2.7" stroke-linejoin="round"><path fill="#e99938" d="M14 12Q6 13 4 29L3 36Q3 46 12 42L19 36H32L38 42Q47 46 47 35L45 26Q43 13 36 12Z"/><path fill="#ffcc5a" d="M15 9Q7 10 5 23L3 32Q2 42 12 38L18 32H32L39 39Q49 42 47 31L44 20Q42 9 35 9Z"/><path d="M11 21h10m-5-5v10" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="23" r="2.8" fill="#fff5d4" stroke-width="2"/><circle cx="37" cy="18" r="3.1" fill="#ff7f5c" stroke-width="2"/></g><path d="M43 1Q44 7 50 8Q44 9 43 15Q42 9 36 8Q42 7 43 1" fill="#fff8d9" stroke="#4c3429" stroke-width="1.7"/></svg>NanoFun</div>'
  const root=document.createElement('div'),sheet=document.createElement('dialog')
  root.id='nf';sheet.id='nf-sheet';root.translate=sheet.translate=false
  sheet.setAttribute('aria-labelledby','nf-heading')
@@ -57,22 +59,28 @@
  const controls=()=>'<label class="nf-language">'+icon('globe')+'<select aria-label="Language">'+$('language-select').innerHTML.replace('Auto · 自动',t('跟随系统','Automatic'))+'</select></label>'
  function layout(){
   const forYou=t('推荐','For You'),saved=t('我的收藏','Favorites'),prefs=t('滑动偏好','Preferences'),all=t('所有游戏','All games')
-  root.innerHTML='<div class="nf-side">'+logo+nav('discover','discover',forYou)+nav('saved','heart',saved)+nav('library','grid',all)+
+  const wallet=btn('wallet','<i class="cream-coin">N</i><b id="cream-count"></b><span>+</span>','cream-wallet',t('我的能量','Wallet'))
+  root.innerHTML='<div class="cream-head">'+logo+wallet+btn('prefs',icon('tune'),'cream-settings',prefs)+'</div><div class="nf-side">'+logo+nav('discover','discover',forYou)+nav('saved','heart',saved)+nav('library','grid',all)+
    '<div class="nf-rule"></div>'+btn('prefs',prefs+icon('tune'),'nf-pref',prefs)+'<div class="nf-chips" id="nf-tags"></div>'+
    '<div class="nf-foot">'+controls()+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('能量','Coins')+' <b id="nf-coins"></b>')+'<div class="nf-links"><a href="help.html">'+t('帮助','Help')+'</a> · <a href="privacy.html">'+t('隐私','Privacy')+'</a></div></div></div>'+
    '<div class="nf-center"><div id="nf-stage"><div id="nf-reel"></div>'+
-   '<div class="nf-tabs">'+btn('discover',forYou)+btn('saved',t('收藏','Saved'))+btn('prefs',icon('tune'),'nf-disc',prefs)+btn('library',icon('grid'),'nf-disc',all)+'</div>'+
    '<div id="nf-tools"></div><div id="nf-note" role="status" hidden></div></div>'+
    '<div class="nf-scroll">'+btn('up',icon('up'),'nf-disc',t('上一款','Previous game'))+'<div id="nf-number"></div>'+btn('down',icon('down'),'nf-disc',t('下一款','Next game'))+'</div></div>'
+  root.insertAdjacentHTML('beforeend','<div class="cream-dock">'+nav('discover','discover',forYou)+nav('library','pad',t('游戏库','Games'))+nav('saved','heart',t('收藏','Saved'))+nav('more','more',t('更多','More'))+'</div>')
   back.innerHTML=icon('back')+t('回到推荐','Back to feed')
   syncMenu()
+ }
+ function syncBalance(){
+  const n=$('header-balance').textContent
+  if($('nf-coins'))$('nf-coins').textContent=n
+  if($('cream-count'))$('cream-count').textContent=sandbox?t('试玩','Demo'):n
  }
  function syncMenu(){
   $('nf-tags').innerHTML=chips(pref)
   root.querySelectorAll('[data-act="discover"],[data-act="saved"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.act===mode))
   root.querySelector('.nf-side [data-act="saved"]').dataset.count=fav.size||''
   document.querySelectorAll('.nf-language select').forEach(s=>s.value=['zh-CN','en'].includes(requested)?requested:$('language-select').value)
-  if($('nf-coins'))$('nf-coins').textContent=$('header-balance').textContent
+  syncBalance()
  }
  function build(id){
   const score=g=>g.tags.filter(k=>pref.has(k)).length;
@@ -82,10 +90,11 @@
  function face(g){
   const card=document.createElement('div');card.className='nf-card'+(g.square?' nf-square':'');card.dataset.id=g.id
   card.style.setProperty('--poster','url("'+g.poster+'")')
-  card.innerHTML='<img alt="" draggable="false" src="'+g.poster+'"><div class="nf-shade"></div><div class="nf-copy">'+
-   '<div class="nf-labels">'+g.tags.map(k=>'<button data-tag="'+k+'" aria-pressed="'+pref.has(k)+'"># '+tag(k)+'</button>').join('')+'</div>'+
+  card.innerHTML='<div class="cream-scene"><img alt="" draggable="false" src="'+g.poster+'"><div class="nf-shade"></div></div><div class="nf-copy">'+
+   '<div class="nf-labels">'+g.tags.map(k=>'<button data-tag="'+k+'" aria-pressed="'+pref.has(k)+'">'+tag(k)+'</button>').join('')+'</div>'+
    '<div class="nf-title">'+name(g)+'</div><div class="nf-blurb">'+t(g.z,g.e)+'</div>'+
-   btn('play',icon('play')+t('立即玩','Play now'),'nf-play',t('立即玩','Play now'))+'</div>'
+   '<div class="cream-actions">'+btn('play',icon('play')+t('立即玩','Play now'),'nf-play',t('立即玩','Play now'))+
+   action('talk','talk',t('留言','Comments'))+action('share','share',t('分享','Share'))+'</div></div>'
   return card
  }
  function action(k,i,title){return btn(k,'<span class="nf-disc">'+icon(i)+'</span><span>'+title+'</span>','nf-action',title)}
@@ -100,16 +109,17 @@
   }
   const card=face(g);reel.append(card)
   const video=g.id!=='volleyball'
-  tools.innerHTML=(video?btn('pause','','nf-badge',t('暂停预览','Pause preview')):'')+
-   '<div class="nf-actions">'+action('like','heart',t('收藏','Save'))+action('talk','talk',t('留言','Comments'))+action('share','share',t('分享','Share'))+'</div>'+
-   (list.length>1?btn('down',icon('down')+t('上滑换游戏','Swipe up for more'),'nf-more',t('下一款','Next game')):'')
+  tools.innerHTML='<div class="cream-overlay">'+(video?btn('pause','','nf-badge',t('暂停预览','Pause preview')):'')+
+   '<span class="cream-index">'+pad(pos+1)+' / '+pad(list.length)+'</span>'+
+   (list.length>1?btn('down',icon('up')+t('上滑换游戏','Swipe up for more'),'nf-more',t('下一款','Next game')):'')+
+   action('like','heart',t('收藏','Save'))+'</div>'
   syncLike()
   if(video){
    const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.poster=g.poster;v.preload='metadata'
-   const progress=document.createElement('div');progress.className='nf-progress';card.append(progress)
+   const progress=document.createElement('div');progress.className='nf-progress';card.querySelector('.cream-scene').append(progress)
    v.ontimeupdate=()=>progress.style.transform='scaleX('+(v.currentTime/v.duration||0)+')'
    v.onerror=()=>{if(v.isConnected){v.remove();tools.querySelector('.nf-badge')?.remove()}}
-   v.src='assets/swipe/'+g.id+'.mp4';card.prepend(v);manage()
+   v.src='assets/swipe/'+g.id+'.mp4';card.querySelector('.cream-scene').prepend(v);manage()
   }
  }
  function syncLike(){
@@ -153,33 +163,45 @@
   if(!motion.matches){void reel.offsetHeight;move(-d*h)}
   setTimeout(()=>{if(!busy||!reel.isConnected)return;pos=index(d);paused=motion.matches;paint()},motion.matches?0:305)
  }
+ // Let native buttons dispatch their own click. Capture a drag only after intent is clear.
+ let suppressClick=false
+ const clearDrag=()=>{
+  drag=null
+  const reel=$('nf-reel')
+  if(reel.children.length>1){reel.lastChild.remove();reel.firstChild.style.transform=''}
+ }
  root.addEventListener('pointerdown',e=>{
-  if(busy||blocked()||e.button||!e.isPrimary||!e.target.closest('#nf-stage')||e.target.closest('button:not([data-act=play])'))return
-  const play=e.target.closest('[data-act=play]')
-  drag={play,x:e.clientX,y:e.clientY,at:performance.now(),id:e.pointerId};
-  (play||$('nf-stage')).setPointerCapture(e.pointerId)
+  if(!e.isPrimary){if(drag){suppressClick=true;clearDrag()}return}
+  suppressClick=false
+  if(busy||blocked()||e.button||!e.target.closest('#nf-stage')||!current())return
+  drag={button:e.target.closest('button'),x:e.clientX,y:e.clientY,at:performance.now(),id:e.pointerId}
  })
  root.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return
-  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10)drag.traveled=true
-  if(list.length<2)return
-  const d=e.clientY-drag.y
-  if(Math.abs(d)>6||drag.moved){drag.moved=true;move(d*.9)}
+  const dy=e.clientY-drag.y,dx=e.clientX-drag.x
+  if(Math.hypot(dx,dy)>11)drag.traveled=true
+  if(!drag.traveled||list.length<2||(!drag.moved&&Math.abs(dx)>Math.abs(dy)))return
+  if(!drag.moved){
+   drag.moved=true
+   try{$('nf-stage').setPointerCapture(e.pointerId)}catch{}
+  }
+  move(dy*.88)
  })
- root.addEventListener('pointercancel',()=>{if(drag){if(drag.moved)paint();drag=null}})
+ root.addEventListener('pointercancel',()=>{suppressClick=true;clearDrag()})
  root.addEventListener('pointerup',e=>{
   if(!drag||drag.id!==e.pointerId)return
-  const d=e.clientY-drag.y,dt=performance.now()-drag.at,x=e.clientX-drag.x,was=drag.moved,play=drag.play,traveled=drag.traveled;drag=null
-  if(list.length>1&&(Math.abs(d)>65||Math.abs(d)>23&&dt<280)&&Math.abs(d)>Math.abs(x))return step(d<0?1:-1)
-  if(was)return paint()
-  if(play){
-   if(!traveled&&Math.hypot(x,d)<=10&&dt<550&&!blocked()&&play.isConnected)play.click()
-   return
-  }
-  if(Math.abs(x)>10||dt>500)return
+  const {x,y,at,button,traveled,moved}=drag,dy=e.clientY-y,dx=e.clientX-x,dt=performance.now()-at
+  drag=null
+  suppressClick=traveled||Math.hypot(dx,dy)>11||dt>650
+  if(list.length>1&&(Math.abs(dy)>64||Math.abs(dy)>25&&dt<270)&&Math.abs(dy)>Math.abs(dx))return step(dy<0?1:-1)
+  if(moved)clearDrag()
+  if(button||suppressClick)return
   if(clickTime){clearTimeout(clickTime);clickTime=null;like(true)}
-  else clickTime=setTimeout(()=>{clickTime=null;paused=!paused;manage()},240)
+  else clickTime=setTimeout(()=>{clickTime=null;paused=!paused;manage()},255)
  })
+ root.addEventListener('click',e=>{
+  if(suppressClick&&e.detail>0&&e.target.closest('#nf-stage')){e.preventDefault();e.stopImmediatePropagation()}
+ },true)
  let wheelAt=0,sum=0
  root.addEventListener('wheel',e=>{
   if(blocked()||e.ctrlKey||!e.target.closest('.nf-center')||Math.abs(e.deltaY)<Math.abs(e.deltaX))return
@@ -194,10 +216,25 @@
   if(e.key===' '&&!e.target.closest('button')){e.preventDefault();paused=!paused;manage()}
  })
 
+ // iOS can pan the visual viewport without resizing the layout viewport.
+ function fitCommentSheet(){
+  const v=window.visualViewport
+  if(!v||!sheet.open||sheet.dataset.view!=='talk'||v.scale>1.05){
+   sheet.style.removeProperty('--keyboard')
+   sheet.style.removeProperty('--visible')
+   return
+  }
+  sheet.style.setProperty('--keyboard',Math.max(0,innerHeight-v.height-v.offsetTop)+'px')
+  sheet.style.setProperty('--visible',v.height+'px')
+ }
+ window.visualViewport?.addEventListener('resize',fitCommentSheet)
+ window.visualViewport?.addEventListener('scroll',fitCommentSheet)
+ sheet.addEventListener('close',fitCommentSheet)
  function panel(key,title,body){
   sheet.dataset.view=key
   sheet.innerHTML='<div class="nf-top"><strong id="nf-heading">'+title+'</strong>'+btn('close',icon('close'),'nf-disc',t('关闭','Close'))+'</div>'+body
   if(!sheet.open)sheet.showModal()
+  fitCommentSheet()
  }
  function preferences(){
   staged=new Set(pref)
@@ -210,7 +247,10 @@
  }
  function library(){
   panel('library',t('所有游戏','All games'),'<div class="nf-panel">'+games.map(g=>btn('go-'+g.id,'<img src="'+g.poster+'" alt=""><div><strong>'+name(g)+'</strong><small>'+g.tags.map(tag).join(' · ')+'</small></div>'+icon('play'),'nf-game',name(g))).join('')+
-   '<div class="nf-rule"></div>'+controls()+nav('classic','grid',t('经典游戏厅','Classic arcade'))+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('我的能量','Wallet'))+'<div class="nf-links"><a href="help.html">'+t('帮助','Help')+'</a> · <a href="privacy.html">'+t('隐私','Privacy')+'</a></div></div>')
+   '</div>')
+ }
+ function more(){
+  panel('more',t('更多','More'),'<div class="nf-panel">'+controls()+nav('prefs','tune',t('滑动偏好','Preferences'))+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('我的能量','Wallet'))+nav('classic','grid',t('经典游戏厅','Classic arcade'))+'<div class="nf-links"><a href="help.html">'+t('帮助','Help')+'</a> · <a href="privacy.html">'+t('隐私','Privacy')+'</a></div></div>')
   syncMenu()
  }
  function talk(){
@@ -285,10 +325,11 @@
    case 'like':like();break
    case 'pause':paused=!paused;manage();break
    case 'share':share();break
-   case 'play':if(e.detail!==0||blocked())return;clearTimeout(clickTime);clickTime=null;$('play-'+(current().id==='volleyball'?'button':current().id)).click();break
+   case 'play':if(blocked())return;clearTimeout(clickTime);clickTime=null;$('play-'+(current().id==='volleyball'?'button':current().id)).click();break
    case 'prefs':preferences();break
    case 'clear':staged.clear();sheet.querySelector('.nf-chips').innerHTML=chips(staged);break
    case 'apply':apply();break
+   case 'more':more();break
    case 'library':library();break
    case 'talk':talk();break
    case 'retry':messages();break
@@ -309,11 +350,11 @@
   }
   zh=window.NanoI18n.lang==='zh-CN'
   const id=current()?.id;layout();build(id)
-  if(sheet.open&&sheet.dataset.view==='library')library()
+  if(sheet.open&&sheet.dataset.view==='more')more()
  }
  $('language-select').addEventListener('change',language)
  sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}})
- new MutationObserver(()=>{if($('nf-coins'))$('nf-coins').textContent=$('header-balance').textContent}).observe($('header-balance'),{childList:true,characterData:true,subtree:true})
+ new MutationObserver(syncBalance).observe($('header-balance'),{childList:true,characterData:true,subtree:true})
  const watch=new MutationObserver(manage);document.querySelectorAll('dialog').forEach(d=>watch.observe(d,{attributes:true,attributeFilter:['open']}))
  document.addEventListener('visibilitychange',manage)
  function route(){

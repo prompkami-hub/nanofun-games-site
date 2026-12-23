@@ -41,7 +41,7 @@
     yes.disabled = true;
     dialog.showModal();
     // A second tap from the previous screen must never accept this prompt.
-    timer = setTimeout(() => { yes.disabled = false; }, 420);
+    timer = setTimeout(() => { yes.disabled = false; }, 350);
     return new Promise(resolve => { resolvePrompt = resolve; });
   }
   yes.addEventListener('pointerdown', e => {
@@ -54,7 +54,7 @@
   dialog.addEventListener('pointerup', checkTravel);
   dialog.addEventListener('pointercancel', () => { touch = null; });
   yes.addEventListener('click', e => {
-    if (yes.disabled || (e.detail !== 0 && !touch?.ok)) return;
+    if (yes.disabled || (touch && !touch.ok)) return;
     finish(true);
   });
   no.addEventListener('click', () => finish(false));
