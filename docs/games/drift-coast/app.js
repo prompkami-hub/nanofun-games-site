@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.min.js';
 const $=id=>document.getElementById(id),E=window.DriftCoastEngine;
-let renderer,scene,camera,world,game,cars=[],phase='menu',previousPhase='race',count=3,last=0,lastHud=0,toastUntil=0,soundOn=true,audio,hum,humGain,nextNote=0,note=0;
+let renderer,scene,camera,world,game,cars=[],phase='menu',previousPhase='race',count=3,last=0,lastHud=0,toastUntil=0,soundOn=true,audio,hum,humGain;
 const input={steer:0,throttle:0,brake:false,drift:false,nitro:false},keys=new Set(),touch={id:null,steer:0,drift:false,boost:false},coarse=matchMedia('(pointer:coarse)').matches;
 const clock=t=>{let ms=Math.floor(t*100);return String(Math.floor(ms/6000)).padStart(2,'0')+':'+String(Math.floor(ms/100)%60).padStart(2,'0')+'.'+String(ms%100).padStart(2,'0');};
 const mat=(color,opts={})=>new THREE.MeshStandardMaterial({color,roughness:.65,...opts});
@@ -30,9 +30,15 @@ function buildWorld(theme){disposeWorld();game=E.create(theme,Number($('laps').v
 function placeCar(i){const p=i?game.bots[i-1]:game.player,q=E.sample(game.road,p.s,p.d),c=cars[i];c.position.set(q.x,q.y+.08,q.z);const slip=i?0:E.steeringYaw(game.player.lateral,p.speed,p.drifting,input.steer);c.rotation.set(0,q.heading+slip, i?0:-input.steer*.035);c.userData.flame.visible=!i&&p.boost>0;c.userData.flame.scale.setScalar(.8+Math.sin(performance.now()*.06)*.18);}
 function drawMap(){if(!game)return;const x=$('map').getContext('2d'),points=game.road.points;x.clearRect(0,0,180,180);const map=p=>[90+p.x*.48,90+p.z*.48];x.beginPath();points.forEach((p,i)=>{const a=map(p);i?x.lineTo(...a):x.moveTo(...a);});x.strokeStyle='#ffffff88';x.lineWidth=5;x.stroke();for(let i=1;i<cars.length;i++){const p=map(E.sample(game.road,game.bots[i-1].s));x.fillStyle='#f0a994';x.beginPath();x.arc(...p,2.7,0,7);x.fill();}const p=map(E.sample(game.road,game.player.s));x.fillStyle='#dcfc61';x.beginPath();x.arc(...p,4.5,0,7);x.fill();}
 function message(text){$('toast').textContent=text;toastUntil=performance.now()+1400;}
-function unlockSound(){if(!soundOn)return;try{if(!audio){audio=new AudioContext();hum=audio.createOscillator();hum.type='triangle';humGain=audio.createGain();humGain.gain.value=0;hum.connect(humGain).connect(audio.destination);hum.start();}audio.resume();}catch{soundOn=false;}}
+function unlockSound(){if(!soundOn||!(window.AudioContext||window.webkitAudioContext))return;try{if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();hum=audio.createOscillator();hum.type='triangle';humGain=audio.createGain();humGain.gain.value=0;hum.connect(humGain).connect(audio.destination);hum.start();}audio.resume();}catch{soundOn=false;}}
 function cue(f=500){if(!soundOn||!audio)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.8,t+.15);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.32);}
-function soundStep(){if(!audio)return;const active=soundOn&&phase==='race';humGain.gain.setTargetAtTime(active?.018:0,audio.currentTime,.08);hum.frequency.setTargetAtTime(48+game.player.speed*3.2,audio.currentTime,.05);if(active&&audio.currentTime>nextNote){const f=[146.83,174.61,220,261.63,220,174.61,130.81,164.81][note++%8];const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.018,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(audio.destination);o.start();o.stop(t+.25);nextNote=t+.25;}}
+function soundStep(){
+ const active=soundOn&&phase==='race';
+ window.NanoScore?.set(audio,soundOn&&(phase==='countdown'||phase==='race'));
+ if(!audio)return;
+ humGain.gain.setTargetAtTime(active?.018:0,audio.currentTime,.08);
+ hum.frequency.setTargetAtTime(48+game.player.speed*3.2,audio.currentTime,.05);
+}
 function clearInput(){keys.clear();touch.id=null;touch.steer=0;touch.drift=false;touch.boost=false;Object.assign(input,{steer:0,throttle:0,brake:false,drift:false,nitro:false});$('thumb').style.transform='';}
 let authorizing=false;
 async function startRace(){if(authorizing||!renderer)return;authorizing=true;$('start').disabled=true;$('menu-message').textContent='Checking your start…';unlockSound();try{buildWorld($('track').value);if(window.parent!==window&&window.parent.NanoArcade){if(!await window.parent.NanoArcade.requestMatch(true)){$('menu-message').textContent='Start was not confirmed. Check the arcade wallet and retry.';return;}}clearInput();phase='countdown';count=3;$('menu').hidden=true;$('result').hidden=true;$('pause').disabled=false;document.body.classList.add('racing');$('countdown').textContent='3';$('menu-message').textContent='One coin starts a race. Pause and resume are free.';}catch(e){$('menu-message').textContent='Could not start this race. Please return to the arcade and retry.';console.error(e);}finally{authorizing=false;$('start').disabled=false;}}

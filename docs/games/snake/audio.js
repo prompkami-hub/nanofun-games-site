@@ -42,5 +42,5 @@
   window.addEventListener('blur',stop);
   window.addEventListener('storage',event=>{if(event.key===key)setMuted(event.newValue==='true');});
   document.getElementById('sound-toggle')?.addEventListener('click',()=>{unlock();setMuted(!muted);try{localStorage.setItem(key,String(muted));}catch{}if(!muted)play('eat');});
-  label();window.NanoSFX=Object.freeze({play,stop,unlock});
+  label();window.NanoSFX=Object.freeze({play,stop,unlock,get context(){return context;}});
 })();

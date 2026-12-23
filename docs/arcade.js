@@ -85,7 +85,7 @@
     roundStarted=false;
     const back=$('cream-back');back.setAttribute?.('aria-label',window.NanoI18n?.lang==='zh-CN'?'返回游戏推荐':'Back to feed');
     selectedGame=games[gameId]?gameId:'volleyball';const game=games[selectedGame];
-    const frame=document.createElement('iframe');frame.src='games/'+game.path+'&ui=cream1';frame.title=game.name+' — NanoFun';frame.allow='autoplay; fullscreen';
+    const frame=document.createElement('iframe');frame.src='games/'+game.path+'&ui=cream1&score=1';frame.title=game.name+' — NanoFun';frame.allow='autoplay; fullscreen';
     frame.addEventListener?.('load',()=>{
       const doc=frame.contentDocument;
       if(!doc?.head || selectedGame==='volleyball')return;

@@ -1,13 +1,13 @@
 /* Browser audio adapter; match events still originate in the Godot simulation. */
 (() => {
-  const files={jump:'WAVE142_1.wav',pika:'WAVE141_1.wav',smash:'WAVE145_1.wav',point:'WAVE146_1.wav',win:'WAVE140_1.wav',music:'bgm.mp3'};
-  let context,master,music=null,active=false,muted=false,loading=false;
+  const files={jump:'WAVE142_1.wav',pika:'WAVE141_1.wav',smash:'WAVE145_1.wav',point:'WAVE146_1.wav',win:'WAVE140_1.wav'};
+  let context,master,active=false,muted=false,loading=false;
   const buffers={},voices=new Set();
-  function status(){const el=document.getElementById('audio-status');if(el)el.textContent=muted?'声音已关闭':context?.state==='running'?(Object.keys(buffers).length===6?'声音已开启':'声音加载中…'):'点击游戏启用声音';}
-  function stopMusic(){if(music){music.stop();music=null;}}
+  function status(){const el=document.getElementById('audio-status');if(el)el.textContent=muted?'声音已关闭':context?.state==='running'?(Object.keys(buffers).length===5?'声音已开启':'声音加载中…'):active?'音乐已开启':'点击游戏启用声音';}
+  function stopMusic(){window.NanoScore?.set(context,false);}
   function sync(){
-    status();if(!active||muted||document.hidden||context?.state!=='running'){stopMusic();return;}
-    if(!music&&buffers.music){music=context.createBufferSource();music.buffer=buffers.music;music.loop=true;const gain=context.createGain();gain.gain.value=.18;music.connect(gain);gain.connect(master);music.onended=()=>gain.disconnect();music.start();}
+    status();
+    window.NanoScore?.set(context,active&&!muted&&!document.hidden);
   }
   function unlock(){
     try{

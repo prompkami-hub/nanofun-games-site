@@ -35,12 +35,14 @@
     else if(cue==='lose'){stop();tone(220,0,.22,'triangle',110);tone(165,.18,.35,'triangle',55);}
     else if(cue==='resume'){tone(440,0,.07,'sine');tone(660,.06,.12,'sine');}
   }
-  function setMuted(value){muted=value;stop();if(master)master.gain.setValueAtTime(muted?0:.24,context.currentTime);label();}
+  let inRound=false;
+  function setPlaying(value){inRound=value;window.NanoScore?.set(context,inRound&&!muted);}
+  function setMuted(value){muted=value;setPlaying(inRound);stop();if(master)master.gain.setValueAtTime(muted?0:.24,context.currentTime);label();}
   document.addEventListener('pointerdown',unlock,{capture:true,passive:true});
   document.addEventListener('keydown',unlock,{capture:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('blur',stop);
   window.addEventListener('storage',event=>{if(event.key===key)setMuted(event.newValue==='true');});
   document.getElementById('sound-toggle')?.addEventListener('click',()=>{unlock();setMuted(!muted);try{localStorage.setItem(key,String(muted));}catch{}if(!muted)play('eat');});
-  label();window.NanoSFX=Object.freeze({play,stop,unlock});
+  label();window.NanoSFX=Object.freeze({play,stop,unlock,setPlaying});
 })();
