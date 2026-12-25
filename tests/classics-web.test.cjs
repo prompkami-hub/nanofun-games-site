@@ -39,3 +39,11 @@ test('Classics public pages contain no private downloads or simulated checkout a
  assert.match(live,/初代支持者/)
  assert.match(live,/9\.99 USD \/ 月/)
 })
+test('Windows support links describe the one-time coffee gift before sign-in and leave the normal wallet intact',()=>{
+ const html=read('docs/index.html').split('id="wallet-dialog"')[1].split('</dialog>')[0]
+ assert.ok(html.indexOf('nf-coffee-summary')<html.indexOf('id="email-form"'))
+ assert.match(html,/nf-coffee-summary[^]*?\$0\.99 USD · 一次性[^]*?自愿支持一次，随赠 999 枚官网小游戏币/)
+ assert.match(html,/验证不会扣款/)
+ assert.match(read('docs/arcade.js'),/toggleAttribute\('data-coffee',location\.hash==='#coffee'\)/)
+ assert.match(read('docs/arcade.js'),/removeAttribute\('data-coffee'\)/)
+})

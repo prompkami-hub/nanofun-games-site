@@ -176,9 +176,14 @@
     if(!wallet||wallet.kind!=='email'){openWallet('请登录付款时使用的邮箱，以核验订单。');return;}
     try{accept((await client.verifyCheckout(session)).wallet);openWallet('订单已核验，余额与权益已更新。购买回执会发送至付款邮箱。');history.replaceState({},'',location.pathname+location.hash);}catch(e){openWallet(message(e));}
   }
+  $('wallet-dialog').addEventListener('close',()=>{
+    $('wallet-dialog').removeAttribute('data-coffee');
+    document.querySelectorAll('.topup-options .selected-offer').forEach(el=>el.classList.remove('selected-offer'));
+  });
   function routeOffer(){
     if(new URL(location.href).searchParams.get('session_id'))return;
     if(!['#coins','#coffee','#vip-month','#account'].includes(location.hash))return;
+    $('wallet-dialog').toggleAttribute('data-coffee',location.hash==='#coffee');
     const target=location.hash==='#vip-month'?'vip-buy':location.hash==='#account'?'':'coins-buy';
     document.querySelectorAll('.topup-options section').forEach(el=>el.classList.toggle('selected-offer',!!target&&el.contains($(target))));
     openWallet();

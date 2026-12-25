@@ -88,3 +88,19 @@ html:not([lang=zh-CN]) #nf .classics-games .wall-qunxia b{white-space:normal;fon
 @container (max-width:860px){#nf .classics-games b{font-size:1.97cqw;white-space:nowrap}#nf .classics-games .wall-qunxia b{font-size:1.65cqw}}
 
 @font-face{font-family:NFCBrush;src:url("classics/assets/brush-qunxia.woff2") format("woff2");font-display:swap;unicode-range:U+91D1,U+5EB8,U+7FA4,U+4FA0,U+4F20}
+/* A Windows support link opens a voluntary, one-time offer. */
+#wallet-dialog .nf-coffee-only{display:none}
+#wallet-dialog[data-coffee] .nf-wallet-heading,
+#wallet-dialog[data-coffee]>.eyebrow,
+#wallet-dialog[data-coffee] .topup-options section:not(.selected-offer),
+#wallet-dialog[data-coffee]:has(#email-form:not([hidden])) #account-panel,
+#wallet-dialog[data-coffee]:has(#code-form:not([hidden])) #account-panel,
+#wallet-dialog[data-coffee]:has(#email-form:not([hidden])) .topup-options,
+#wallet-dialog[data-coffee]:has(#email-send:enabled):has(#email-form:not([hidden])) #guest-status{display:none}
+#wallet-dialog[data-coffee] .nf-coffee-only{display:block}
+#wallet-dialog[data-coffee] #wallet-title{margin:5px 32px 18px 0}
+#wallet-dialog[data-coffee] .nf-coffee-summary{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#fff3dc;border:1px solid #e5c99a;margin-bottom:18px;color:#533318}
+#wallet-dialog .nf-coffee-summary img{border-radius:12px;flex:none;width:clamp(56px,14vw,80px);height:auto}
+#wallet-dialog .nf-coffee-summary strong{font-size:18px;color:#8f410e}
+#wallet-dialog .nf-coffee-summary p,#wallet-dialog[data-coffee] .nf-coffee-login{margin:6px 0 0;font-size:14px;line-height:1.55}
+#wallet-dialog[data-coffee] .nf-coffee-login{margin-bottom:12px;color:#674939}
