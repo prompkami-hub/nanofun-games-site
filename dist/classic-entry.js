@@ -17,16 +17,20 @@
   const center=root.querySelector('.nf-center')
   if(!center||center.querySelector('.classics-ribbon'))return
   const cn=window.NanoI18n?.lang==='zh-CN'
-  const link='classics/'
-  const nav=`<a href="${link}" class="nf-menu to-classics" aria-label="${cn?'打开 NanoFun Classics 经典专区':'Open NanoFun Classics'}">${crest}<span>${cn?'经典专区':'Classics'}</span></a>`
+  const lang=window.NanoI18n?.lang
+  const words=({'zh-CN':['打开 NanoFun Classics 经典专区','经典专区','经典游戏 · 单机重制','进入经典专区','进入专区','石器时代','魔力宝贝','幻灵游侠','金庸群侠传'],
+   'zh-Hant':['開啟 NanoFun Classics 經典專區','經典專區','經典遊戲 · 單機重製','進入經典專區','進入專區','石器時代','魔力寶貝','幻靈遊俠','金庸群俠傳'],
+   ja:['NanoFun Classics を開く','名作一覧','名作RPG・一人用','名作一覧へ','一覧へ','ストーンエイジ','クロスゲート','幻霊遊侠','金庸群侠伝']})[lang]
+  const link=({"en":"/en/","ja":"/ja/","zh-Hant":"/zh-hant/","zh-CN":"/"}[lang]||'/')+'classics/'
+  const nav=`<a href="${link}" class="nf-menu to-classics" aria-label="${words?.[0]||'Open NanoFun Classics'}">${crest}<span>${words?.[1]||'Classics'}</span></a>`
   root.querySelector('.nf-side [data-act="discover"]')?.insertAdjacentHTML('afterend',nav)
   root.querySelector('.cream-dock [data-act="library"]')?.insertAdjacentHTML('afterend',nav)
   const main=document.createElement('div')
   main.className='arcade-stack'
   main.innerHTML=`<section class="classics-ribbon" aria-label="NanoFun Classics" translate="no">
-    <a href="${link}" class="classics-brand"><img src="classics/assets/crest.svg" alt=""><span><strong>NanoFun <em>Classics</em></strong><small>${cn?'经典游戏 · 单机重制':'Classic RPGs · Single player'}</small></span></a>
-    <div class="classics-games">${games.map(([dir,name,en,pic])=>`<a href="classics/${dir}/" class="wall-${dir}" aria-label="${cn?name+'专题':en}"><img src="classics/assets/${dir}/${pic}" alt=""><b>${cn?name:en}</b></a>`).join('')}</div>
-    <a class="classics-go" href="${link}" aria-label="${cn?'进入经典专区':'Explore NanoFun Classics'}"><span>${cn?'进入专区':'Explore'}</span>${arrow}</a>
+    <a href="${link}" class="classics-brand"><img src="/classics/assets/crest.svg" alt=""><span><strong>NanoFun <em>Classics</em></strong><small>${words?.[2]||'Classic RPGs · Single player'}</small></span></a>
+    <div class="classics-games">${games.map(([dir,name,en,pic],i)=>`<a href="${link}${dir}/" class="wall-${dir}" aria-label="${cn?name+'专题':words?.[5+i]||en}"><img src="/classics/assets/${dir}/${pic}" alt=""><b>${words?.[5+i]||en}</b></a>`).join('')}</div>
+    <a class="classics-go" href="${link}" aria-label="${words?.[3]||'Explore NanoFun Classics'}"><span>${words?.[4]||'Explore'}</span>${arrow}</a>
   </section>`
   const stage=center.querySelector('#nf-stage')
   center.prepend(main)

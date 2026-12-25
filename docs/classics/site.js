@@ -27,6 +27,12 @@ function change(i){
   series(theme)
 }
 if(home){
+  try{
+    const slide=sessionStorage.getItem('nf-classics-language-slide')
+    sessionStorage.removeItem('nf-classics-language-slide')
+    const restored=slides.findIndex(s=>s.dataset.game===slide)
+    if(restored>=0)selected=restored
+  }catch{}
   change(Math.max(0,selected))
   on('[data-pick]',el=>change(+el.dataset.pick))
   on('[data-series-btn]',el=>change(slides.findIndex(s=>s.dataset.game===el.dataset.seriesBtn)))
@@ -42,6 +48,24 @@ if(home){
   },{passive:true})
 }
 const head=$('header'), burger=$('.burger')
+const languageMenu=$('.nf-languages')
+function updateLanguageLinks(){
+  if(!languageMenu)return
+  const hash=location.hash
+  for(const a of $$('a',languageMenu))a.hash=/^#[a-z-]+$/.test(hash)&&document.getElementById(hash.slice(1))?hash:''
+}
+updateLanguageLinks()
+window.addEventListener('hashchange',updateLanguageLinks)
+languageMenu?.addEventListener('click',event=>{
+  if(!home||!event.target.closest('a')||event.metaKey||event.ctrlKey||event.shiftKey)return
+  try{sessionStorage.setItem('nf-classics-language-slide',slides[selected].dataset.game)}catch{}
+})
+document.addEventListener('click',e=>{
+  if(languageMenu&&!languageMenu.contains(e.target))languageMenu.open=false
+})
+languageMenu?.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){languageMenu.open=false;$('summary',languageMenu).focus()}
+})
 function toggleMenu(open){
   burger.setAttribute('aria-expanded',String(open))
   head.classList.toggle('opened',open)

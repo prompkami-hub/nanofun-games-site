@@ -8,7 +8,7 @@
   ['signal-breaker','盐港潜袭','Saltline','用手里剑切断三处信号，赶到码头撤离。','Cut three uplinks with your shuriken and escape by boat.','action'],
   ['volleyball','双人排球','Volleyball','一个人练扣杀，或找朋友来场双人对战。','Practice your spike or face a friend across the net.','duo arcade casual'],
   ['snake','贪吃蛇','Snake','吃掉果实，别让尾巴堵住回头路。','Chase the fruit without cornering yourself.','arcade casual']
- ].map(([id,zh,en,z,e,t])=>({id,zh,en,z,e,tags:t.split(' '),square:['2048','snake','volleyball'].includes(id),poster:id==='volleyball'?'assets/volleyball.png':'assets/swipe/'+id+'.jpg'}))
+ ].map(([id,zh,en,z,e,t])=>({id,zh,en,z,e,tags:t.split(' '),square:['2048','snake','volleyball'].includes(id),poster:id==='volleyball'?'/assets/volleyball.png':'/assets/swipe/'+id+'.jpg'}))
  const tags={flight:['飞行','Flying'],race:['竞速','Racing'],action:['动作','Action'],arcade:['街机','Arcade'],puzzle:['益智','Puzzle'],casual:['休闲','Casual'],duo:['双人','2 Player']};
  const paths={
   pad:'M7.5 5h9c2.5 0 3.5 1.7 4 4l1.3 6.7c.6 3.5-2.2 4.7-4.2 2.5l-2.1-2.4h-7l-2.1 2.4c-2 2.2-4.8 1-4.2-2.5L3.5 9C4 6.7 5 5 7.5 5z M6 10.5h4M8 8.5v4M15 11h.1M17.5 9h.1',
@@ -49,9 +49,10 @@
  }
  const drafts={},motion=matchMedia('(prefers-reduced-motion: reduce)');
  let requested=new URLSearchParams(location.search).get('lang')
- if(['zh-CN','en'].includes(requested))window.NanoI18n?.set(requested,false)
+ if(['zh-CN','en','ja','zh-Hant'].includes(requested))window.NanoI18n?.set(requested,false)
  let zh=window.NanoI18n?.lang==='zh-CN'
- const t=(a,b)=>zh?a:b,name=g=>t(g.zh,g.en),tag=k=>t(...tags[k]),current=()=>list[pos],pad=i=>String(i).padStart(2,'0')
+ const names={"御剑凌云":["御剣飛行","御劍凌雲"],"乘风穿过镜湖上的 24 道金环。":["鏡湖の上を飛び、24の金の輪をくぐろう。","乘風穿過鏡湖上的 24 道金環。"],"海岸漂移":["海岸ドリフト","海岸漂移"],"沿着落日海岸漂移，抓住出弯的加速时机。":["夕暮れの海岸をドリフトして、カーブの出口で加速しよう。","沿著落日海岸漂移，抓住出彎的加速時機。"],"滑动合并相同数字，给下一步留点空间。":["同じ数字をスライドして合体。次の一手のために空きを残そう。","滑動合併相同數字，給下一步留點空間。"],"盐港潜袭":["ソルトライン","鹽港潛襲"],"用手里剑切断三处信号，赶到码头撤离。":["手裏剣で3つの中継局を破壊し、船で脱出しよう。","用手裡劍切斷三處信號，趕到碼頭撤離。"],"双人排球":["対戦バレー","雙人排球"],"一个人练扣杀，或找朋友来场双人对战。":["一人でスパイクの練習、二人で対戦。","一個人練扣殺，或找朋友來場雙人對戰。"],"贪吃蛇":["スネーク","貪吃蛇"],"吃掉果实，别让尾巴堵住回头路。":["自分のしっぽを避けて果物を集めよう。","吃掉果實，別讓尾巴堵住回頭路。"],"飞行":["飛行","飛行"],"竞速":["レース","競速"],"动作":["アクション","動作"],"街机":["アーケード","街機"],"益智":["パズル","益智"],"休闲":["カジュアル","休閒"],"双人":["2人用","雙人"],"浏览器未允许保存":["ブラウザが保存を許可していません","瀏覽器未允許保存"],"Auto · 自动":["自動","Auto · 自動"],"跟随系统":["自動","跟隨系統"],"推荐":["おすすめ","推薦"],"我的收藏":["お気に入り","我的收藏"],"滑动偏好":["好みの設定","滑動偏好"],"所有游戏":["全ゲーム","所有遊戲"],"我的能量":["コイン","我的能量"],"试玩 · 不扣币":["お試し・無料","試玩 · 不扣幣"],"能量":["コイン","能量"],"帮助":["ヘルプ","幫助"],"隐私":["プライバシー","隱私"],"上一款":["前へ","上一款"],"下一款":["次へ","下一款"],"游戏库":["ゲーム一覧","遊戲庫"],"收藏":["保存","收藏"],"更多":["その他","更多"],"回到推荐":["おすすめへ","回到推薦"],"试玩":["お試し","試玩"],"立即玩":["プレイ","立即玩"],"留言":["コメント","留言"],"分享":["共有","分享"],"还没有收藏":["お気に入りはまだありません","還沒有收藏"],"点爱心，把喜欢的游戏留在这里。":["ハートを押すとここに保存できます。","點愛心，把喜歡的遊戲留在這裡。"],"去找游戏":["ゲームを探す","去找遊戲"],"暂停预览":["プレビュー停止","暫停預覽"],"上滑换游戏":["上にスワイプで次へ","上滑換遊戲"],"已收藏":["保存済み","已收藏"],"取消收藏":["保存を解除","取消收藏"],"继续预览":["プレビュー再生","繼續預覽"],"实机预览":["プレイ映像","實機預覽"],"关闭":["閉じる","關閉"],"可多选。匹配标签越多，越靠前。清空后恢复默认顺序。":["複数選択できます。好みに近い順に並びます。リセットで元に戻ります。","可多選。匹配標籤越多，越靠前。清空後恢復預設順序。"],"清空":["リセット","清空"],"应用偏好":["設定を適用","應用偏好"],"已优先推荐所选类型":["選んだ種類を優先しました","已優先推薦所選類型"],"已恢复全部推荐":["元の表示に戻しました","已恢復全部推薦"],"经典游戏厅":["ゲーム一覧","經典遊戲廳"],"留言公开可见，请勿填写个人信息。":["コメントは公開されます。個人情報は入力しないでください。","留言公開可見，請勿填寫個人資訊。"],"说说你的玩法…":["遊び方をシェア…","說說你的玩法…"],"发送":["送信","發送"],"还没有留言，来分享第一条心得吧。":["最初のコメントを書きませんか。","還沒有留言，來分享第一條心得吧。"],"我":["自分","我"],"玩家":["プレイヤー","玩家"],"删除":["削除","刪除"],"举报":["報告","舉報"],"删除这条留言？":["コメントを削除しますか？","刪除這條留言？"],"举报并隐藏这条留言？":["報告して非表示にしますか？","舉報並隱藏這條留言？"],"查看更多":["もっと見る","查看更多"],"发得太快，请稍后再试。":["少し待ってからお試しください。","發得太快，請稍後再試。"],"留言服务暂时不可用。":["コメントは現在利用できません。","留言服務暫時不可用。"],"刷新":["更新","刷新"],"已复制本机试玩链接":["プレビューリンクをコピーしました","已複製本機試玩連結"],"链接已复制":["リンクをコピーしました","連結已複製"],"复制链接":["リンクをコピー","複製連結"],"本机试玩不消耗正式账户的能量":["お試しではコインを消費しません","本機試玩不消耗正式賬戶的能量"]}
+ const t=(a,b)=>zh?a:(window.NanoI18n?.lang==='ja'?names[a]?.[0]:window.NanoI18n?.lang==='zh-Hant'?names[a]?.[1]:null)||b,name=g=>t(g.zh,g.en),tag=k=>t(...tags[k]),current=()=>list[pos],pad=i=>String(i).padStart(2,'0')
  const note=text=>{const n=$('nf-note');n.textContent=text;n.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,2000)}
  function save(k,v){try{localStorage.setItem('nf.'+k,JSON.stringify([...v]))}catch{note(t('浏览器未允许保存','Storage unavailable'))}}
  const chips=(set,keys=Object.keys(tags))=>keys.map(k=>'<button type="button" data-tag="'+k+'" aria-pressed="'+set.has(k)+'"><span>#</span> '+tag(k)+'</button>').join('')
@@ -62,7 +63,7 @@
   const wallet=btn('wallet','<i class="cream-coin">N</i><b id="cream-count"></b><span>+</span>','cream-wallet',t('我的能量','Wallet'))
   root.innerHTML='<div class="cream-head">'+logo+wallet+btn('prefs',icon('tune'),'cream-settings',prefs)+'</div><div class="nf-side">'+logo+nav('discover','discover',forYou)+nav('saved','heart',saved)+nav('library','grid',all)+
    '<div class="nf-rule"></div>'+btn('prefs',prefs+icon('tune'),'nf-pref',prefs)+'<div class="nf-chips" id="nf-tags"></div>'+
-   '<div class="nf-foot">'+controls()+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('能量','Coins')+' <b id="nf-coins"></b>')+'<div class="nf-links"><a href="help.html">'+t('帮助','Help')+'</a> · <a href="privacy.html">'+t('隐私','Privacy')+'</a></div></div></div>'+
+   '<div class="nf-foot">'+controls()+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('能量','Coins')+' <b id="nf-coins"></b>')+'<div class="nf-links"><a href="/help.html">'+t('帮助','Help')+'</a> · <a href="/privacy.html">'+t('隐私','Privacy')+'</a></div></div></div>'+
    '<div class="nf-center"><div id="nf-stage"><div id="nf-reel"></div>'+
    '<div id="nf-tools"></div><div id="nf-note" role="status" hidden></div></div>'+
    '<div class="nf-scroll">'+btn('up',icon('up'),'nf-disc',t('上一款','Previous game'))+'<div id="nf-number"></div>'+btn('down',icon('down'),'nf-disc',t('下一款','Next game'))+'</div></div>'
@@ -79,7 +80,7 @@
   $('nf-tags').innerHTML=chips(pref)
   root.querySelectorAll('[data-act="discover"],[data-act="saved"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.act===mode))
   root.querySelector('.nf-side [data-act="saved"]').dataset.count=fav.size||''
-  document.querySelectorAll('.nf-language select').forEach(s=>s.value=['zh-CN','en'].includes(requested)?requested:$('language-select').value)
+  document.querySelectorAll('.nf-language select').forEach(s=>s.value=['zh-CN','en','ja','zh-Hant'].includes(requested)?requested:$('language-select').value)
   syncBalance()
  }
  function build(id){
@@ -119,7 +120,7 @@
    const progress=document.createElement('div');progress.className='nf-progress';card.querySelector('.cream-scene').append(progress)
    v.ontimeupdate=()=>progress.style.transform='scaleX('+(v.currentTime/v.duration||0)+')'
    v.onerror=()=>{if(v.isConnected){v.remove();tools.querySelector('.nf-badge')?.remove()}}
-   v.src='assets/swipe/'+g.id+'.mp4';card.querySelector('.cream-scene').prepend(v);manage()
+   v.src='/assets/swipe/'+g.id+'.mp4';card.querySelector('.cream-scene').prepend(v);manage()
   }
  }
  function syncLike(){
@@ -250,12 +251,12 @@
    '</div>')
  }
  function more(){
-  panel('more',t('更多','More'),'<div class="nf-panel">'+controls()+nav('prefs','tune',t('滑动偏好','Preferences'))+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('我的能量','Wallet'))+nav('classic','grid',t('经典游戏厅','Classic arcade'))+'<div class="nf-links"><a href="help.html">'+t('帮助','Help')+'</a> · <a href="privacy.html">'+t('隐私','Privacy')+'</a></div></div>')
+  panel('more',t('更多','More'),'<div class="nf-panel">'+controls()+nav('prefs','tune',t('滑动偏好','Preferences'))+nav('wallet','coin',sandbox?t('试玩 · 不扣币','Free preview'):t('我的能量','Wallet'))+nav('classic','grid',t('经典游戏厅','Classic arcade'))+'<div class="nf-links"><a href="/help.html">'+t('帮助','Help')+'</a> · <a href="/privacy.html">'+t('隐私','Privacy')+'</a></div></div>')
   syncMenu()
  }
  function talk(){
   const id=current().id
-  panel('talk',t('留言','Comments')+' <span id="nf-total"></span>','<div class="nf-sub">'+name(current())+'<small>'+t('留言公开可见，请勿填写个人信息。','Comments are public. Keep personal details private.')+' <a href="privacy.html#comments" target="_blank" rel="noopener noreferrer">'+t('隐私','Privacy')+'</a></small></div><div id="nf-messages"></div><div id="nf-error" role="status"></div><form id="nf-post"><textarea maxlength="240" rows="1" placeholder="'+t('说说你的玩法…','Share a tip…')+'" aria-label="'+t('留言','Comment')+'"></textarea><button type="submit" aria-label="'+t('发送','Send')+'">'+icon('send')+'</button></form>')
+  panel('talk',t('留言','Comments')+' <span id="nf-total"></span>','<div class="nf-sub">'+name(current())+'<small>'+t('留言公开可见，请勿填写个人信息。','Comments are public. Keep personal details private.')+' <a href="/privacy.html#comments" target="_blank" rel="noopener noreferrer">'+t('隐私','Privacy')+'</a></small></div><div id="nf-messages"></div><div id="nf-error" role="status"></div><form id="nf-post"><textarea maxlength="240" rows="1" placeholder="'+t('说说你的玩法…','Share a tip…')+'" aria-label="'+t('留言','Comment')+'"></textarea><button type="submit" aria-label="'+t('发送','Send')+'">'+icon('send')+'</button></form>')
   const input=sheet.querySelector('textarea'),form=$('nf-post')
   input.value=drafts[id]||''
   input.oninput=()=>drafts[id]=input.value
@@ -303,7 +304,7 @@
   }finally{delete box.dataset.loading;form.lastChild.disabled=false;input.readOnly=false}
  }
  async function share(){
-  const url=new URL(location.pathname,location.origin);url.searchParams.set('game',current().id);url.searchParams.set('lang',zh?'zh-CN':'en')
+  const url=new URL(location.pathname,location.origin);url.searchParams.set('game',current().id);url.searchParams.set('lang',window.NanoI18n.lang)
   try{
    if(navigator.share&&!sandbox)await navigator.share({title:name(current()),url:url.href})
    else{await navigator.clipboard.writeText(url.href);note(sandbox?t('已复制本机试玩链接','Local preview link copied'):t('链接已复制','Link copied'))}
@@ -344,6 +345,18 @@
   el.addEventListener('change',e=>{if(e.target.matches('select')){window.NanoI18n.set(e.target.value);language()}})
  }
  function language(){
+  const selected=$('language-select').value
+  const pagePaths={"en":"/en/","ja":"/ja/","zh-Hant":"/zh-hant/","zh-CN":"/"}
+  const path=pagePaths[selected]||'/'
+  if(!sandbox&&location.pathname!==path){
+   const url=new URL(location.href)
+   url.pathname=path
+   url.searchParams.delete('lang')
+   if(current()?.id)url.searchParams.set('game',current().id)
+   if(selected==='zh-CN')url.searchParams.set('lang',selected)
+   location.assign(url.href)
+   return
+  }
   if(requested){
    const url=new URL(location.href);url.searchParams.delete('lang')
    history.replaceState(history.state,'',url);requested=null

@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nanofungames.com/</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/2048.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/snake.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/volleyball.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/drift-coast.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/signal-breaker.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/help.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nanofungames.com/privacy.html</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://nanofungames.com/</loc></url>
   <url><loc>https://nanofungames.com/classics/</loc></url>
   <url><loc>https://nanofungames.com/classics/stoneage/</loc></url>
   <url><loc>https://nanofungames.com/classics/crossgate/</loc></url>
   <url><loc>https://nanofungames.com/classics/wuxia/</loc></url>
   <url><loc>https://nanofungames.com/classics/qunxia/</loc></url>
+  <url><loc>https://nanofungames.com/en/</loc></url>
+  <url><loc>https://nanofungames.com/en/classics/</loc></url>
+  <url><loc>https://nanofungames.com/en/classics/stoneage/</loc></url>
+  <url><loc>https://nanofungames.com/en/classics/crossgate/</loc></url>
+  <url><loc>https://nanofungames.com/en/classics/wuxia/</loc></url>
+  <url><loc>https://nanofungames.com/en/classics/qunxia/</loc></url>
+  <url><loc>https://nanofungames.com/ja/</loc></url>
+  <url><loc>https://nanofungames.com/ja/classics/</loc></url>
+  <url><loc>https://nanofungames.com/ja/classics/stoneage/</loc></url>
+  <url><loc>https://nanofungames.com/ja/classics/crossgate/</loc></url>
+  <url><loc>https://nanofungames.com/ja/classics/wuxia/</loc></url>
+  <url><loc>https://nanofungames.com/ja/classics/qunxia/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/classics/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/classics/stoneage/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/classics/crossgate/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/classics/wuxia/</loc></url>
+  <url><loc>https://nanofungames.com/zh-hant/classics/qunxia/</loc></url>
+  <url><loc>https://nanofungames.com/2048.html</loc></url>
+  <url><loc>https://nanofungames.com/snake.html</loc></url>
+  <url><loc>https://nanofungames.com/volleyball.html</loc></url>
+  <url><loc>https://nanofungames.com/drift-coast.html</loc></url>
+  <url><loc>https://nanofungames.com/signal-breaker.html</loc></url>
+  <url><loc>https://nanofungames.com/swordflight.html</loc></url>
+  <url><loc>https://nanofungames.com/help.html</loc></url>
+  <url><loc>https://nanofungames.com/privacy.html</loc></url>
 </urlset>

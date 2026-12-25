@@ -1,0 +1,86 @@
+/* Home directory and native language links on the Classics pages. */
+.nf-games-index{max-width:1150px;margin:44px auto;padding:0 5%;line-height:1.75}
+.nf-games-index a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.nf-games-index div{display:flex;gap:18px;flex-wrap:wrap}
+.nf-games-index p{margin-block:12px}
+.nf-languages{position:relative;flex:none;border:0}
+.nf-languages summary{min-width:44px;min-height:44px;gap:5px;font:14px/1.2 system-ui,sans-serif;justify-content:center;padding:0;color:var(--gold)}
+.nf-languages>div{position:absolute;right:-10px;top:calc(100% + 6px);width:148px;border-radius:12px;border:1px solid #ffdd9760;box-shadow:0 12px 48px #02061266;background:#0a1625;padding:5px}
+.nf-languages a{display:flex;align-items:center;padding:8px 14px;min-height:44px;color:#eee;font-size:15px;border-radius:7px}
+.nf-languages a:hover,.nf-languages [aria-current]{color:#ffdf9f;background:#ffdc991a}
+html:not([lang="zh-CN"]) .feature,html:not([lang="zh-CN"]) .home{--pen:"Palatino Linotype",Georgia,"Yu Mincho","Noto Serif JP","PMingLiU",serif}
+html:lang(en) :is(.feature,.home) :is(.heading h2,.subtitle,.btn,.picktext strong,.game-mark,.kicker,.tip,.tabs button,.subhead,nav a){letter-spacing:normal;text-transform:none}
+html:lang(en) .game-mark span{font:bold clamp(17px,1.55vw,26px)/1.14 Georgia,serif}
+html:lang(en) .seal{display:none}
+html:lang(en) .titlerow :is(h1,h2){font:normal clamp(41px,5.05vw,100px)/1.06 Georgia,serif;letter-spacing:-.04em;max-width:11em;text-wrap:balance}
+html:lang(en) .lead p{max-width:min(49vw,600px);line-height:1.6;letter-spacing:.01em}
+html:lang(en) .lead .subtitle{font-size:clamp(17px,1.5vw,26px)}
+html:lang(en) .heading h2{font-size:clamp(36px,4.5vw,68px);text-wrap:balance}
+html:lang(en) .heading p{max-width:48em;margin-inline:auto}
+html:lang(en) .home .picktext strong{white-space:normal;font-size:clamp(15px,1.5vw,25px)}
+html:lang(en) .home .picktext{max-width:80%}
+html:lang(en) .game-info h3{font-size:21px;line-height:1.2}
+html:lang(en) .game-route .btn{white-space:nowrap}
+html:lang(en) .pets figcaption{font-size:clamp(14px,1.45vw,21px);overflow-wrap:anywhere}
+html:not([lang=zh-CN]) :is(.home,.feature) .tabs{flex-wrap:wrap;gap:6px}
+html:not([lang=zh-CN]) .release .release-mobile h3{letter-spacing:0}
+html:lang(ja) .lead .kicker{letter-spacing:.06em}
+html:lang(ja) .titlerow h2{font-size:min(7.4vw,11vh)}
+html:lang(ja) .home .picktext strong{font-size:clamp(15px,1.5vw,24px)}
+html:lang(ja) .home .game-route .btn{min-width:0;padding-inline:12px;letter-spacing:0}
+html:lang(ja) .game-info h3{font-size:21px}
+html:lang(ja) .release .btn{font-size:15px;letter-spacing:0}
+@media(min-width:1021px){
+ .home header,.feature header{gap:clamp(12px,1.35vw,24px)}
+ .feature header nav{gap:clamp(10px,1.45vw,28px)}
+ html:lang(en) .feature header nav,html:lang(ja) .feature header nav{gap:1.18vw}
+ html:not([lang=zh-CN]) .feature header nav a{font-size:14px;letter-spacing:0}
+}
+@media(min-width:1021px) and (max-width:1190px){
+ .feature header .tip,.home header .tip{padding-inline:12px;font-size:13px}
+ .feature header .tip svg{display:none}
+ .feature header .game-mark{gap:6px;font-size:21px}
+ .feature header .game-mark img{width:32px;height:32px}
+ html:lang(en) .feature header .game-mark{max-width:148px;white-space:normal}
+ html:lang(ja) .feature header nav a,html:lang(en) .feature header nav a{font-size:13px}
+}
+@media(max-width:760px){
+ .nf-languages>div{right:-26px}
+ .feature header .game-mark{gap:6px;font-size:clamp(17px,5vw,23px)}
+ .home header .brand{font-size:clamp(15px,4vw,21px)}
+ html:lang(en) .game-mark span{font-size:clamp(15px,4.2vw,20px);white-space:normal;max-width:10em}
+ html:lang(en) .lead p{max-width:100%;margin-inline:auto;font-size:14px;line-height:1.5}
+ html:lang(en) .lead .kicker{font-size:13px;gap:8px}
+ html:lang(en) .titlerow :is(h1,h2){font-size:clamp(31px,8.55vw,57px);max-width:100%;margin:auto}
+ html:lang(ja) .titlerow :is(h1,h2){font-size:clamp(31px,8.8vw,57px)}
+ html:lang(ja) .lead .kicker{font-size:12px;gap:6px}
+ html:lang(ja) .lead .subtitle{font-size:17px}
+ html:lang(en) .lead .subtitle{font-size:16px}
+ html:not([lang=zh-CN]) .lead .btn{letter-spacing:0;font-size:14px;padding:0 8px;gap:5px}
+ html:lang(en) .release .heading h2{font-size:clamp(29px,8vw,49px)}
+ html:lang(en) .heading h2{font-size:34px}
+ html:lang(en) .release .heading p{letter-spacing:0}
+ html:lang(en) .home .picktext{max-width:none}
+ html:lang(en) .home .picktext strong,html:lang(ja) .home .picktext strong{font:normal 12px/1.12 system-ui;white-space:normal}
+ html:lang(en) .home .game-route img,html:lang(ja) .home .game-route img{display:none}
+ html:lang(en) .game-info h3,html:lang(ja) .game-info h3{font-size:18px}
+ html:lang(en) .game-info span,html:lang(ja) .game-info span{font-size:11px;line-height:1.35;margin-top:5px}
+ html:lang(en) .release-mobile h3{font-size:17px}
+ html:lang(en) .release .release-mobile p{font-size:12px}
+ html:lang(en) .home .tabs button{min-width:0;padding:9px 8px;font-size:14px}
+}
+@media(max-width:480px){
+ header .nf-languages summary{min-width:34px}
+ header .nf-languages summary span{display:none}
+ .home header .tip,.feature header .tip{font-size:12px;letter-spacing:0;gap:4px;padding-inline:9px}
+}
+@media(max-width:400px){
+ .home header .tip svg,.feature header .tip svg{display:none}
+ .home header .brand svg{width:24px}
+ .feature header .game-mark img{width:25px;height:25px}
+ html:lang(ja) .feature .release .btn{font-size:14px;gap:4px}
+}
+@media(max-width:350px){
+ .home header .tip,.feature header .tip{display:none}
+ html:lang(ja) .release .btn svg{display:none}
+}
