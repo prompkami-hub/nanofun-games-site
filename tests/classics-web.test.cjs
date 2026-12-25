@@ -33,16 +33,28 @@ test('Classics offers only the published Windows builds with matching checksums,
  for(const path of ['',...Object.keys(builds)]){
  const s=read('docs/classics/'+path+'index.html')
  assert.doesNotMatch(s,/localhost|127\.0\.0|[A-Za-z]:\\|\.aab|\.apk|href="[^"]*\.exe|play\.google|apps\.apple|drive\.google|测试收件箱|data-valid|本地预览|本地演示|模拟支付|buy\.stripe\.com|example\.com|暂未开放公开下载|试玩进度/i)
- const expected=path?[builds[path]]:Object.values(builds)
+ const expected=path?[builds[path]]:[]
  const urls=Array.from(s.matchAll(/href="([^"]*\.zip[^"]*)"/gi),m=>m[1])
  assert.deepEqual(urls.sort(),expected.map(([name])=>release+'NanoFun-'+name+'-Windows-x64-v1.0.0.zip').sort())
  if(path){
    const [name,digest]=builds[path]
-   assert.ok(s.includes(name+'.exe')&&s.includes('<code>'+digest+'</code>'),path)
+   const bottom=s.split('id="download"')[1].split('</main>')[0]
+   assert.ok(bottom.includes(name+'.exe')&&bottom.includes('<code class="checksum">'+digest+'</code>'),path)
+   assert.ok(bottom.includes(urls[0])&&bottom.includes('全部解压'),path)
+   assert.ok(s.indexOf('id="faq"')>0&&s.indexOf('id="download"')>s.indexOf('id="faq"'))
+   assert.doesNotMatch(bottom,/<section\b/)
+   assert.equal((s.match(/href="#download"/g)||[]).length,2)
+   assert.equal((s.match(/<button[^>]*disabled[^>]*>[^<]*Coming Soon<\/button>/g)||[]).length,2)
+   for(const platform of ['Android','iOS'])assert.ok(bottom.includes(platform+' 即将推出'))
+ }else{
+   assert.doesNotMatch(s,/href="#download"|releases\/download|data-windows=/)
+   for(const slug of Object.keys(builds)){
+     const hero=s.split('data-game="'+slug.slice(0,-1)+'"')[1].split('</article>')[0]
+     assert.ok(hero.includes('href="'+slug+'#download"'),slug)
+     assert.ok(s.split('id="download"')[1].includes('href="'+slug+'#download"'))
+   }
+   assert.match(s,/<a href="qunxia\/#download" data-active-download>/)
  }
- const mobile=s.match(/<button[^>]*disabled[^>]*>[^<]*Coming Soon<\/button>/g)||[]
- assert.equal(mobile.length,2)
- assert.match(mobile.join(''),/Android.*iOS/)
  for(const token of ['id="download"','data-tip','data-web-vip','offers.js','windows.css','wallet-client.js'])assert.ok(s.includes(token),path+token)
  assert.match(s,/随赠 999/)
  assert.match(s,/Windows 版永久免费/)

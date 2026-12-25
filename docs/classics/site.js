@@ -7,6 +7,9 @@ const home = document.body.classList.contains('home')
 const slides = $$('.slide')
 let selected=slides.findIndex(slide=>slide.classList.contains('on'))
 function series(key) {
+  // The header follows the game selected in the hero or the gallery.
+  const target = $('.slide[data-game="'+key+'"] a[href$="#download"]')
+  if(target)$('[data-active-download]').href=target.href
   $$('[data-series]').forEach(el=>el.hidden=el.dataset.series!==key)
   pressed('[data-series-btn]',$(`[data-series-btn="${key}"]`))
 }
@@ -26,7 +29,7 @@ function change(i){
 if(home){
   change(Math.max(0,selected))
   on('[data-pick]',el=>change(+el.dataset.pick))
-  on('[data-series-btn]',el=>series(el.dataset.seriesBtn))
+  on('[data-series-btn]',el=>change(slides.findIndex(s=>s.dataset.game===el.dataset.seriesBtn)))
   on('[data-step]',el=>change(selected+Number(el.dataset.step)))
   const gesture=$('.hero')
   let start

@@ -1,32 +1,114 @@
-/* Windows collection and mobile availability */
-#download .heading{margin-bottom:32px}
-#download .heading p{max-width:46em;margin:12px auto 0}
-.dl-row{max-width:1020px;display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:18px}
-.dl-card{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 18px 23px;gap:16px;border:1px solid #f0ce972c;border-radius:8px;background:#080e169c}
-.dl-win{background:linear-gradient(150deg,#fbd49413,transparent),#080f17aa;border-color:#edcb8999;box-shadow:inset 0 0 0 4px #080e1630}
-.dl-card>div{display:flex;align-items:center;justify-content:center;gap:10px;color:#b0b7bd;font:26px Georgia,"Microsoft YaHei",serif}
-.dl-card svg{width:27px;height:27px;fill:currentColor;flex:none}
-.dl-card.dl-win>div{color:var(--gold)}
-.dl-card p{color:#a7b1bc;font-size:14px;letter-spacing:.04em;line-height:1.6}
-.dl-win p{color:#eadfc8}
-.dl-card .btn{width:100%;min-width:0;font:600 17px/1.2 "Microsoft YaHei",sans-serif;height:52px;letter-spacing:.06em;gap:8px}
-.dl-card .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-.dl-card .btn:disabled{background:#858e9c1a;border:1px solid #a2aaba40;color:#a1acb8;cursor:not-allowed;filter:none;box-shadow:none;transform:none;letter-spacing:.03em;font-weight:400}
-.dl-help{max-width:900px;color:#c4c9d1;line-height:1.8;margin:26px auto 0;text-align:center;font-size:15px}
-.dl-help strong{color:var(--gold);overflow-wrap:anywhere;font-weight:500}
-.dl-help a{color:var(--gold);text-underline-offset:4px;text-decoration:underline}
-.dl-check{margin-top:12px}
-.dl-check summary{display:inline-flex;color:#c2b28f;cursor:pointer;padding:6px;font-size:13px}
-.dl-check code{display:block;overflow-wrap:anywhere;margin-top:6px}
-.dl-library{max-width:1060px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dl-game{background:#080d1694;border:1px solid #e2c18555;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:16px;padding:14px}
-.dl-game img{width:88px;height:88px;object-fit:cover;object-position:70% 44%;border-radius:4px}
-.dl-game h3{font:normal 23px/1.5 var(--serif);color:#ffedc3}
-.dl-game p{font-size:13px;line-height:1.9;color:#b5c1cb}
-.dl-game .btn{font-size:15px;height:46px;min-width:0;padding:0 19px;gap:7px}
-.dl-game .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.dl-mobile{display:flex;gap:12px;justify-content:center;margin:26px auto 0}
-.dl-mobile button:disabled{min-height:48px;padding:10px 20px;background:#808b9719;border:1px solid #8894aa44;color:#9ba6b3;border-radius:25px;cursor:not-allowed;font-size:14px}
+/* Direct links to a release should settle below the fixed navigation immediately. */
+html:has(#download:target){scroll-behavior:auto}
+#download{scroll-margin-top:2px}
+.feature header .game-mark{font:400 clamp(23px,2vw,33px)/1 var(--pen);letter-spacing:.09em;gap:12px}
+.game-mark img{width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:70% 42%;border:1px solid #f5d49577}
+.game-routes{max-width:1090px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-route,.game-info{display:flex;align-items:center;gap:16px}
+.game-route{padding:14px 20px 14px 14px;background:linear-gradient(115deg,var(--base),#08111ee6);border-radius:12px;border:1px solid #e2c18545}
+.game-info{flex:1}
+.game-info img{object-fit:cover;object-position:71% 40%;border-radius:7px}
+.game-info h3{font:400 26px/1.5 var(--pen);color:#ffedc3;letter-spacing:.06em}
+.game-info span{font-size:13px;color:#c1ccce}
+.game-route .btn{min-width:0;gap:6px;padding:0 18px;height:46px;font-size:15px;letter-spacing:1px}
+.feature #download{isolation:isolate;min-height:calc(100svh - var(--head));background:var(--wash);padding-block:clamp(40px,6svh,86px) 54px}
+#download:focus{outline:none}
+.release .release-art{max-width:none;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.release-art img{width:100%;height:clamp(650px,65vw,100%);object-fit:cover;object-position:50% 35%;mask-image:linear-gradient(#000 65%,transparent)}
+.feature[data-theme=stoneage] .release-art img{object-position:50% 52%}
+.feature[data-theme=crossgate] .release-art img{object-position:50% 55%}
+.release-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#070e1c80,#070d16a3 44%,var(--wash) 90%),linear-gradient(90deg,#080e172b,#070d1659 40% 60%,#080e172b)}
+.release .heading{margin-bottom:clamp(24px,3.7vh,46px);text-shadow:0 2px 12px #070e19}
+.release .heading .kicker{font-size:14px;letter-spacing:4px;color:#ffe0a3}
+.release .heading h2{font-size:clamp(52px,5.4vw,82px);letter-spacing:.1em;text-indent:.1em;margin:.18em 0;color:#fff2d7}
+.feature #download .heading p{margin:0 auto;color:#f4eee3;font:17px/1.85 var(--serif);letter-spacing:.05em}
+.release-grid,.release-steps,.release-notes{max-width:1080px}
+.release-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:18px}
+.release-grid article{padding:clamp(22px,2vw,32px);border-radius:16px;backdrop-filter:blur(13px);border:1px solid #fff0d42c;background:#0c1321d4;box-shadow:0 10px 30px #02070b20}
+.release-grid .release-win{grid-row:span 2;background:linear-gradient(125deg,color-mix(in srgb,var(--base) 80%,transparent),#111623ea);border-color:#eacf9282}
+.release-grid h3{font:600 25px/1.2 var(--serif);display:flex;align-items:center;gap:12px;letter-spacing:.02em;color:#fff2d8}
+.release-grid h3 svg{width:25px;height:25px;fill:currentColor}
+.release-grid h3 span{font:13px/1.75 "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#ffe2ac;background:#e6ba611e;padding:2px 11px;border-radius:18px;border:1px solid #f1c77847}
+.release-grid p{font-size:15px;color:#ccd2d9;line-height:1.7;margin-top:12px}
+.release-file{display:flex;gap:14px;align-items:center;padding:15px;margin:19px 0;background:#ffffff0d;border:1px solid #fff2;border-radius:10px}
+.release-file .ico{width:31px;height:31px;color:#f4d294;stroke-width:1.35}
+.release-file div{flex:1;min-width:0}
+.release-file strong{font-size:14px;display:block;overflow-wrap:anywhere;font-weight:500;line-height:1.5}
+.release-file small{font-size:13px;display:block;color:#b6c3cc;margin-top:4px}
+.release-file b{color:#f6dfb2;font:normal 17px/1.35 Georgia,serif;white-space:nowrap}
+.release-grid .btn{width:100%;min-width:0;height:52px;font-size:17px;gap:10px;letter-spacing:.05em}
+.release-mobile{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.release-mobile h3{font-size:23px;color:#d7d9e0}
+.release-mobile p{margin-top:8px;color:#a8b0bc;font-size:14px}
+.release-mobile button:disabled{border-radius:26px;color:#b3bbc5;background:#a2abbb14;border:1px solid #9eabba47;height:44px;padding:0 17px;cursor:not-allowed;font:15px Georgia,serif;white-space:nowrap}
+.release-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;list-style:none;margin-block:34px 20px;padding:26px 0 18px;border-top:1px solid #efd5a038;counter-reset:step}
+.release-steps li{position:relative;counter-increment:step;padding-left:46px}
+.release-steps li:before{content:counter(step);position:absolute;left:0;top:0;font:italic 20px/32px Georgia,serif;color:var(--gold);width:32px;text-align:center;border-radius:50%;border:1px solid #ebcf9480}
+.release-steps strong{color:#ffe6b8;font:600 17px/1.8 var(--serif);overflow-wrap:anywhere}
+.release-steps p,.release-notes p{margin-top:6px;color:#cbd2d7;font-size:14px;line-height:1.85}
+.release-notes{border-top:1px solid var(--line)}
+.release-notes summary{font-size:15px;color:#e6ded1;padding:15px 0}
+.release-notes summary:hover,.release-notes code{color:var(--gold)}
+.release-notes p{margin:0 0 19px}
+.release-notes code{overflow-wrap:anywhere}
+.release-notes .checksum{display:block;margin-top:8px;user-select:all}
+@media(max-width:1050px){
+ .game-routes{grid-template-columns:1fr;max-width:660px}
+ .release-grid{grid-template-columns:minmax(0,1.5fr) minmax(286px,1fr)}
+ .release-grid article{padding:20px}
+ .release-mobile button:disabled{padding:0 12px}
+}
+@media(max-width:860px){
+ .release-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .release-win{grid-column:1/-1}
+ .release-mobile{flex-direction:column;text-align:center}
+ .release-mobile h3{justify-content:center}
+ .release-mobile button:disabled{width:100%}
+ .release-steps{grid-template-columns:1fr;gap:18px;margin-top:24px}
+ .release-steps p{margin-top:2px}
+}
+@media(max-width:650px){
+ .feature header .game-mark{font-size:clamp(18px,5.85vw,25px);gap:8px;letter-spacing:.04em}
+ .game-mark img{width:32px;height:32px;border-radius:8px}
+ .game-route,.game-info{gap:10px}
+ .game-route{padding:10px}
+ .game-info img{width:54px;height:68px}
+ .game-info h3{font-size:clamp(18px,5.3vw,24px);letter-spacing:.03em}
+ .game-info span{font-size:12px;display:block}
+ .game-route .btn{font-size:14px;letter-spacing:0;padding:0 14px;flex:none}
+ .game-route .btn .ico{display:none}
+ .feature #download{padding-block:36px}
+ .release .heading h2{font-size:clamp(40px,11.8vw,55px);margin:.27em 0;letter-spacing:.07em}
+ .feature #download .heading p{font:14px/1.8 "Microsoft YaHei",sans-serif;letter-spacing:0;text-wrap:pretty}
+ .release-art img{height:62%;object-position:65% top;mask-image:linear-gradient(#000 55%,transparent)}
+ .release-grid .release-win{padding:18px 16px}
+ .release-win h3{font-size:23px}
+ .release-win p{font-size:14px;margin-top:10px;text-wrap:pretty}
+ .release-file{padding:12px;gap:8px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+ .release-file .ico{display:none}
+ .release-file div{display:contents}
+ .release-file strong{font-size:13px;grid-column:1/-1}
+ .release-file small{font-size:12px;margin:0}
+ .release-file b{font-size:14px}
+ .release-grid .btn{font-size:16px;height:48px;padding-inline:8px;white-space:nowrap}
+ .release-grid .release-mobile{padding:17px 10px 12px}
+ .release-mobile h3{font-size:20px;gap:8px}
+ .release-mobile h3 svg{height:20px;width:20px}
+ .release-mobile p{margin-top:5px;font-size:13px}
+ .release-mobile button:disabled{font-size:14px;height:40px;padding:0 4px}
+}
+@media(max-width:370px){
+ .home #download .kicker{font-size:11px;letter-spacing:2px;gap:8px}
+ .game-info img{display:none}
+ .game-mark img{width:27px;height:27px}
+ .release-file small{font-size:11px}
+ .release-file time{display:block}
+ .release-grid .btn{font-size:15px;gap:6px}
+ .release-file b{font-size:13px}
+ .release .heading h2{font-size:38px}
+ .release-mobile h3{font-size:18px}
+}
+
 body:has(#nf-offer[open]){overflow:hidden}
 #nf-offer{position:fixed;inset:0;margin:auto;box-sizing:border-box;max-width:none;width:min(458px,calc(100vw - 26px));max-height:min(94vh,94dvh);padding:32px 32px 18px;overscroll-behavior:contain;overflow:auto;border:1px solid #e3be7d99;border-radius:16px;background:radial-gradient(ellipse 110% 72% at 20% -10%,var(--halo),transparent 90%),#0d1720;color:#fff6e8;box-shadow:0 18px 100px #0009;text-align:left;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;scrollbar-width:thin}
 #nf-offer::backdrop{background:#040915bc;backdrop-filter:blur(6px)}
@@ -55,26 +137,6 @@ body:has(#nf-offer[open]){overflow:hidden}
 #nf-offer :is(.offer-switch,.offer-fallback,.offer-skip){color:#e0c08b;line-height:1.4;font-size:14px;padding:10px;min-height:44px}
 #nf-offer .offer-skip{display:block;width:100%;margin-top:2px;color:#c4ced7}
 #nf-offer :is(.offer-switch,.offer-fallback,.offer-skip):hover{color:white}
-@media(max-width:960px){
- .dl-library{grid-template-columns:1fr;max-width:620px}
- .dl-row{gap:12px}
- .dl-card{padding-inline:12px}
-}
-@media(max-width:720px){
- .dl-row{max-width:430px;grid-template-columns:1fr 1fr}
- .dl-card{padding:20px 10px 14px;gap:12px}
- .dl-card.dl-win{grid-column:1/-1;padding:23px}
- .dl-card:not(.dl-win)>div{font-size:20px}
- .dl-card:not(.dl-win) svg{width:20px;height:20px}
- .dl-card .btn:disabled{font-size:14px;letter-spacing:0;padding-inline:4px}
- .dl-help{font-size:14px;text-wrap:pretty}
- .dl-game{padding:10px;gap:10px;grid-template-columns:60px 1fr auto}
- .dl-game img{width:60px;height:68px}
- .dl-game .btn{padding:0 14px;font-size:14px}
- .dl-game h3{font-size:17px}
- .dl-game p{font-size:12px}
- .dl-mobile button:disabled{font-size:13px;padding:8px}
-}
 @media(max-width:470px){
  #nf-offer{padding:25px 20px 10px}
  #nf-offer h2{font-size:23px}
@@ -82,6 +144,5 @@ body:has(#nf-offer[open]){overflow:hidden}
  #nf-offer .offer-summary img{width:68px;height:68px}
  #nf-offer .offer-price b{font-size:28px}
  #nf-offer li{font-size:14px}
- .dl-game .btn svg{display:none}
 }
-@media(max-width:365px){.dl-game{grid-template-columns:1fr auto}.dl-game img{display:none}#nf-offer h2{font-size:20px}}
+@media(max-width:365px){#nf-offer h2{font-size:20px}}
