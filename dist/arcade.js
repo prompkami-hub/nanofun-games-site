@@ -77,7 +77,7 @@
   });
   $('coins-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('coins_999'));}catch(e){$('wallet-message').textContent=message(e);}});
   $('vip-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('vip_month'));}catch(e){$('wallet-message').textContent=message(e);}});
-  document.querySelectorAll('[data-open-wallet]').forEach(button=>button.addEventListener('click',()=>openWallet()));
+  document.querySelectorAll('[data-open-wallet]').forEach(button=>button.addEventListener('click',()=>button.dataset.offer?showOffer('#'+button.dataset.offer):openWallet()));
   $('wallet-button').addEventListener('click',()=>openWallet());$('claim-entry').addEventListener('click',()=>openWallet());$('game-wallet').addEventListener('click',()=>openWallet());
   ['how-button','privacy-button'].forEach(id=>$(id).addEventListener('click',()=>$('info-dialog').showModal()));
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
@@ -178,19 +178,24 @@
   }
   $('wallet-dialog').addEventListener('close',()=>{
     $('wallet-dialog').removeAttribute('data-coffee');
+    $('wallet-dialog').removeAttribute('data-month');
     document.querySelectorAll('.topup-options .selected-offer').forEach(el=>el.classList.remove('selected-offer'));
   });
   function routeOffer(){
     if(new URL(location.href).searchParams.get('session_id'))return;
     if(!['#coins','#coffee','#vip-month','#account'].includes(location.hash))return;
-    $('wallet-dialog').toggleAttribute('data-coffee',location.hash==='#coffee');
-    const target=location.hash==='#vip-month'?'vip-buy':location.hash==='#account'?'':'coins-buy';
+    showOffer(location.hash);
+  }
+  function showOffer(hash){
+    $('wallet-dialog').toggleAttribute('data-coffee',hash==='#coffee');
+    $('wallet-dialog').toggleAttribute('data-month',hash==='#vip-month');
+    const target=hash==='#vip-month'?'vip-buy':hash==='#account'?'':'coins-buy';
     document.querySelectorAll('.topup-options section').forEach(el=>el.classList.toggle('selected-offer',!!target&&el.contains($(target))));
     openWallet();
-    if(target&&wallet?.kind==='email')$(target).closest('section').scrollIntoView({block:'nearest'});
+    $('wallet-dialog').scrollTop=0;
   }
   if(new URL(location.href).searchParams.get('session_id'))ready.then(verifyReturn);
-  else ready.then(routeOffer);
+  else routeOffer();
   window.addEventListener('hashchange',routeOffer);
   render();
 })();

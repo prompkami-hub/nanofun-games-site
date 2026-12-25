@@ -96,11 +96,10 @@ on('#artbox',(el,e)=>{
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')toggleMenu(false)
+ if(document.querySelector('#nf-offer[open]'))return
  if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea'))return
  const direction=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
  if(!direction)return
  if(box.open)showImage(frame+direction)
  else if(home&&scrollY<innerHeight*.5)change(selected+direction)
 })
-on('[data-tip]',()=>location.assign('/?lang=zh-CN#coffee'))
-on('[data-web-vip]',()=>location.assign('/?lang=zh-CN#vip-month'))

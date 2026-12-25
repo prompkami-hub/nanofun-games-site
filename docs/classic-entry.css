@@ -104,3 +104,15 @@ html:not([lang=zh-CN]) #nf .classics-games .wall-qunxia b{white-space:normal;fon
 #wallet-dialog .nf-coffee-summary strong{font-size:18px;color:#8f410e}
 #wallet-dialog .nf-coffee-summary p,#wallet-dialog[data-coffee] .nf-coffee-login{margin:6px 0 0;font-size:14px;line-height:1.55}
 #wallet-dialog[data-coffee] .nf-coffee-login{margin-bottom:12px;color:#674939}
+
+#wallet-dialog .nf-vip-only{display:none}
+#wallet-dialog[data-month] .nf-vip-only{display:block}
+#wallet-dialog[data-month] .nf-wallet-heading,#wallet-dialog[data-month]>.eyebrow,
+#wallet-dialog[data-month] .topup-options section:not(.selected-offer),
+#wallet-dialog[data-month]:has(#email-form:not([hidden])) :is(#account-panel,.topup-options),
+#wallet-dialog[data-month]:has(#email-send:enabled):has(#email-form:not([hidden])) #guest-status{display:none}
+#wallet-dialog[data-month] #wallet-title{margin:6px 34px 16px 0}
+#wallet-dialog[data-month] .nf-vip-intro{display:flex;gap:14px;align-items:center;padding:14px;background:#fff1cd;color:#613612;border:1px solid #ecd7a8;border-radius:16px;margin-bottom:14px}
+#wallet-dialog .nf-vip-intro img{border-radius:12px;flex:none;width:clamp(48px,12vw,72px);height:auto}
+#wallet-dialog .nf-vip-intro p,#wallet-dialog[data-month] .nf-coffee-login{margin:5px 0 0;line-height:1.55;font-size:14px}
+#wallet-dialog[data-month] .nf-coffee-login{margin-bottom:12px;color:#674939}

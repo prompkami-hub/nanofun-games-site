@@ -1,5 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{test}=require('node:test')
 const {createWalletClient}=require('../dist/wallet-client.js')
+const vm=require('node:vm')
 const read=p=>fs.readFileSync(p,'utf8')
 test('Checkout binds the correct active NanoFun links to the verified account, and respects server locks',async()=>{
  const id='nf_00000000-1111-2222-3333-444444444444'
@@ -18,11 +19,31 @@ test('Checkout binds the correct active NanoFun links to the verified account, a
  await api.refresh()
  assert.throws(()=>api.checkoutUrl('vip_month'))
 })
-test('Classics public pages contain no private downloads or simulated checkout and assets resolve',()=>{
- for(const path of ['','stoneage/','crossgate/','wuxia/','qunxia/']){
+test('Classics offers only the published Windows builds with matching checksums, mobile is disabled and local assets resolve',()=>{
+ const builds={
+   'stoneage/':['StoneAge001','17dabb9aae1d633d3fa07037a68b7c967746532e28a6ed41c4c04fecbea12f43'],
+   'crossgate/':['Crossgate002','2711d69a4a3d5c2a6ca4d52b360100e589e76283b494938aa271245a0b56dd98'],
+   'wuxia/':['HuanLing003','87be7eee3230a1631ca31dfca47a4b75fc11f9e31f01295fc2b48f13cc66b6ef'],
+   'qunxia/':['QunXia006','c78df11fc383179c12ed485ace5f2f922c23ee5a00a4cca62a60e1a1f061a932']
+ }
+ const release='https://github.com/prompkami-hub/nanofun-games-site/releases/download/classics-win-v1.0.0/'
+ const deployment=JSON.parse(read('docs/deployment.json'))
+ assert.equal(deployment.classics_downloads,true)
+ assert.equal(deployment.classics_mobile_downloads,false)
+ for(const path of ['',...Object.keys(builds)]){
  const s=read('docs/classics/'+path+'index.html')
- assert.doesNotMatch(s,/localhost|127\.0\.0|[A-Za-z]:\\|\.aab|\.apk|\.exe|\.zip|play\.google|drive\.google|测试收件箱|data-valid|本地预览|本地演示|模拟支付|buy\.stripe\.com|example\.com/i)
- assert.match(s,/暂未开放公开下载/)
+ assert.doesNotMatch(s,/localhost|127\.0\.0|[A-Za-z]:\\|\.aab|\.apk|href="[^"]*\.exe|play\.google|apps\.apple|drive\.google|测试收件箱|data-valid|本地预览|本地演示|模拟支付|buy\.stripe\.com|example\.com|暂未开放公开下载|试玩进度/i)
+ const expected=path?[builds[path]]:Object.values(builds)
+ const urls=Array.from(s.matchAll(/href="([^"]*\.zip[^"]*)"/gi),m=>m[1])
+ assert.deepEqual(urls.sort(),expected.map(([name])=>release+'NanoFun-'+name+'-Windows-x64-v1.0.0.zip').sort())
+ if(path){
+   const [name,digest]=builds[path]
+   assert.ok(s.includes(name+'.exe')&&s.includes('<code>'+digest+'</code>'),path)
+ }
+ const mobile=s.match(/<button[^>]*disabled[^>]*>[^<]*Coming Soon<\/button>/g)||[]
+ assert.equal(mobile.length,2)
+ assert.match(mobile.join(''),/Android.*iOS/)
+ for(const token of ['id="download"','data-tip','data-web-vip','offers.js','windows.css','wallet-client.js'])assert.ok(s.includes(token),path+token)
  assert.match(s,/随赠 999/)
  assert.match(s,/Windows 版永久免费/)
  assert.match(s,/手机版免费玩/)
@@ -44,6 +65,75 @@ test('Windows support links describe the one-time coffee gift before sign-in and
  assert.ok(html.indexOf('nf-coffee-summary')<html.indexOf('id="email-form"'))
  assert.match(html,/nf-coffee-summary[^]*?\$0\.99 USD · 一次性[^]*?自愿支持一次，随赠 999 枚官网小游戏币/)
  assert.match(html,/验证不会扣款/)
- assert.match(read('docs/arcade.js'),/toggleAttribute\('data-coffee',location\.hash==='#coffee'\)/)
+ assert.match(html,/nf-vip-only[^]*?\$9\.99 USD \/ 月 · 自动续费/)
+ assert.match(read('docs/arcade.js'),/toggleAttribute\('data-coffee',hash==='#coffee'\)/)
+ assert.match(read('docs/arcade.js'),/toggleAttribute\('data-month',hash==='#vip-month'\)/)
+ assert.match(read('docs/arcade.js'),/else routeOffer\(\)/)
+ assert.doesNotMatch(read('docs/classics/site.js'),/location\.assign\([^)]*#(?:coffee|vip-month)/)
+ for(const name of ['coffee','vip-month'])assert.ok(read('docs/index.html').includes('data-offer="'+name+'"'))
  assert.match(read('docs/arcade.js'),/removeAttribute\('data-coffee'\)/)
+})
+
+test('Both Classics offers wait for email login and explicit confirmation, then recheck the account before checkout',async()=>{
+ for(const vip of [false,true]){
+   const parts=new Map()
+   function element(key){
+     if(!parts.has(key))parts.set(key,{
+       addEventListener(k,fn){this[k]=fn},querySelector:element,querySelectorAll:()=>[],
+       setAttribute(){},hasAttribute:()=>vip,replaceChildren(){},reset(){},focus(){},
+       showModal(){this.open=true}
+     })
+     return parts.get(key)
+   }
+   const trigger=element('trigger'),box=element('dialog'),calls=[],redirects=[]
+   let token=null
+   const localStorage={getItem:()=>token,setItem:(_,v)=>{token=v}}
+   const account={ok:true,player_id:'nf_00000000-1111-2222-3333-444444444444',kind:'email',checkout_ready:{vip_month:true,coins_999:true}}
+   const fetcher=async (_url,{body})=>{
+     const {action}=JSON.parse(body)
+     calls.push(action)
+     const result=action==='login'?{ok:true,token:'test-session',wallet:account}:action==='wallet'?account:{ok:true}
+     return {ok:true,json:async()=>result}
+   }
+   const document={createElement:element,body:{appendChild(){}},querySelectorAll:()=>[trigger]}
+   const window={location:{assign:u=>redirects.push(u)},NanoFunWalletClient:{createWalletClient:opts=>createWalletClient({...opts,storage:localStorage,fetcher})}}
+   vm.runInNewContext(read('docs/classics/offers.js'),{document,window,localStorage})
+   const open=()=>trigger.click({preventDefault(){}})
+   const submit=async selector=>{
+     element(selector).onsubmit({preventDefault(){}})
+     await new Promise(resolve=>setImmediate(resolve))
+   }
+   open()
+   assert.ok(box.open)
+   assert.equal(element('.offer-price b').textContent,vip?'$9.99':'$0.99')
+   await element('.offer-next').onclick()
+   assert.equal(element('.offer-email').hidden,false)
+   assert.deepEqual(calls,[])
+   element('#offer-mail').value='test@example.invalid'
+   await submit('.offer-email')
+   assert.equal(element('.offer-code').hidden,false)
+   element('#offer-otp').value='123456'
+   await submit('.offer-code')
+   assert.deepEqual(calls,['request_login','login'])
+   assert.equal(element('.offer-buy').hidden,false)
+   assert.deepEqual(redirects,[])
+   token='different-session'
+   await element('.offer-buy').onclick()
+   assert.deepEqual(redirects,[])
+   assert.equal(element('.offer-next').hidden,false)
+   await element('.offer-next').onclick()
+   await element('.offer-buy').onclick()
+   assert.deepEqual(calls.slice(-2),['wallet','wallet'])
+   assert.equal(redirects.length,1)
+   const url=new URL(redirects[0])
+   assert.equal(url.host,'buy.stripe.com')
+   assert.equal(url.pathname,vip?'/28E28q7kH0vD3m3aQif7i06':'/aFa9AS48v0vD4q72jMf7i02')
+   assert.equal(url.searchParams.get('client_reference_id'),account.player_id)
+   open()
+   await element('.offer-next').onclick()
+   account.checkout_ready[vip?'vip_month':'coins_999']=false
+   await element('.offer-buy').onclick()
+   assert.equal(redirects.length,1)
+   assert.equal(element('.offer-buy').hidden,true)
+ }
 })
