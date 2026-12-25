@@ -5,7 +5,7 @@ const on = (s,fn)=>$$(s).forEach(el=>el.addEventListener('click',e=>fn(el,e)))
 const pressed = (s,current)=>$$(s).forEach(el=>el.setAttribute('aria-pressed',String(el===current)))
 const home = document.body.classList.contains('home')
 const slides = $$('.slide')
-let selected=1
+let selected=slides.findIndex(slide=>slide.classList.contains('on'))
 function series(key) {
   $$('[data-series]').forEach(el=>el.hidden=el.dataset.series!==key)
   pressed('[data-series-btn]',$(`[data-series-btn="${key}"]`))
@@ -24,7 +24,7 @@ function change(i){
   series(theme)
 }
 if(home){
-  series('crossgate')
+  change(Math.max(0,selected))
   on('[data-pick]',el=>change(+el.dataset.pick))
   on('[data-series-btn]',el=>series(el.dataset.seriesBtn))
   on('[data-step]',el=>change(selected+Number(el.dataset.step)))

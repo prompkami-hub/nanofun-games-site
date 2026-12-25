@@ -19,11 +19,14 @@ test('Checkout binds the correct active NanoFun links to the verified account, a
  assert.throws(()=>api.checkoutUrl('vip_month'))
 })
 test('Classics public pages contain no private downloads or simulated checkout and assets resolve',()=>{
- for(const path of ['','stoneage/','crossgate/','wuxia/']){
+ for(const path of ['','stoneage/','crossgate/','wuxia/','qunxia/']){
  const s=read('docs/classics/'+path+'index.html')
  assert.doesNotMatch(s,/localhost|127\.0\.0|[A-Za-z]:\\|\.aab|\.apk|\.exe|\.zip|play\.google|drive\.google|测试收件箱|data-valid|本地预览|本地演示|模拟支付|buy\.stripe\.com|example\.com/i)
  assert.match(s,/暂未开放公开下载/)
  assert.match(s,/随赠 999/)
+ assert.match(s,/Windows 版永久免费/)
+ assert.match(s,/手机版免费玩/)
+ assert.doesNotMatch(s,/60\s*分钟|每个存档累计|立即试玩|\/play\/|\/downloads\/|\.pck|\.wasm|\.rar|\.7z|\.ipa/)
  for(const [,ref] of s.matchAll(/(?:href|src|data-src)="([^"]+)"/g)){
   if(ref.startsWith('#')){assert.ok(s.includes('id="'+ref.slice(1)+'"'));continue}
   const u=new URL(ref,'https://nanofungames.com/classics/'+path)

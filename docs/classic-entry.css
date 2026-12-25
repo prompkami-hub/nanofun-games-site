@@ -81,3 +81,10 @@ html:not([lang=zh-CN]) #nf .classics-brand small{letter-spacing:.05em}
 #supporter-medal[hidden]{display:none}
 .classics-access{line-height:1.5;font-size:12px}
 @media(max-width:650px){.topup-options .nf-offer-icon{float:right;width:42px;height:42px;margin:0 0 5px 5px}}
+
+#nf .classics-games .wall-qunxia img{object-position:79% center}
+#nf .classics-games .wall-qunxia b{white-space:nowrap;font-size:clamp(15px,1.94cqw,31px);left:9%;letter-spacing:0}
+html:not([lang=zh-CN]) #nf .classics-games .wall-qunxia b{white-space:normal;font-size:clamp(11px,1.17cqw,17px)}
+@container (max-width:860px){#nf .classics-games b{font-size:1.97cqw;white-space:nowrap}#nf .classics-games .wall-qunxia b{font-size:1.65cqw}}
+
+@font-face{font-family:NFCBrush;src:url("classics/assets/brush-qunxia.woff2") format("woff2");font-display:swap;unicode-range:U+91D1,U+5EB8,U+7FA4,U+4FA0,U+4F20}
