@@ -17,7 +17,7 @@
   const center=root.querySelector('.nf-center')
   if(!center||center.querySelector('.classics-ribbon'))return
   const cn=window.NanoI18n?.lang==='zh-CN'
-  const link='classics/index.html'
+  const link='classics/'
   const nav=`<a href="${link}" class="nf-menu to-classics" aria-label="${cn?'打开 NanoFun Classics 经典专区':'Open NanoFun Classics'}">${crest}<span>${cn?'经典专区':'Classics'}</span></a>`
   root.querySelector('.nf-side [data-act="discover"]')?.insertAdjacentHTML('afterend',nav)
   root.querySelector('.cream-dock [data-act="library"]')?.insertAdjacentHTML('afterend',nav)
@@ -25,7 +25,7 @@
   main.className='arcade-stack'
   main.innerHTML=`<section class="classics-ribbon" aria-label="NanoFun Classics" translate="no">
     <a href="${link}" class="classics-brand"><img src="classics/assets/crest.svg" alt=""><span><strong>NanoFun <em>Classics</em></strong><small>${cn?'经典游戏 · 单机重制':'Classic RPGs · Single player'}</small></span></a>
-    <div class="classics-games">${games.map(([dir,name,en,pic])=>`<a href="classics/${dir}/index.html" class="wall-${dir}" aria-label="${cn?name+'专题':en}"><img src="classics/assets/${dir}/${pic}" alt=""><b>${cn?name:en}</b></a>`).join('')}</div>
+    <div class="classics-games">${games.map(([dir,name,en,pic])=>`<a href="classics/${dir}/" class="wall-${dir}" aria-label="${cn?name+'专题':en}"><img src="classics/assets/${dir}/${pic}" alt=""><b>${cn?name:en}</b></a>`).join('')}</div>
     <a class="classics-go" href="${link}" aria-label="${cn?'进入经典专区':'Explore NanoFun Classics'}"><span>${cn?'进入专区':'Explore'}</span>${arrow}</a>
   </section>`
   const stage=center.querySelector('#nf-stage')

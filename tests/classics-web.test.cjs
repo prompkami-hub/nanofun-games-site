@@ -68,6 +68,9 @@ test('Classics offers only the published Windows builds with matching checksums,
  }
  for(const f of ['index.html','wallet-client.js','arcade.js','i18n.js','classic-entry.js','classic-entry.css','sitemap.xml','help.html'])assert.equal(read('dist/'+f),read('docs/'+f))
  const live=read('docs/index.html')
+ const entry=read('docs/classic-entry.js')
+ assert.ok(entry.includes('href="classics/${dir}/"')&&entry.includes("const link='classics/'"))
+ assert.doesNotMatch(entry,/index\.html/)
  assert.doesNotMatch(live,/50 枚能量|年度 VIP|年度通行证/)
  assert.match(live,/初代支持者/)
  assert.match(live,/9\.99 USD \/ 月/)
