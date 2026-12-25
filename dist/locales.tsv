@@ -195,13 +195,9 @@ P2 摇杆：左右移动，向上跳跃	P2 joystick: move sideways, up to jump	P
 验证并恢复余额 →	Verify and restore balance →	認証して残高を復元 →	Verificar y recuperar saldo →	인증하고 잔액 복원 →
 退出登录	Sign out	ログアウト	Cerrar sesión	로그아웃
 领取今日 10 枚能量	Claim today's 10 coins	今日の10コインを受け取る	Recibir las 10 monedas de hoy	오늘의 코인 10개 받기
-50 枚能量	50 coins	50コイン	50 monedas	코인 50개
 $0.99 USD · 一次性	$0.99 USD · One-time payment	$0.99 USD・1回払い	$0.99 USD · Pago único	$0.99 USD · 일회성 결제
 付费补能尚未开放	Coin purchases not yet available	コイン購入は準備中	Compra de monedas aún no disponible	코인 구매 준비 중
-年度通行证	Annual pass	年間パス	Pase anual	연간 패스
-$9.99 USD / 年 · 每年自动续费，直至取消	$9.99 USD / year · Renews annually until cancelled	$9.99 USD / 年・解約まで毎年自動更新	$9.99 USD / año · Renovación anual hasta cancelar	연 $9.99 USD · 취소할 때까지 매년 자동 갱신
 开放后可免能量畅玩，并隐藏续玩广告。	When available: play without spending coins or continuation ads.	提供開始後はコイン消費と継続広告なしでプレイ。	Al activarse: juega sin gastar monedas ni anuncios para continuar.	출시 후 코인 차감과 이어하기 광고 없이 플레이.
-年度通行证尚未开放	Annual pass not yet available	年間パスは準備中	Pase anual aún no disponible	연간 패스 준비 중
 自愿观看广告	Optional rewarded ads	任意の報酬広告	Anuncios con recompensa opcionales	선택형 보상 광고
 开放后完成奖励 +3 枚 · 每天最多 8 次	When available: +3 coins on completion · Up to 8 daily	提供開始後は完了で+3コイン・1日8回まで	Al activarse: +3 monedas al completar · Hasta 8 al día	출시 후 완료 시 +3코인 · 하루 최대 8회
 激励广告审核中	Rewarded ads under review	報酬広告は審査中	Anuncios con recompensa en revisión	보상형 광고 심사 중
@@ -235,7 +231,6 @@ VIP 畅玩，本局不扣能量。	VIP play. No coin charged.	VIPプレイ。コ
 首次游客体验 5 枚能量。进入机台免费，点击开始或重开时，由服务器确认扣 1 枚。	Guests start with 5 coins. Opening a game is free; Start or Restart spends 1 coin after server confirmation.	ゲストは初回5コイン。画面を開くのは無料。開始・再開時にサーバー確認後1コイン消費します。	Recibes 5 monedas como invitado. Abrir es gratis; Iniciar o Reiniciar gasta una moneda tras confirmación.	게스트 첫 코인 5개. 게임 열기는 무료이며 시작 또는 재시작 시 서버 확인 후 1개 차감됩니다.
 暂停、继续不扣能量；2048 达标后可免费继续。本局排球可玩到 15 分。	Pause and Resume are free. Continue past 2048 at no extra cost. Volleyball lasts to 15 points.	一時停止・続行は無料。2048達成後も追加消費なし。バレーは15点先取。	Pausar y continuar es gratis. Sigue tras 2048 sin costo extra. Voleibol termina a los 15 puntos.	일시 정지와 계속하기는 무료입니다. 2048 달성 후 무료로 계속하며 배구는 15점까지입니다.
 验证邮箱后可恢复账户余额，每天按洛杉矶日期领取 10 枚能量。游客已用的首次能量不会在登录时重复赠送。	Verify email to restore your balance and claim 10 coins per Los Angeles calendar day. Spent welcome coins are not granted again at sign-in.	メール認証で残高復元とロサンゼルス日付ごとに10コイン。使用済みの初回コインはログイン時に再付与されません。	Verifica tu correo para recuperar saldo y recibir 10 monedas por día de Los Ángeles. Las monedas iniciales gastadas no se regalan de nuevo al iniciar sesión.	이메일 인증 후 잔액 복원 및 로스앤젤레스 날짜 기준 매일 10개 수령. 사용한 첫 코인은 로그인해도 다시 지급되지 않습니다.
-付费补能、年度通行证和真实激励广告尚未开放。开放时间将在本页公布。	Coin purchases, annual passes and rewarded ads are not available yet. Availability will be announced here.	コイン購入、年間パス、報酬広告は準備中です。開始時期はこのページでお知らせします。	Las compras, el pase anual y los anuncios con recompensa aún no están disponibles. Su activación se anunciará aquí.	코인 구매, 연간 패스, 보상 광고는 준비 중입니다. 출시 일정은 이 페이지에서 안내합니다.
 NanoFun 使用 Google Apps Script 与私有 Google Sheet 保存邮箱、余额和开局记录。验证码有效 10 分钟；登录会话保存在本机浏览器，退出可移除本机会话。游客记录依赖本机随机标识，清理浏览器数据可能丢失；邮箱账户可重新登录恢复。	NanoFun stores email, balances and game starts in a private Google Sheet using Apps Script. Codes expire after 10 minutes. Signing out removes this browser's session. Clearing browser data may lose guest access; email accounts can sign in again to recover.	NanoFunはApps Scriptと非公開Google Sheetでメール・残高・開始履歴を保存します。コードは10分間有効。ログアウトで端末のセッションを削除します。ブラウザデータ削除でゲスト情報にアクセスできなくなる場合があります。メールアカウントは再ログインで復元できます。	NanoFun guarda correo, saldo e inicios en una hoja privada de Google con Apps Script. Los códigos duran 10 minutos. Cerrar sesión elimina la sesión local. Borrar datos del navegador puede perder el acceso de invitado; las cuentas de correo pueden recuperarse al iniciar sesión.	NanoFun은 Apps Script와 비공개 Google Sheet에 이메일, 잔액, 시작 기록을 저장합니다. 코드는 10분 유효하며 로그아웃하면 기기 세션이 삭제됩니다. 브라우저 데이터 삭제 시 게스트 접근을 잃을 수 있으나 이메일 계정은 다시 로그인하여 복원할 수 있습니다.
 游戏为非官方二创，保留原素材署名。当前能量没有现金价值，不提供提现。	Games are unofficial adaptations with original credits retained. Coins have no cash value and cannot be withdrawn.	ゲームは非公式の二次創作で原素材の表記を保持します。コインに現金価値はなく換金できません。	Juegos no oficiales que conservan los créditos originales. Las monedas no tienen valor en efectivo ni pueden retirarse.	게임은 원본 크레딧을 보존하는 비공식 2차 창작입니다. 코인은 현금 가치가 없으며 출금할 수 없습니다.
 先领 5 枚能量 · 每日免费领取 · 按需购买，轻松畅玩	Start with 5 coins · Free daily coins · Top up your way	まずは5コイン · 毎日無料 · 必要な分だけ購入	Empieza con 5 monedas · Monedas gratis diarias · Recarga a tu ritmo	코인 5개로 시작 · 매일 무료 코인 · 필요할 때 충전
@@ -249,39 +244,24 @@ NanoFun 使用 Google Apps Script 与私有 Google Sheet 保存邮箱、余额�
 暂停与继续不扣能量	Pause and resume for free	一時停止・続行は無料	Pausar y continuar es gratis	일시 정지 및 계속하기 무료
 无需绑定银行卡	No card needed to start	開始にカード不要	No necesitas tarjeta para empezar	시작 시 카드 불필요
 领取免费能量	Get free coins	無料コインを受け取る	Recibir monedas gratis	무료 코인 받기
-50 枚能量包	50 Coins Pack	50コインパック	Paquete de 50 monedas	코인 50개 팩
 USD · 一次性	USD · one-time	USD · 1回払い	USD · pago único	USD · 일회성
-想再玩几局？随用随补，没有自动续费。	A little more play. Top up once, with no renewal.	もう少し遊びたいときに。自動更新なし。	Juega un poco más. Recarga una vez, sin renovación.	조금 더 즐기세요. 자동 갱신 없는 충전.
-一次到账 50 枚能量	50 coins added in one purchase	1回の購入で50コイン	50 monedas por compra	한 번 구매로 코인 50개
 同一邮箱登录，跨设备恢复	Restore across devices with the same email	同じメールで端末をまたいで復元	Restaura en otros dispositivos con el mismo correo	같은 이메일로 다른 기기에서 복원
 核验到账后发送邮件回执	Email confirmation after verification	確認後に購入メールを送信	Confirmación por correo tras verificar el pago	결제 확인 후 이메일 영수증 발송
-选择能量包	Choose the coin pack	コインパックを選ぶ	Elegir paquete de monedas	코인 팩 선택
-年度 VIP	Annual VIP	年間VIP	VIP anual	연간 VIP
-USD / 年	USD / year	USD / 年	USD / año	USD / 년
-有效期内支持的游戏免能量畅玩。	Play supported games without spending coins during your paid period.	有効期間中は対応ゲームをコイン消費なしでプレイ。	Juega los títulos compatibles sin gastar monedas durante el periodo pagado.	유효 기간 동안 지원 게임을 코인 소모 없이 즐기세요.
-每年自动续费，直至取消	Renews annually until canceled	解約まで毎年自動更新	Se renueva cada año hasta cancelar	취소할 때까지 매년 자동 갱신
 取消续费保留已付有效期	Cancel renewal and keep your paid period	更新を止めても支払済み期間は有効	Cancela la renovación y conserva el periodo pagado	갱신 취소 후에도 결제한 기간 유지
 有效期内不展示续玩广告	No continuation-ad prompts during VIP	VIP期間中は続行広告の案内なし	Sin avisos de anuncios para continuar durante VIP	VIP 기간에는 이어하기 광고 안내 없음
-选择年度 VIP	Choose Annual VIP	年間VIPを選ぶ	Elegir VIP anual	연간 VIP 선택
 购买前需验证邮箱。能量无现金价值，不可提现。付款商户显示为 PromptKami，产品为 NanoFun Games。	Verify your email before purchase. Coins have no cash value and cannot be withdrawn. The payment merchant is PromptKami; the product is NanoFun Games.	購入前にメールを確認。コインは換金・出金できません。決済加盟店はPromptKami、製品はNanoFun Gamesです。	Verifica tu correo antes de comprar. Las monedas no tienen valor en efectivo ni se retiran. El comercio es PromptKami; el producto es NanoFun Games.	구매 전 이메일 인증이 필요합니다. 코인은 현금 가치가 없고 출금할 수 없습니다. 결제 가맹점은 PromptKami, 제품은 NanoFun Games입니다.
 购买与退款帮助 ↗	Purchase & refund help ↗	購入・返金のヘルプ ↗	Ayuda de compras y reembolsos ↗	구매 및 환불 도움말 ↗
-免费能量、按次补充，或年度 VIP。	Free daily coins, a one-time top-up, or Annual VIP.	毎日の無料コイン、追加購入、または年間VIP。	Monedas diarias gratis, una recarga o VIP anual.	매일 무료 코인, 일회성 충전 또는 연간 VIP.
 购买帮助	Billing help	購入ヘルプ	Ayuda de pagos	결제 도움말
 隐私说明	Privacy	プライバシー	Privacidad	개인정보 안내
 管理续费／申请取消 ↗	Manage renewal / request cancellation ↗	更新管理・解約申請 ↗	Gestionar renovación / solicitar cancelación ↗	갱신 관리 / 취소 요청 ↗
 验证邮箱后购买	Verify email to buy	メール確認後に購入	Verifica tu correo para comprar	이메일 인증 후 구매
 验证邮箱后订阅	Verify email to subscribe	メール確認後に登録	Verifica tu correo para suscribirte	이메일 인증 후 구독
-购买 50 枚能量 · $0.99	Buy 50 coins · $0.99	50コイン購入 · $0.99	Comprar 50 monedas · $0.99	코인 50개 구매 · $0.99
-订阅年度 VIP · $9.99 / 年	Subscribe to Annual VIP · $9.99 / year	年間VIP登録 · $9.99 / 年	Suscribirme a VIP anual · $9.99 / año	연간 VIP 구독 · $9.99 / 년
-年度 VIP 已生效	Annual VIP is active	年間VIP有効	VIP anual activo	연간 VIP 활성화됨
 已有订阅 · 联系客服管理	Existing subscription · Contact support	登録済み · サポートへ	Suscripción existente · Contacta a soporte	기존 구독 · 고객 지원 문의
 请在 Stripe 使用当前账户的邮箱付款。到账后会发送购买回执；未返回本站也可点击恢复购买。	Use this account’s email at Stripe checkout. You will receive a purchase confirmation after verification. Use Restore purchases if you did not return here.	Stripeではこのアカウントと同じメールで決済してください。確認後に購入メールを送信。戻らなかった場合は購入を復元できます。	Usa el correo de esta cuenta al pagar en Stripe. Recibirás confirmación tras la verificación. Usa Restaurar compras si no regresaste aquí.	Stripe 결제 시 이 계정의 이메일을 사용하세요. 확인 후 구매 영수증이 발송됩니다. 돌아오지 못했다면 구매 복원을 이용하세요.
 付款未到账、续费取消与退款帮助 ↗	Missing purchase, cancellation & refund help ↗	未反映・解約・返金のヘルプ ↗	Ayuda de compras, cancelación y reembolsos ↗	구매 미반영, 취소 및 환불 도움말 ↗
 订单已核对，账户余额与权益已同步。	Purchases checked. Your balance and access are up to date.	購入を確認し、残高と利用権を同期しました。	Compras verificadas. Tu saldo y acceso están actualizados.	구매 확인 완료. 잔액과 이용 권한이 동기화되었습니다.
 订单已核验，余额与权益已更新。购买回执会发送至付款邮箱。	Payment verified. Your balance and access are updated. A confirmation will be sent to the purchase email.	決済を確認し残高と利用権を更新しました。購入メールアドレスに確認を送信します。	Pago verificado. Saldo y acceso actualizados. Enviaremos confirmación al correo de compra.	결제가 확인되어 잔액과 이용 권한이 갱신되었습니다. 구매 이메일로 확인 메일을 보냅니다.
 退款调整：后续能量入账将抵扣 {n} 枚。这不是现金欠款。	Refund adjustment: {n} coins will offset future credits. This is not a cash debt.	返金調整：今後の入金から{n}コインを相殺します。現金の債務ではありません。	Ajuste de reembolso: se compensarán {n} monedas de futuros abonos. No es una deuda en efectivo.	환불 조정: 이후 지급 코인에서 {n}개를 상계합니다. 현금 부채가 아닙니다.
-有效期内支持的游戏免能量畅玩，并隐藏续玩广告。	Supported games use no coins during VIP; continuation-ad prompts are hidden.	VIP中は対応ゲームのコイン消費と続行広告の案内なし。	Los juegos compatibles no gastan monedas durante VIP y se ocultan los avisos de anuncios para continuar.	VIP 동안 지원 게임 코인 소모 및 이어하기 광고 안내 없음.
-验证邮箱后可购买 50 枚能量包（$0.99，一次性），或订阅年度 VIP（$9.99 / 年，自动续费直至取消）。激励广告仍在审核。	After email verification, buy 50 coins ($0.99 once) or Annual VIP ($9.99/year, renews until canceled). Rewarded ads are still under review.	メール確認後、50コイン（$0.99、1回払い）または年間VIP（$9.99/年、解約まで自動更新）を購入できます。報酬広告は審査中です。	Tras verificar tu correo, compra 50 monedas ($0.99 una vez) o VIP anual ($9.99/año, se renueva hasta cancelar). Los anuncios con recompensa siguen en revisión.	이메일 인증 후 코인 50개($0.99 일회성) 또는 연간 VIP($9.99/년, 취소 시까지 갱신)를 구매하세요. 보상형 광고는 심사 중입니다.
 请先登录邮箱，或稍后重试付款入口。	Sign in with your email, or retry checkout shortly.	メールでログインするか、後ほどお試しください。	Inicia sesión con tu correo o vuelve a intentar el pago.	이메일로 로그인하거나 잠시 후 결제를 재시도하세요.
 付款服务暂不可用，请稍后再试。	Payment service is temporarily unavailable. Try again later.	決済サービスは一時利用できません。後ほどお試しください。	El servicio de pago no está disponible. Intenta más tarde.	결제 서비스를 일시적으로 사용할 수 없습니다. 나중에 재시도하세요.
 订单核验暂不可用，请稍后点击恢复购买。	Order verification is unavailable. Try Restore purchases later.	注文確認が一時利用できません。後ほど購入を復元してください。	No se puede verificar el pedido. Intenta Restaurar compras más tarde.	주문 확인이 일시적으로 불가합니다. 나중에 구매 복원을 누르세요.
@@ -301,3 +281,22 @@ USD / 年	USD / year	USD / 年	USD / año	USD / 년
 竞速或自在飞行 · 键盘与触屏 · 中英双语	Race or explore · Keyboard & touch · English / Chinese	レース・自由飛行 · キーボードとタッチ · 英語と中国語	Carrera o vuelo libre · Teclado y pantalla táctil · Inglés y chino	경주 또는 자유 비행 · 키보드와 터치 · 영어 및 중국어
 飞行指南 ↗	Flight guide ↗	飛行ガイド ↗	Guía de vuelo ↗	비행 안내 ↗
 方向键或 WASD 控制飞行 · Shift 加速 · 空格漂移 · Q/E 急转	Arrows or WASD to fly · Shift to boost · Space to drift · Q/E to snap turn	矢印または WASD で操作 · Shift 加速 · Space ドリフト · Q/E 急旋回	Flechas o WASD para volar · Shift para acelerar · Espacio para derrapar · Q/E para girar	방향키 또는 WASD 비행 · Shift 가속 · Space 드리프트 · Q/E 급회전
+请我喝杯咖啡	Buy me a coffee	コーヒーで応援	Invítame un café	커피로 응원하기
+全站 VIP 月卡	Monthly VIP	月額 VIP	VIP mensual	월간 VIP
+$9.99 USD / 月 · 每月自动续费，可随时取消续费	$9.99 USD per month · Renews monthly until canceled	月額 9.99 米ドル・毎月自動更新、いつでも解約可能	$9.99 USD al mes · Renovación mensual hasta que canceles	월 US$9.99 · 해지 전까지 매월 자동 갱신
+打赏一下	Buy me a coffee	コーヒーで応援	Invítame un café	커피로 응원하기
+请我喝杯咖啡，支持我继续做游戏。	Enjoy the games? Help me make more with a coffee.	コーヒー1杯でゲーム制作を応援。	Apoya la creación de juegos con un café.	커피 한 잔으로 게임 개발을 응원해 주세요.
+每次随赠 999 枚小游戏币，首次另赠纪念徽章	999 bonus coins each time and a badge with your first coffee	毎回999コイン、初回は記念バッジもプレゼント	Recibe 999 monedas cada vez y una insignia la primera vez	매번 999 코인 증정, 첫 응원 시 기념 배지 추가
+USD / 月	USD / month	米ドル / 月	USD / mes	USD / 월
+每月自动续费，可随时取消续费	Renews monthly until canceled	毎月自動更新、いつでも解約可能	Renovación mensual hasta que canceles	해지 전까지 매월 자동 갱신
+小游戏开局免扣币，所有已开放的经典复刻游戏免广告。	Unlimited mini-game starts and ad-free access to all available Classics.	ミニゲームはコイン不要、公開済みの復刻ゲームは広告なし。	Minijuegos sin gastar monedas y clásicos disponibles sin anuncios.	미니게임 코인 무제한, 출시된 모든 클래식 게임 광고 제거.
+查看月卡	View monthly VIP	月額 VIP を見る	Ver VIP mensual	월간 VIP 보기
+每日免费领币，也可打赏或订阅全站 VIP。	Claim daily coins, buy me a coffee or join VIP.	毎日の無料コイン、応援、月額 VIP。	Monedas diarias, café o VIP mensual.	매일 무료 코인, 커피 후원 또는 월간 VIP.
+请我喝杯咖啡 · $0.99	Buy me a coffee · $0.99	コーヒーで応援 · $0.99	Invítame un café · $0.99	커피로 응원 · $0.99
+订阅全站 VIP · $9.99 / 月	Subscribe · $9.99 / month	月額 VIP · $9.99 / 月	Suscríbete · $9.99 / mes	구독 · $9.99 / 월
+VIP 已生效	VIP is active	VIP 有効	VIP activo	VIP 이용 중
+小游戏开局免扣币、续玩免广告。所有已开放的经典复刻游戏免广告，含后续新增作品。	Mini-games start free and continue without ads. All available Classics play ad-free, including future releases.	ミニゲームはコイン不要、広告なしで続行。今後追加される作品を含む公開済みの復刻ゲームは広告なし。	Inicia sin monedas y continúa sin anuncios. Todos los clásicos disponibles y futuros sin publicidad.	미니게임 시작 무료, 광고 없이 이어하기. 향후 추가작을 포함한 모든 출시 클래식 게임 광고 제거.
+验证邮箱后可打赏 $0.99，随赠 999 枚小游戏币，或以 $9.99 订阅全站 VIP 月卡，每月自动续费，可随时取消续费。	Verify your email to support us for $0.99 and receive 999 bonus coins, or subscribe to VIP for $9.99 per month. Renews monthly until canceled.	メール認証後、$0.99の応援で999コインを進呈。VIPは月額$9.99で解約まで自動更新。	Verifica tu correo para apoyar con $0.99 y recibir 999 monedas o suscribirte por $9.99 al mes con renovación mensual hasta cancelar.	이메일 인증 후 $0.99 응원 시 999 코인 증정. VIP는 월 $9.99이며 해지 전까지 자동 갱신됩니다.
+初代支持者	Founding supporter	初期サポーター	Pionero	초기 후원자
+经典复刻游戏尚未公开下载，订阅不包含测试资格。	Classics downloads are not public yet. VIP does not include test access.	復刻ゲームは未公開です。VIP にテスト参加権は含まれません。	Los clásicos siguen en pruebas. VIP no da acceso a la prueba.	클래식 게임 공개 전이며 VIP에 테스트 참여권은 포함되지 않습니다.
+VIP 有效至	VIP active until	VIP 有効期限	VIP válido hasta	VIP 만료일

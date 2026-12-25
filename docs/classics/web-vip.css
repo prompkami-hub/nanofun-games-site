@@ -1,0 +1,46 @@
+
+/* Website preview. The game builds do not load this UI. */
+#tipbox{--sand:#f1cd8a;--haze:#b7c6d4;position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:34px clamp(19px,5vw,36px) 26px;width:min(452px,93vw);max-width:none;max-height:94dvh;height:fit-content;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:radial-gradient(ellipse 88% 54% at 50% 0%,var(--halo,#24466b),transparent),#0d1725;color:#fff6dc;text-align:center;font:400 15px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif;border:1px solid #d9b97891;border-radius:19px;box-shadow:0 20px 85px #01071275}
+#tipbox::backdrop{background:#070f1ac7;backdrop-filter:blur(7px)}
+#tipbox button{appearance:none;font:inherit;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;min-height:45px;gap:8px;padding:0 10px;letter-spacing:0;box-shadow:none}
+#tipbox button svg{width:20px;flex:none}
+#tipbox button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+#tipbox button:hover{filter:brightness(1.12)}
+#tipbox [data-dismiss]{position:absolute;top:7px;right:7px;width:45px;color:#f5deb4;border-radius:50%}
+#tipbox [data-dismiss]:hover{background:#fff1}
+#tipbox .web-brand{font:normal 13px/1.6 Georgia,"Microsoft YaHei",serif;letter-spacing:2px;color:var(--sand)}
+#tipbox .web-brand i{font-style:normal}
+#tipbox h2{font:normal 37px/1.3 Georgia,"Microsoft YaHei",serif;letter-spacing:1px;color:#fff0cf;margin:11px auto 19px}
+body:is(.feature,.home) #tipbox h2{font-family:Brush,Georgia,"KaiTi",serif;font-size:43px}
+#tipbox .web-plans{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#060e1b85;padding:4px;border-radius:14px;border:1px solid #ffffff1f}
+#tipbox .web-plans button{color:var(--haze);border-radius:10px}
+#tipbox .web-plans [aria-pressed=true]{background:#ffe1a61a;color:#ffdea0;box-shadow:inset 0 0 0 1px #e8c78780}
+#tipbox .web-price{font:normal 46px/1.2 Georgia,serif;color:#fff0cb;margin:19px 0 9px}
+#tipbox .web-price span{font:400 14px/1.3 "Microsoft YaHei",sans-serif;color:var(--haze);margin-left:8px}
+#tipbox .web-gift{display:block;margin:9px auto;color:var(--sand);font-size:18px;font-weight:600}
+#tipbox p,#tipbox .web-perks{color:#dce2eb;font-size:14px;line-height:1.7;margin:7px 0;letter-spacing:0}
+#tipbox .web-perks{margin:16px auto 21px;text-align:left;padding:8px 0;border-block:1px solid #efcc9138}
+#tipbox .web-perks p{font-size:14px;line-height:1.65;margin:6px 0;color:#d5dfe6}
+#tipbox .web-perks b{font-weight:600;color:var(--sand);margin-right:.7em}
+#tipbox .web-perks a{display:flex;align-items:center;min-height:42px;color:var(--sand);font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#e9cd8a77}
+#tipbox .web-perks a:hover{color:#ffedd1;text-decoration-color:currentColor}
+#tipbox .web-code{display:grid;justify-items:center;gap:6px;margin:22px auto;padding:19px 12px;border:1px dashed #eecc8459;border-radius:12px;color:var(--sand);background:#ffffff06}
+#tipbox code{font:normal 23px/1.4 Consolas,monospace;letter-spacing:2px;color:#fff1d4;user-select:all}
+#tipbox #confirm{border-radius:26px;min-height:50px;width:100%;font-weight:650;background:linear-gradient(108deg,#ffeabe,#edc37f);box-shadow:inset 0 0 0 3px #fff0c699,inset 0 0 0 4px #a97d3c88;color:#372919}
+#tipbox small{display:block;font-size:12px;color:var(--haze);margin-top:12px}
+@media(max-height:630px){
+ #tipbox{padding-block:20px}
+ #tipbox h2,body:is(.feature,.home) #tipbox h2{font-size:32px;margin:6px auto 12px}
+ #tipbox .web-price{font-size:36px;margin:11px 0 7px}
+ #tipbox .web-perks{margin:10px auto}
+}
+@media(max-width:355px){
+ #tipbox .web-plans button{padding:0 4px;gap:4px;font-size:14px}
+ #tipbox .web-gift{font-size:16px}
+}
+
+
+
+.nf-gift-art{width:44px;height:44px;border-radius:12px;vertical-align:middle;margin-right:12px}
+#download .heading p{max-width:48em;margin:1rem auto;line-height:1.8}
+@media(max-width:600px){.nf-gift-art{width:32px;height:32px;margin-right:6px}}

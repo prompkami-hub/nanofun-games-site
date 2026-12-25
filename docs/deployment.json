@@ -2,9 +2,9 @@
   "repository": "prompkami-hub/nanofun-games-site",
   "migration": "nanofun-2026-11-05",
   "content_base_commit": "046e21efae88a36ba69444399d9c584c628ea30c",
-  "release": "arcade-cream-original-scores-1",
-  "released_at": "2026-12-23T06:32:52.829Z",
-  "wallet_api_version": "ee-mail-relay-7",
+  "release": "nanofun-classics-8",
+  "released_at": "2026-12-25T06:56:26.721Z",
+  "wallet_api_version": "nanofun-classics-8",
   "game_pack": "wallet-v1.pck",
   "mail_sender_status": "actual_from_and_reply_to_verified",
   "paid_enabled": true,
@@ -16,5 +16,6 @@
     "zh-CN"
   ],
   "comments_version": 1,
-  "original_game_themes": 6
+  "original_game_themes": 6,
+  "classics_downloads": false
 }

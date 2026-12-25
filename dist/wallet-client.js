@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-  const plans=Object.freeze({coins_50:'https://buy.stripe.com/aFa9AS48v0vD4q72jMf7i02',vip_year:'https://buy.stripe.com/cNi28q34r92909Re2uf7i03'});
+  const plans=Object.freeze({coins_999:'https://buy.stripe.com/aFa9AS48v0vD4q72jMf7i02',vip_month:'https://buy.stripe.com/28E28q7kH0vD3m3aQif7i06',coins_50:'https://buy.stripe.com/aFa9AS48v0vD4q72jMf7i02',vip_year:'https://buy.stripe.com/cNi28q34r92909Re2uf7i03'});
   function createWalletClient({endpoint,fetcher=fetch,storage=root.localStorage}={}){
     if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint||''))throw Error('wallet_not_configured');
     if(!storage)throw Error('storage_unavailable');

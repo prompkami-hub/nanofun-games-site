@@ -22,19 +22,22 @@
     $('daily-button').hidden=!email;$('daily-button').disabled=!wallet?.daily_available;
     $('daily-button').textContent=wallet?.daily_available?'领取今日 10 枚能量':'今日已领取 · 明天再来';
     $('wallet-play').hidden=!(wallet?.is_vip||total>0);
-    $('coins-buy').disabled=!wallet?.checkout_ready?.coins_50;
-    $('coins-buy').textContent=wallet?.checkout_ready?.coins_50?'购买 50 枚能量 · $0.99':mailPending?'发信配置中 · 暂停购买':'验证邮箱后购买';
+    $('coins-buy').disabled=!wallet?.checkout_ready?.coins_999;
+    $('coins-buy').textContent=wallet?.checkout_ready?.coins_999?'请我喝杯咖啡 · $0.99':mailPending?'发信配置中 · 暂停购买':'验证邮箱后购买';
     $('restore-orders').hidden=!wallet?.paid_enabled;
     $('payment-test-note').hidden=!email;
     $('payment-test-note').textContent='请在 Stripe 使用当前账户的邮箱付款。到账后会发送购买回执；未返回本站也可点击恢复购买。';
-    $('vip-buy').disabled=!wallet?.checkout_ready?.vip_year;
-    $('vip-buy').textContent=wallet?.checkout_ready?.vip_year?'订阅年度 VIP · $9.99 / 年':mailPending?'发信配置中 · 暂停购买':wallet?.is_vip?'年度 VIP 已生效':wallet?.has_subscription?'已有订阅 · 联系客服管理':'验证邮箱后订阅';
+    $('vip-buy').disabled=!wallet?.checkout_ready?.vip_month;
+    $('vip-buy').textContent=wallet?.checkout_ready?.vip_month?'订阅全站 VIP · $9.99 / 月':mailPending?'发信配置中 · 暂停购买':wallet?.is_vip?'VIP 已生效':wallet?.has_subscription?'已有订阅 · 联系客服管理':'验证邮箱后订阅';
+    const badge=$('supporter-medal');
+    badge.hidden=!wallet?.supporter;
+    $('medal-number').textContent=wallet?.supporter?'#'+String(wallet.supporter.number).padStart(4,'0'):'';
     $('vip-manage').hidden=!wallet?.has_subscription;
     $('reward-button').disabled=true;
     $('reward-status').textContent='广告仍在审核，暂不播放或发放广告奖励。';
     $('coin-adjustment').hidden=!wallet?.coin_adjustment_pending;
     $('coin-adjustment').textContent=wallet?.coin_adjustment_pending?'退款调整：后续能量入账将抵扣 '+wallet.coin_adjustment_pending+' 枚。这不是现金欠款。':'';
-    $('membership-status').textContent=wallet?.is_vip?'年度 VIP 有效至 '+new Date(wallet.vip_expires_at).toLocaleDateString():email?'已验证邮箱 · 账户余额由服务器记录':'游客钱包 · 验证邮箱后可跨设备恢复';
+    $('membership-status').textContent=wallet?.is_vip?'VIP 有效至 '+new Date(wallet.vip_expires_at).toLocaleDateString():email?'已验证邮箱 · 账户余额由服务器记录':'游客钱包 · 验证邮箱后可跨设备恢复';
   }
   function accept(value){
     wallet=value;render();
@@ -72,8 +75,8 @@
   $('restore-orders').addEventListener('click',async()=>{
     $('restore-orders').disabled=true;try{accept((await client.restoreOrders()).wallet);$('wallet-message').textContent='订单已核对，账户余额与权益已同步。';}catch(e){$('wallet-message').textContent=message(e);}finally{$('restore-orders').disabled=false;}
   });
-  $('coins-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('coins_50'));}catch(e){$('wallet-message').textContent=message(e);}});
-  $('vip-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('vip_year'));}catch(e){$('wallet-message').textContent=message(e);}});
+  $('coins-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('coins_999'));}catch(e){$('wallet-message').textContent=message(e);}});
+  $('vip-buy').addEventListener('click',()=>{try{location.assign(client.checkoutUrl('vip_month'));}catch(e){$('wallet-message').textContent=message(e);}});
   document.querySelectorAll('[data-open-wallet]').forEach(button=>button.addEventListener('click',()=>openWallet()));
   $('wallet-button').addEventListener('click',()=>openWallet());$('claim-entry').addEventListener('click',()=>openWallet());$('game-wallet').addEventListener('click',()=>openWallet());
   ['how-button','privacy-button'].forEach(id=>$(id).addEventListener('click',()=>$('info-dialog').showModal()));
@@ -173,6 +176,16 @@
     if(!wallet||wallet.kind!=='email'){openWallet('请登录付款时使用的邮箱，以核验订单。');return;}
     try{accept((await client.verifyCheckout(session)).wallet);openWallet('订单已核验，余额与权益已更新。购买回执会发送至付款邮箱。');history.replaceState({},'',location.pathname+location.hash);}catch(e){openWallet(message(e));}
   }
+  function routeOffer(){
+    if(new URL(location.href).searchParams.get('session_id'))return;
+    if(!['#coins','#coffee','#vip-month','#account'].includes(location.hash))return;
+    const target=location.hash==='#vip-month'?'vip-buy':location.hash==='#account'?'':'coins-buy';
+    document.querySelectorAll('.topup-options section').forEach(el=>el.classList.toggle('selected-offer',!!target&&el.contains($(target))));
+    openWallet();
+    if(target&&wallet?.kind==='email')$(target).closest('section').scrollIntoView({block:'nearest'});
+  }
   if(new URL(location.href).searchParams.get('session_id'))ready.then(verifyReturn);
+  else ready.then(routeOffer);
+  window.addEventListener('hashchange',routeOffer);
   render();
 })();

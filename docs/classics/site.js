@@ -1,0 +1,106 @@
+'use strict'
+const $ = (s,ctx=document)=>ctx.querySelector(s)
+const $$ = (s,ctx=document)=>[...ctx.querySelectorAll(s)]
+const on = (s,fn)=>$$(s).forEach(el=>el.addEventListener('click',e=>fn(el,e)))
+const pressed = (s,current)=>$$(s).forEach(el=>el.setAttribute('aria-pressed',String(el===current)))
+const home = document.body.classList.contains('home')
+const slides = $$('.slide')
+let selected=1
+function series(key) {
+  $$('[data-series]').forEach(el=>el.hidden=el.dataset.series!==key)
+  pressed('[data-series-btn]',$(`[data-series-btn="${key}"]`))
+}
+function change(i){
+  if(!home)return
+  selected=(i+slides.length)%slides.length
+  const theme=slides[selected].dataset.game
+  document.body.dataset.theme=theme
+  slides.forEach((el,k)=>{
+    el.inert=k!==selected
+    el.classList.toggle('on',selected===k)
+  })
+  $('.number b').textContent='0'+(selected+1)
+  pressed('[data-pick]',$(`[data-pick="${selected}"]`))
+  series(theme)
+}
+if(home){
+  series('crossgate')
+  on('[data-pick]',el=>change(+el.dataset.pick))
+  on('[data-series-btn]',el=>series(el.dataset.seriesBtn))
+  on('[data-step]',el=>change(selected+Number(el.dataset.step)))
+  const gesture=$('.hero')
+  let start
+  gesture.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+  gesture.addEventListener('touchend',e=>{
+    if(!start)return
+    const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2)change(selected-Math.sign(dx))
+    start=null
+  },{passive:true})
+}
+const head=$('header'), burger=$('.burger')
+function toggleMenu(open){
+  burger.setAttribute('aria-expanded',String(open))
+  head.classList.toggle('opened',open)
+}
+burger.addEventListener('click',()=>toggleMenu(!head.classList.contains('opened')))
+document.addEventListener('click',e=>{if(!burger.contains(e.target))toggleMenu(false)})
+const links=$$('nav a[href^="#"]').map(a=>[a,$(a.hash)])
+function mark(){
+  head.classList.toggle('moved',scrollY>12)
+  let current=links.filter(([,el])=>el.getBoundingClientRect().top<=innerHeight*.38).at(-1)
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) current=links.at(-1)
+  links.forEach(([a])=>a.classList.toggle('here',a===current?.[0]))
+}
+window.addEventListener('scroll',mark,{passive:true})
+window.addEventListener('resize',mark)
+mark()
+const range=$('input[type="range"]')
+if (range) {
+ const split=()=>$('.compare').style.setProperty('--pos',range.value+'%')
+ range.addEventListener('input',split)
+ on('[data-compare]',el=>{
+    pressed('[data-compare]',el)
+    $$('.pair').forEach((p,i)=>p.hidden=i!==Number(el.dataset.compare))
+    range.value='50'
+    split()
+ })
+}
+const box=$('#artbox')
+let collection=[], frame=0
+function showImage(index){
+ frame=(index+collection.length)%collection.length
+ const {src,caption,source,link}=collection[frame].dataset
+ const img=$('img',box),ref=$('a',box)
+ img.src=src
+ img.alt=caption
+ $('strong',box).textContent=caption
+ $('small',box).textContent=`${frame+1} / ${collection.length}`
+ ref.textContent=source+(link?' ↗':'')
+ if(link) ref.href=link
+ else ref.removeAttribute('href')
+}
+on('.zoom',el=>{
+  collection=$$('[data-group="'+el.dataset.group+'"]').filter(b=>!b.classList.contains('showart')&&!b.closest('[hidden]'))
+  showImage(collection.findIndex(b=>b.dataset.src===el.dataset.src))
+  box.showModal()
+})
+on('[data-imgstep]',el=>showImage(frame+Number(el.dataset.imgstep)))
+
+on('[data-close]',el=>el.closest('dialog').close())
+on('#artbox',(el,e)=>{
+ if(e.target===el){
+ const {left,top,right,bottom}=el.getBoundingClientRect()
+ if(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)el.close()
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')toggleMenu(false)
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea'))return
+ const direction=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
+ if(!direction)return
+ if(box.open)showImage(frame+direction)
+ else if(home&&scrollY<innerHeight*.5)change(selected+direction)
+})
+on('[data-tip]',()=>location.assign('/?lang=zh-CN#coffee'))
+on('[data-web-vip]',()=>location.assign('/?lang=zh-CN#vip-month'))
