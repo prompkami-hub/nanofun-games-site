@@ -21,12 +21,12 @@ test('Checkout binds the correct active NanoFun links to the verified account, a
 })
 test('Classics offers only the published Windows builds with matching checksums, mobile is disabled and local assets resolve',()=>{
  const builds={
-   'stoneage/':['StoneAge001','17dabb9aae1d633d3fa07037a68b7c967746532e28a6ed41c4c04fecbea12f43'],
-   'crossgate/':['Crossgate002','2711d69a4a3d5c2a6ca4d52b360100e589e76283b494938aa271245a0b56dd98'],
-   'wuxia/':['HuanLing003','87be7eee3230a1631ca31dfca47a4b75fc11f9e31f01295fc2b48f13cc66b6ef'],
-   'qunxia/':['QunXia006','c78df11fc383179c12ed485ace5f2f922c23ee5a00a4cca62a60e1a1f061a932']
+   'stoneage/':['StoneAge001','634db2e1771b50c098fc2e957a371c822fc17b05816d722fad7e571561e42951','1.0.1'],
+   'crossgate/':['Crossgate002','2711d69a4a3d5c2a6ca4d52b360100e589e76283b494938aa271245a0b56dd98','1.0.0'],
+   'wuxia/':['HuanLing003','87be7eee3230a1631ca31dfca47a4b75fc11f9e31f01295fc2b48f13cc66b6ef','1.0.0'],
+   'qunxia/':['QunXia006','c78df11fc383179c12ed485ace5f2f922c23ee5a00a4cca62a60e1a1f061a932','1.0.0']
  }
- const release='https://github.com/prompkami-hub/nanofun-games-site/releases/download/classics-win-v1.0.0/'
+ const release='https://github.com/prompkami-hub/nanofun-games-site/releases/download/classics-win-v'
  const deployment=JSON.parse(read('docs/deployment.json'))
  assert.equal(deployment.classics_downloads,true)
  assert.equal(deployment.classics_mobile_downloads,false)
@@ -35,9 +35,14 @@ test('Classics offers only the published Windows builds with matching checksums,
  assert.doesNotMatch(s,/localhost|127\.0\.0|[A-Za-z]:\\|\.aab|\.apk|href="[^"]*\.exe|play\.google|apps\.apple|drive\.google|测试收件箱|data-valid|本地预览|本地演示|模拟支付|buy\.stripe\.com|example\.com|暂未开放公开下载|试玩进度/i)
  const expected=path?[builds[path]]:[]
  const urls=Array.from(s.matchAll(/href="([^"]*\.zip[^"]*)"/gi),m=>m[1])
- assert.deepEqual(urls.sort(),expected.map(([name])=>release+'NanoFun-'+name+'-Windows-x64-v1.0.0.zip').sort())
+ assert.deepEqual(urls.sort(),expected.map(([name,,version])=>release+version+'/NanoFun-'+name+'-Windows-x64-v'+version+'.zip').sort())
  if(path){
-   const [name,digest]=builds[path]
+   const [name,digest,version]=builds[path]
+   for(const locale of ['','en/','ja/','zh-hant/']){
+     const html=read('docs/'+locale+'classics/'+path+'index.html')
+     assert.ok(html.includes('href="'+urls[0]+'"')&&html.includes('"downloadUrl":"'+urls[0]+'"'),locale+path)
+     assert.ok(html.includes('"softwareVersion":"'+version+'"')&&html.includes('<code class="checksum">'+digest+'</code>'),locale+path)
+   }
    const bottom=s.split('id="download"')[1].split('</main>')[0]
    assert.ok(bottom.includes(name+'.exe')&&bottom.includes('<code class="checksum">'+digest+'</code>'),path)
    assert.ok(bottom.includes(urls[0])&&bottom.includes('全部解压'),path)
