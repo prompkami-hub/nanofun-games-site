@@ -18,3 +18,9 @@ NanoFun Games、NanoFun Classics、H5 导航、会员页面、Windows 下载入�
 ```
 
 图形直接取自官网 [swipe.js](../docs/swipe.js) 的 `nf-brand` 图标。使用同一份源文件，页面不再内联复制图形路径。
+
+## NanoFun 创作者形象
+
+<img src="./nanofun-avatar.jpg" alt="NanoFun 创作者头像" width="180" height="180">
+
+网站介绍、会员支持区和宣传素材使用 [nanofun-avatar.jpg](./nanofun-avatar.jpg) 原图。保留深色长发、红色眼睛、金框眼镜、右侧金色 NANO 发夹和米白针织衫。网站以正方形等比例展示，可用 CSS 圆角。宣传图请从原图引用，避免覆盖眼镜与发夹。品牌导航继续使用手柄。
