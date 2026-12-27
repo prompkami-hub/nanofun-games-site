@@ -73,6 +73,7 @@ function toggleMenu(open){
 burger.addEventListener('click',()=>toggleMenu(!head.classList.contains('opened')))
 document.addEventListener('click',e=>{if(!burger.contains(e.target))toggleMenu(false)})
 const links=$$('nav a[href^="#"]').map(a=>[a,$(a.hash)])
+if(home)links.sort((a,b)=>a[1].offsetTop-b[1].offsetTop)
 function mark(){
   head.classList.toggle('moved',scrollY>12)
   let current=links.filter(([,el])=>el.getBoundingClientRect().top<=innerHeight*.38).at(-1)

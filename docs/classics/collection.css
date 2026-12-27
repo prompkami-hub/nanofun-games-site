@@ -1,0 +1,138 @@
+/* Shared presentation for the catalog and every standalone game page. */
+@font-face{font-family:ClassicsBrush;src:url("assets/classics.woff") format("woff");font-display:swap}
+html:lang(zh-CN) body:is(.home,.feature){--pen:ClassicsBrush,Brush,KaiTi,STKaiti,serif}
+[data-game=xianjian],[data-theme=xianjian]{--base:#0d1928;--wash:#101d2b;--tone:#fad69d;--tint:#374d60;--halo:#38455c;--glint:#926963}
+body:is(.home,.feature) header .nf-logo{margin-right:auto}
+body.home .hero{height:max(676px,100svh)}
+body.home .lead{top:43%;left:calc(var(--margin) + .8vw)}
+body.home .titlerow h2{font-size:min(7.55vw,13.2svh,137px)}
+body.home .subtitle{font-size:clamp(19px,1.68vw,30px);letter-spacing:.13em}
+body.home .lead .kicker{font-size:14px}
+body.home .lead p{max-width:min(40vw,570px);text-wrap:balance}
+body.home .slide .lead{opacity:0;translate:0 9px;transition:opacity .5s,translate .5s}
+body.home .slide.on .lead{opacity:1;translate:0 0}
+body.home .switcher{gap:1.65vw;bottom:5.2svh}
+body.home .picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.05vw,20px)}
+body.home .picks button{height:clamp(95px,8.3vw,142px);border-radius:6px;border-color:#ead6aa60}
+body.home .picks .picktext,body.home .picks [data-game=qunxia] .picktext{padding:0 12px 13px 15px;justify-content:flex-end;height:100%;align-items:flex-start}
+body.home .picks .picktext strong{letter-spacing:.01em;font-size:clamp(19px,1.75vw,33px)}
+body.home .picks button:before,body.home .picks [data-game=crossgate]:before{background:linear-gradient(5deg,#030b16f0 0%,#041222a9 28%,transparent 78%),linear-gradient(90deg,#02132180,transparent 90%)}
+body.home .picks [aria-pressed=true]{border-color:#ffd890;box-shadow:0 0 0 1px #f6c878,0 4px 21px #e6bf7c30}
+body.home .picks [aria-pressed=true] strong{color:#ffdea3}
+.home .picks [data-game=xianjian] img{object-position:54% 48%}
+body.home .picks [data-game=stoneage] img{left:0;object-position:50% 25%}
+.home .pager{gap:13px}
+.home .number{display:none}
+.home .showart{bottom:calc(clamp(95px,8.3vw,142px) + 8svh)}
+.home header .tip,.feature header .tip{flex-shrink:0}
+.home #gallery .tabs{flex-wrap:wrap;gap:10px}
+.home #gallery .tabs button{min-height:44px}
+.home .game-routes{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1440px;gap:clamp(12px,1.3vw,26px)}
+.home .game-routes .game-route{padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;background:linear-gradient(177deg,var(--halo),var(--base) 78%);border-radius:6px;min-width:0;transition:transform .28s,border-color .25s;grid-column:auto!important}
+.home .game-route:hover{transform:translateY(-4px);border-color:var(--gold)}
+.home .game-route .game-info{width:100%;display:block}
+.home .game-info .poster{position:relative;aspect-ratio:1.36;overflow:hidden}
+html .home .game-info .poster img{display:block!important;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0;transition:transform .5s}
+.home .game-info .poster span{position:absolute;bottom:8px;left:10px;color:#ffebcb;background:#05131edb;padding:3px 9px;font-size:11px;line-height:1.6;border-radius:4px}
+.home .game-info:hover img{transform:scale(1.05)}
+.home .game-info .route-title{padding:16px 14px 12px}
+.home .game-info .route-title h3{font-size:clamp(22px,1.95vw,32px);letter-spacing:0;line-height:1.32}
+.home .game-info .route-title span{font-size:13px;display:block;margin-top:6px}
+.home .route-links{padding:10px 14px 13px;border-top:1px solid #ecce9c26;display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap}
+.home .route-links a{min-height:42px;color:#fae2ad;display:inline-flex;align-items:center;gap:4px;font-size:13px;letter-spacing:0}
+.home .route-links .ico{width:16px}
+.home .route-links .btn{height:auto;padding:6px 12px;min-width:0;border-radius:30px}
+.home #download.zone{background:linear-gradient(var(--wash),#09121b 90%)}
+.home #gallery.zone{background:linear-gradient(#09121b,#0b141d);padding-top:48px}
+.home .nf-creator,.feature .nf-creator{max-width:1060px}
+body [data-game=xianjian] .scene:before{background:url("assets/xianjian/tower.jpg") 0 center / cover;mask-image:linear-gradient(to right,black,transparent 72%);opacity:.30;mix-blend-mode:luminosity}
+body .hero [data-game=xianjian] .cover{top:0;right:-13%;width:87%;height:100%;object-fit:cover;object-position:50% 51%;transform:none;mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+body .hero [data-game=xianjian] .scene:after{background:linear-gradient(180deg,#0e172c9c,transparent 24% 61%,var(--wash) 99%),linear-gradient(90deg,#08111fa1,#0e162249 42%,transparent 62%)}
+body.feature [data-game=xianjian] .scene:before{background-image:url("assets/xianjian/clouds.jpg");opacity:.18}
+body.feature [data-game=xianjian] .cover{width:79%;right:-11%;object-position:45% center;mask-image:linear-gradient(90deg,transparent 1%,black 35%)}
+body.feature [data-game=xianjian] .scene:after{background:linear-gradient(180deg,#0c1525b0,transparent 25% 65%,var(--wash)),linear-gradient(90deg,#08141db8 5%,#0f192b70 42%,transparent 66%)}
+.feature[data-theme=xianjian] .friends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.friends .portrait{display:grid;text-align:center;gap:4px}
+.friends img{width:100%;border:1px solid #e6bf7399;outline:1px solid #e6bf7340;outline-offset:4px}
+.friends .portrait strong{font:normal 28px/1.4 var(--pen);color:#ffdfa4;margin-top:12px}
+.friends .portrait span{color:#ccd0d4;font-size:14px}
+.friends button:hover img{outline-color:var(--gold)}
+.feature[data-theme=xianjian] #compare .compare{aspect-ratio:8/5;max-width:936px}
+.feature[data-theme=xianjian] #compare input{z-index:2}
+.feature[data-theme=xianjian] .print img,.home [data-series=xianjian] .print img{aspect-ratio:16/9}
+.feature[data-theme=xianjian] .release .release-win span{color:#c4cbd1;background:#737a8525;border-color:#cbd9e552}
+.feature[data-theme=xianjian] .release button[disabled]{cursor:default;color:#b3bfca;border-color:#b3bfca44;background:#6b798621}
+html:lang(en) .home .picks .picktext strong{font-size:clamp(15px,1.4vw,22px);white-space:normal;line-height:1.18}
+html:lang(en) .home .hero .titlerow h2{font:normal clamp(48px,5.7vw,103px)/1.03 Georgia,serif;max-width:8.4em}
+html:lang(en) .home .lead .subtitle{font-size:17px;letter-spacing:0}
+html:lang(en) .home .game-info .route-title h3{font:normal 21px/1.23 Georgia,serif}
+@media(min-width:1021px) and (max-width:1360px){
+ .home header,.feature header{gap:1.6vw}
+ .home header nav,.feature header nav{gap:1.36vw}
+ .feature header nav a,.home header nav a{font-size:14px;letter-spacing:0}
+ .feature header .nf-logo,.home header .nf-logo{--nf-size:20px}
+ .feature header .tip,.home header .tip{padding-inline:12px}
+ .home .route-links .ico{display:none}
+}
+@media(max-width:1180px){
+ .home .pager{display:none}
+ .home .game-routes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .home .game-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature[data-theme=xianjian] .friends{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.home .hero,body.feature[data-theme=xianjian] .hero{height:clamp(710px,100svh,940px)}
+ body.home .lead{left:var(--margin);top:auto;bottom:calc(130px + 3svh)}
+ body.home .lead .kicker{font-size:12px}
+ body.home .lead p{max-width:93%;font-size:14px;line-height:1.6;letter-spacing:0;max-height:none}
+ body.home .lead .titlerow h2{font-size:min(14.35vw,80px);line-height:1.17}
+ body.home .lead .subtitle{font-size:17px;letter-spacing:1px;gap:8px}
+ body.home .hero .cover{object-fit:cover}
+ body .hero [data-game=xianjian] .scene{bottom:34%}
+ body.feature .hero [data-game=xianjian] .scene{bottom:30%}
+ body .hero [data-game=xianjian] .cover,body.feature .hero [data-game=xianjian] .cover{right:0;width:100%;height:100%;object-position:50% center;mask-image:none}
+ body .hero [data-game=xianjian] .scene:after,body.feature .hero [data-game=xianjian] .scene:after{background:linear-gradient(#0815239e,transparent 24% 54%,var(--wash) 99%)}
+ body.home .showart{bottom:auto;top:calc(var(--head) + 11px)}
+ body.home .switcher{bottom:max(24px,3.3svh);left:3vw;right:3vw}
+ body.home .picks{gap:5px}
+ body.home .picks button{height:clamp(78px,12svh,110px)}
+ body.home .picks .picktext,body.home .picks [data-game=qunxia] .picktext{padding:0 0 9px;align-items:center;justify-content:end}
+ body.home .picks .picktext strong{font:400 min(3.21vw,18px)/1.18 var(--serif);letter-spacing:0}
+ body.home .picks button:before,body.home .picks [data-game=crossgate]:before{background:linear-gradient(transparent 32%,#010d1cf7)}
+ body.home .picks [data-game=stoneage] img{left:0;width:100%}
+ body.home .picks [data-game=crossgate] img{left:-95%;width:205%}
+ .home #gallery .tabs{gap:2px 10px}
+ .home #gallery .tabs button{font-size:14px}
+ .home .game-routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .home .game-info .route-title h3{font-size:21px}
+ .home .route-links{padding:6px;justify-content:space-around}
+ .home .route-links .ico{display:none}
+ .home .route-links a{font-size:12px}
+ .home .route-links .btn{padding:4px 8px}
+ .friends .portrait strong{font-size:23px}
+ .friends .portrait span{font-size:12px}
+ html:lang(en) .home .hero .titlerow h2{font-size:min(9vw,59px);max-width:95%}
+ html:lang(en) .home .picks .picktext strong{font:500 min(2.8vw,14px)/1.12 system-ui;text-align:center;letter-spacing:-.02em}
+ html:lang(en) .home .lead .subtitle{font-size:14px;max-width:95%;text-wrap:balance}
+ .home .lead .btn{min-width:0;flex:1}
+ .home .ctas{width:min(100%,370px);gap:11px}
+}
+@media(max-width:580px){
+ .home .game-routes{grid-template-columns:1fr;max-width:420px}
+ .home .game-route .game-info{display:flex;align-items:center;gap:0}
+ .home .game-info .poster{width:40%;flex-shrink:0;aspect-ratio:1.38}
+ .home .game-info .poster span{font-size:10px;padding:2px 4px;left:5px;bottom:5px}
+ .home .game-info .route-title{padding:10px 12px}
+ .home .game-info .route-title h3{font-size:24px}
+ .home .route-links a{font-size:14px}
+ .home .route-links .btn{min-width:47%}
+ .home .route-links .ico{display:block}
+ body.home .lead .btn{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){body.home .slide .lead,.home .game-route{transition:none}}
+
+.extra-pack{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 15px;margin-top:12px}.extra-pack a{font:600 14px/1.55 system-ui;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+
+.nf-hash{margin-top:10px;font:14px/1.6 system-ui}.nf-hash summary{cursor:pointer}.nf-hash code{display:block;overflow-wrap:anywhere;white-space:normal}
