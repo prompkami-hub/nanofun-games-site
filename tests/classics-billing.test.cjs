@@ -109,3 +109,43 @@ test('Monthly offer rejects annual cadence and historical subscription prevents 
  m.session.livemode=false
  assert.throws(m.verify,/live_object_required/)
 })
+
+test('Coffee VIP lasts 24h per settled gift, replay and restore do not extend it',()=>{
+ const {db,order,wallet,restore}=setup()
+ const start=Math.max(Date.parse('2026-12-28T10:00:00Z'),Date.now()),day=86400000
+ const a=order('coins_50','gift1')
+ a.verify();db.Ledger.find(r=>r[5]===a.session.id)[6]=new Date(start).toISOString()
+ const x=a.verify().wallet
+ assert.equal(x.coins,999);assert.equal(x.pass_expires_at,start+day);assert(x.is_vip)
+ assert.equal(restore().pass_expires_at,start+day)
+ const b=order('coins_50','gift2');b.verify();db.Ledger.find(r=>r[5]===b.session.id)[6]=new Date(start+60000).toISOString()
+ assert.equal(wallet().pass_expires_at,start+day*2)
+ assert.equal(wallet().coins,1998)
+ b.charge.amount_refunded=99;b.verify();assert.equal(wallet().pass_expires_at,start+day)
+ db.Ledger.push(['order',id,'vip_state',0,new Date(start+day*12).toISOString(),'sub',new Date().toISOString()])
+ a.charge.amount_refunded=99;a.verify()
+ assert.equal(wallet().pass_expires_at,null);assert.equal(wallet().vip_expires_at,start+day*12)
+})
+
+test('Coffee trial expires, excludes older grants, and is revoked for a partial refund',()=>{
+ const {db,b,receipts,order,wallet,restore}=setup()
+ const launch=Date.parse('2026-12-28T09:45:00Z')
+ const a=order('coins_50','trial')
+ a.verify()
+ const grant=db.Ledger.find(r=>r[5]===a.session.id)
+ grant[6]=new Date(launch-1)
+ assert.equal(restore().pass_expires_at,null)
+ grant[6]=new Date(launch)
+ const clock=vm.runInNewContext('Date',b)
+ clock.now=()=>launch+86400000-1
+ assert.equal(restore().is_vip,true)
+ assert.equal(receipts.get('checkout:'+a.session.id).coffeeTrial,true)
+ clock.now=()=>launch+86400000
+ assert.equal(restore().is_vip,false)
+ assert.equal(wallet().coins,999)
+ clock.now=()=>launch+1
+ a.charge.amount_refunded=1
+ assert.equal(restore().is_vip,false)
+ assert.equal(wallet().coins,Math.floor(999*98/99))
+ assert.equal(b.nfCheckCoffeeHours(999),24)
+})

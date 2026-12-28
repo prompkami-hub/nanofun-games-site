@@ -28,6 +28,7 @@ function checkClassicsSandbox(){
     if(kind==='coins_50'){
       result.coffee_bonus=nfCoinTarget(nfSandboxCharge(nfObjectId(session.payment_intent),99),empty,999);
       if(result.coffee_bonus!==999)throw Error('coffee_fixture_failed');
+      result.coffee_vip_hours=nfCheckCoffeeHours(result.coffee_bonus);
     }else{
       const sub=nfSandboxGet('subscriptions/'+nfObjectId(session.subscription));
       const invoice=nfSandboxGet('invoices/'+nfObjectId(sub.latest_invoice)+'?expand[]=payments.data.payment.payment_intent');
@@ -48,6 +49,19 @@ function checkClassicsSandbox(){
   console.log(JSON.stringify(result));
 }
 
+// Editor-only self-check. No sheet, customer, mail or payment writes.
+function nfCheckCoffeeHours(coins){
+  const start=Math.max(Date.now(),NF_COFFEE_TRIAL_START);
+  const grant=['stripe:fixture','fixture','coins_999',coins,'','fixture',new Date(start).toISOString()];
+  const refund=['adjust','fixture','coin_adjustment',-coins,'','fixture',new Date(start).toISOString()];
+  const hours=(nfCoffeePassEnd([grant])-start)/3600000;
+  if(hours!==24||nfCoffeePassEnd([grant,grant])!==start+86400000||nfCoffeePassEnd([grant,refund])!==0)throw Error('coffee_vip_failed');
+  return hours;
+}
+function checkCoffeeGrant(){
+  const coins=nfCoinTarget({paid:true,captured:true,currency:'usd',amount:99,amount_refunded:0},{has_more:false,data:[]},999);
+  console.log(JSON.stringify({coins:coins,hours:nfCheckCoffeeHours(coins),replay_and_refund:true}));
+}
 function checkClassicsOffers(){
   const props=PropertiesService.getScriptProperties();
   if(!nfMailReady()||props.getProperty('BILLING_TEST_EMAIL')||['BILLING_ENABLED','VIP_CHECKOUT_ENABLED','RECEIPT_EMAIL_ENABLED','RECEIPT_OUTBOX_READY','BILLING_TRIGGER_CONFIRMED'].some(k=>props.getProperty(k)!=='true'))throw Error('billing_not_ready');
@@ -64,7 +78,7 @@ function setup() {
   });
 }
 function nfJson(value){return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);}
-function doGet(){return nfJson({service:'nanofun-wallet',schema:8,version:'nanofun-classics-8',mail_transport:'brand_relay',mail_sender:NF_PUBLIC_EMAIL,paid_enabled:nfMailReady()&&PropertiesService.getScriptProperties().getProperty('BILLING_ENABLED')==='true'&&!PropertiesService.getScriptProperties().getProperty('BILLING_TEST_EMAIL'),ads_enabled:false});}
+function doGet(){return nfJson({service:'nanofun-wallet',schema:8,version:'nanofun-classics-9',coffee_vip_hours:24,mail_transport:'brand_relay',mail_sender:NF_PUBLIC_EMAIL,paid_enabled:nfMailReady()&&PropertiesService.getScriptProperties().getProperty('BILLING_ENABLED')==='true'&&!PropertiesService.getScriptProperties().getProperty('BILLING_TEST_EMAIL'),ads_enabled:false});}
 function doPost(e){
   try {
     const raw=e&&e.postData&&e.postData.contents;
@@ -179,6 +193,23 @@ function nfAppend(operation,id,kind,coins,vip,session){
   nfSheet('Ledger').appendRow([operation,id,kind,coins,vip||'',session||'',new Date().toISOString()]);
   return true;
 }
+// Use the recorded grant time, never the time of a login, restore or retry.
+// Refund adjustments share a Checkout Session ID with the original gift.
+const NF_COFFEE_TRIAL_START=Date.parse('2026-12-28T09:45:00Z');
+function nfCoffeePassEnd(entries){
+  const coffeeOrders=new Map();
+  for(const row of entries){
+    const order=String(row[5]||'');
+    if(!order)continue;
+    if(row[2]==='coins_999'&&row[0]==='stripe:'+order&&Number(row[3])===999&&!coffeeOrders.has(order)){
+      const start=new Date(row[6]).getTime();
+      if(start>=NF_COFFEE_TRIAL_START)coffeeOrders.set(order,{start,net:999});
+    }else if(row[2]==='coin_adjustment'&&coffeeOrders.has(order)){
+      coffeeOrders.get(order).net+=Number(row[3]);
+    }
+  }
+  return Array.from(coffeeOrders.values()).filter(x=>x.net===999).sort((a,b)=>a.start-b.start).reduce((end,x)=>Math.max(end,x.start)+86400000,0);
+}
 function nfWallet(id){
   const players=nfRows('Players'),index=players.findIndex(r=>r[0]===id);
   if(index<0||players[index][2]!=='active')throw Error('account_unavailable');
@@ -189,7 +220,9 @@ function nfWallet(id){
   const coins=entries.reduce((n,r)=>n+Number(r[3]||0),0);
   if(!Number.isSafeInteger(coins))throw Error('ledger_needs_review');
   const vipStates=entries.filter(r=>r[2]==='vip_state');
-  const until=vipStates.length?(Date.parse(vipStates[vipStates.length-1][4])||0):0;
+  const subscriptionEnd=vipStates.length?(Date.parse(vipStates[vipStates.length-1][4])||0):0;
+  const passEnd=nfCoffeePassEnd(entries);
+  const until=Math.max(subscriptionEnd,passEnd);
   nfSheet('Players').getRange(index+2,4,1,2).setValues([[coins,until?new Date(until).toISOString():'']]);
   nfSheet('Players').getRange(index+2,8).setValue(new Date().toISOString());
   const properties=PropertiesService.getScriptProperties();
@@ -199,7 +232,7 @@ function nfWallet(id){
   const vipReady=coinReady&&properties.getProperty('VIP_CHECKOUT_ENABLED')==='true'&&!players[index][6];
   const email=String(players[index][1]),parts=email.split('@');
   const day=Utilities.formatDate(new Date(),'America/Los_Angeles','yyyyMMdd');
-  return {ok:true,player_id:id,kind:guest?'guest':'email',email_label:guest?'Guest':parts[0].slice(0,2)+'***@'+parts[1],coins:Math.max(0,coins),coin_adjustment_pending:Math.max(0,-coins),vip_expires_at:until||null,is_vip:until>Date.now(),has_subscription:!!players[index][6],mail_ready:nfMailReady(),daily_available:!guest&&!entries.some(r=>r[0]==='daily:'+id+':'+day),paid_enabled:coinReady,supporter,server_time:Date.now(),checkout_ready:{coins_999:coinReady,vip_month:vipReady,coins_50:false,vip_year:false},ads_enabled:false};
+  return {ok:true,player_id:id,kind:guest?'guest':'email',email_label:guest?'Guest':parts[0].slice(0,2)+'***@'+parts[1],coins:Math.max(0,coins),coin_adjustment_pending:Math.max(0,-coins),vip_expires_at:until||null,pass_expires_at:passEnd||null,subscription_expires_at:subscriptionEnd||null,is_vip:until>Date.now(),has_subscription:!!players[index][6],mail_ready:nfMailReady(),daily_available:!guest&&!entries.some(r=>r[0]==='daily:'+id+':'+day),paid_enabled:coinReady,supporter,server_time:Date.now(),checkout_ready:{coins_999:coinReady,vip_month:vipReady,coins_50:false,vip_year:false},ads_enabled:false};
 }
 function nfDaily(id){
   const row=nfRows('Players').find(r=>r[0]===id);
@@ -299,9 +332,9 @@ function nfFulfillSession(sessionId,expectedPlayer){
       const prior=entries.reduce((sum,r)=>sum+Number(r[3]),0)+(issued?0:quantity);
       if(!issued)nfAppend(key,id,kind,quantity,'',session.id);
       if(prior!==target)nfAppend('stripe_adjust:'+session.id+':'+(entries.length+(issued?0:1))+':'+target,id,'coin_adjustment',target-prior,'',session.id);
-      return {ok:true,plan:kind,credited:target,wallet:nfWallet(id)};
+      return {ok:true,plan:kind,credited:target,coffeeTrial:coffee&&target===999&&(!issued||new Date(issued[6]).getTime()>=NF_COFFEE_TRIAL_START),wallet:nfWallet(id)};
     });
-    result.receipt_status=nfTryQueueReceipt({key:'checkout:'+session.id,playerId:id,email:row[1],orderId:session.id,kind:result.plan,amountCents:99,paidAt:charge.created,coinsCredited:result.credited,receiptUrl:charge.receipt_url||''});
+    result.receipt_status=nfTryQueueReceipt({key:'checkout:'+session.id,playerId:id,email:row[1],orderId:session.id,kind:result.plan,amountCents:99,paidAt:charge.created,coinsCredited:result.credited,coffeeTrial:result.coffeeTrial,receiptUrl:charge.receipt_url||''});
     return result;
   }
   const interval=plan==='vip_month'?'month':'year';
@@ -425,7 +458,7 @@ function nfRenderReceipt(p){
   if(!coin&&(!Number.isSafeInteger(p.vipUntil)||p.vipUntil<=p.paidAt*1000))throw Error('invalid_receipt_payload');
   const amount=coin?'$0.99 USD':'$9.99 USD';
   const intro=coffee?'Thank you for supporting NanoFun!':p.kind==='vip_month_renewal'?'Your monthly renewal was verified and your VIP access has been updated.':p.kind==='vip_renewal'?'Your annual renewal payment has been verified and your NanoFun access has been updated.':'Your payment has been verified and your NanoFun wallet has been updated.';
-  const entitlement=coffee?'Your thank-you gift is '+p.coinsCredited+' mini-game coins after any payment adjustments. Your first eligible contribution also unlocks a supporter badge.':monthly?'VIP access through '+new Date(p.vipUntil).toISOString()+'. Start mini-games without spending coins, continue without rewarded ads and play available Classics ad-free with the same email.':coin?(p.coinsCredited===50?'You purchased 50 coins. They have been credited to your wallet. Each new game or restart costs 1 coin; pausing and resuming are free.':'You purchased 50 coins. At order verification, after the recorded refund or dispute adjustment, this purchase provided '+p.coinsCredited+' coins. Your wallet shows the current available balance.'):'This paid annual VIP period was recorded through '+new Date(p.vipUntil).toISOString().replace('T',' ').replace('.000Z',' UTC')+'. Supported games do not spend coins while VIP is active. Check your wallet for current access after any later cancellation, refund or dispute.';
+  const entitlement=coffee?'Your thank-you gift is '+p.coinsCredited+' mini-game coins after any payment adjustments.'+(p.coffeeTrial&&p.coinsCredited===999?' This gift also includes 24 hours of sitewide VIP. It ends automatically and does not renew.':'')+' Your first eligible contribution also unlocks a supporter badge.':monthly?'VIP access through '+new Date(p.vipUntil).toISOString()+'. Start mini-games without spending coins, continue without rewarded ads and play available Classics ad-free with the same email.':coin?(p.coinsCredited===50?'You purchased 50 coins. They have been credited to your wallet. Each new game or restart costs 1 coin; pausing and resuming are free.':'You purchased 50 coins. At order verification, after the recorded refund or dispute adjustment, this purchase provided '+p.coinsCredited+' coins. Your wallet shows the current available balance.'):'This paid annual VIP period was recorded through '+new Date(p.vipUntil).toISOString().replace('T',' ').replace('.000Z',' UTC')+'. Supported games do not spend coins while VIP is active. Check your wallet for current access after any later cancellation, refund or dispute.';
   const terms=coffee?'One-time support. No recurring charge. Bonus coins have no cash value.':monthly?'$9.99 USD per month. Renews monthly until canceled. Canceling renewal preserves the paid period. Manage your subscription in your wallet.':coin?'One-time purchase. No recurring charge for this coin pack. Coins have no cash value and cannot be withdrawn.':'$9.99 USD per year. The subscription renews annually until canceled. Canceling future renewal does not shorten an already-paid period. For cancellation help, contact superpowergames.us@gmail.com. Rewarded continuation ads, when available, are hidden during active VIP access.';
   let receipt='';if(p.receiptUrl){if(!/^https:\/\/(?:pay|invoice)\.stripe\.com\/[A-Za-z0-9_/?=&%#.+:-]+$/.test(p.receiptUrl))throw Error('invalid_receipt_link');receipt='<p style="font-size:13px"><a href="'+nfEscapeHtml(p.receiptUrl)+'">View your Stripe payment document</a></p>';}
   const subject='NanoFun '+(p.kind.endsWith('_renewal')?'renewal confirmation':'purchase confirmation')+' — '+product+' ['+p.reference+']';
@@ -442,7 +475,7 @@ function nfTryQueueReceipt(info){
     const existing=nfReceiptRows().find(r=>r[0]===info.key);if(existing){if(existing[1]!==info.playerId||existing[2]!==info.orderId)throw Error('receipt_owner_mismatch');return existing[4];}
     const row=nfRows('Players').find(r=>r[0]===info.playerId&&r[2]==='active'&&!String(r[1]).startsWith('guest:'));if(!row||nfEmail(info.email)!==row[1])throw Error('receipt_owner_mismatch');
     const reference='NF-'+new Date(info.paidAt*1000).toISOString().slice(0,10).replace(/-/g,'')+'-'+nfHash(info.key).slice(0,12).toUpperCase();
-    const payload={kind:info.kind,orderId:info.orderId,reference,amountCents:info.amountCents,currency:'usd',paidAt:info.paidAt,coinsCredited:info.coinsCredited,vipUntil:info.vipUntil,receiptUrl:info.receiptUrl||''};
+    const payload={kind:info.kind,orderId:info.orderId,reference,amountCents:info.amountCents,currency:'usd',paidAt:info.paidAt,coinsCredited:info.coinsCredited,coffeeTrial:info.coffeeTrial,vipUntil:info.vipUntil,receiptUrl:info.receiptUrl||''};
     nfRenderReceipt(payload);nfSheet('Receipts').appendRow([info.key,info.playerId,info.orderId,info.kind,'queued',row[1],JSON.stringify(payload),0,new Date().toISOString(),'']);return 'queued';
   });}catch(e){console.warn('Receipt queue needs review; wallet fulfillment is preserved.');return 'queue_needs_review';}
 }

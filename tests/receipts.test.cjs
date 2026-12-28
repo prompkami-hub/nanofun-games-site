@@ -14,7 +14,7 @@ test('English receipt names the exact product, verified amount, entitlement and 
 });
 test('Template rejects unverified values and off-domain receipt links; source HTML matches compiled Apps Script template',()=>{
  const b=harness().b;assert.throws(()=>b.nfRenderReceipt({...payload(),amountCents:0}),/invalid_receipt/);assert.throws(()=>b.nfRenderReceipt({...payload(),receiptUrl:'https://pay.stripe.com.evil.example/receipt'}),/invalid_receipt_link/);assert.throws(()=>b.nfRenderReceipt({...payload(),orderId:'<script>'}),/invalid_receipt_payload/);assert.equal(b.nfEscapeHtml('<img onerror="x">'), '&lt;img onerror=&quot;x&quot;&gt;');
- const template=vm.runInNewContext(fs.readFileSync('apps-script/Code.gs','utf8')+'\nNF_RECEIPT_HTML');assert.equal(template,fs.readFileSync('apps-script/templates/purchase_receipt.html','utf8'));
+ const template=vm.runInNewContext(fs.readFileSync('apps-script/Code.gs','utf8')+'\nNF_RECEIPT_HTML');assert.equal(template,fs.readFileSync('apps-script/templates/purchase_receipt.html','utf8').replace(/\r\n/g,'\n'));
 });
 test('Outbox queues once per paid order; no receipt is sent until sending is explicitly enabled',()=>{
  const h=harness();assert.equal(h.b.nfTryQueueReceipt(coin()),'queued');assert.equal(h.b.nfTryQueueReceipt(coin()),'queued');assert.equal(h.rows.length,1);assert.equal(h.b.processNanoFunReceiptOutbox().disabled,true);assert.equal(h.sent.length,0);
@@ -37,3 +37,11 @@ test('Uncertain send and post-send persistence failures are held for reconciliat
  for(const fail of ['failSend','failSentWrite']){const h=harness();h.b.nfTryQueueReceipt(coin());h.props.set('RECEIPT_EMAIL_ENABLED','true');h[fail]();assert.equal(h.b.processNanoFunReceiptOutbox().delivery_unknown,1);assert.equal(h.rows[0][4],'delivery_unknown');const count=h.sent.length;assert.equal(h.b.processNanoFunReceiptOutbox().delivery_unknown,1);assert.equal(h.sent.length,count);}
  const h=harness();h.b.nfTryQueueReceipt(coin());h.rows[0][4]='sending';h.rows[0][8]=new Date(Date.now()-700000).toISOString();h.props.set('RECEIPT_EMAIL_ENABLED','true');h.b.processNanoFunReceiptOutbox();assert.equal(h.rows[0][4],'delivery_unknown');assert.equal(h.sent.length,0);
 });
+
+test('Coffee receipt mentions 24 hours only for a qualifying full grant',()=>{
+ const b=harness().b, gift={...payload('coins_999'),coinsCredited:999,coffeeTrial:true}
+ assert.match(JSON.stringify(b.nfRenderReceipt(gift)),/24 hours of sitewide VIP/)
+ for(const change of [{coffeeTrial:false},{coinsCredited:200}]){
+  assert.doesNotMatch(JSON.stringify(b.nfRenderReceipt({...gift,...change})),/24 hours of sitewide VIP/)
+ }
+})

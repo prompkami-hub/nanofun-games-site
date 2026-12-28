@@ -4,16 +4,16 @@
   const offers = {
     vip_month: {
       title:'Monthly VIP', art:'vip-month', price:'$9.99', cadence:'USD / month', cta:'Subscribe · $9.99/month',
-      perks:['Start arcade games without coins and continue without ads.','Play released mobile Classics without ads during membership, including future additions.','Claim double auto-battle rewards in supported mobile titles.'],
+      perks:["Start arcade games without coins and continue without ads.", "Use speed controls, extra save slots and guides in browser Classics.", "Windows editions are always free."],
       terms:'Renews monthly. Cancel anytime. Mobile features vary by release.',
       hint:'Use the same email on the site and in supported mobile games to sync benefits.',
       route:'vip-month'
     },
     coins_999: {
       title:'Buy me a coffee', art:'coffee-thanks', price:'$0.99', cadence:'USD / tip', cta:'Buy a coffee · $0.99',
-      perks:['Each tip includes 999 bonus arcade coins.','Your first tip also earns a Founding Supporter badge.','A voluntary one-time tip. No recurring charge or VIP.'],
-      terms:'Coins are for browser games only. Tips never change progress or rewards in Classics.',
-      hint:'Verify your email so we can credit your account after payment.',
+      perks:["Every tip adds 999 arcade coins and 24 hours of sitewide VIP.", "Your first tip also earns a Founding Supporter badge.", "Start arcade games without coins and continue without ads. Browser Classics include VIP speed controls, extra saves and guides."],
+      terms:"One-time tip. No auto-renewal. Time starts when credited. Tips stack and run alongside a monthly pass. Windows stays free.",
+      hint:"Verify your email. Use the same email in browser Classics, or choose Restore purchases if signed in.",
       route:'coffee'
     }
   }

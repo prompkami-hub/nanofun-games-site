@@ -37,7 +37,7 @@
     $('reward-status').textContent='广告仍在审核，暂不播放或发放广告奖励。';
     $('coin-adjustment').hidden=!wallet?.coin_adjustment_pending;
     $('coin-adjustment').textContent=wallet?.coin_adjustment_pending?'退款调整：后续能量入账将抵扣 '+wallet.coin_adjustment_pending+' 枚。这不是现金欠款。':'';
-    $('membership-status').textContent=wallet?.is_vip?'VIP 有效至 '+new Date(wallet.vip_expires_at).toLocaleDateString():email?'已验证邮箱 · 账户余额由服务器记录':'游客钱包 · 验证邮箱后可跨设备恢复';
+    $('membership-status').textContent=wallet?.is_vip?'VIP 有效至 '+new Date(wallet.vip_expires_at).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):email?'已验证邮箱 · 账户余额由服务器记录':'游客钱包 · 验证邮箱后可跨设备恢复';
   }
   function accept(value){
     wallet=value;render();

@@ -23,7 +23,7 @@ test('Classics pairs playable H5 links with verified Windows downloads and keeps
  const builds={
    'xianjian/':['SwordAndFairy','c9175aefe8c20be2399b1132258716b4bc2555d70708825b52fb291a1f6dce52','0.3.0'],
    'stoneage/':['StoneAge001','634db2e1771b50c098fc2e957a371c822fc17b05816d722fad7e571561e42951','1.0.1'],
-   'crossgate/':['Crossgate002','2711d69a4a3d5c2a6ca4d52b360100e589e76283b494938aa271245a0b56dd98','1.0.0'],
+   'crossgate/':['Crossgate002','53020429a715273baac6bde9481e6133ae641160bc1fd45bee0e9420ec07ff39','1.2.0'],
    'wuxia/':['HuanLing003','87be7eee3230a1631ca31dfca47a4b75fc11f9e31f01295fc2b48f13cc66b6ef','1.0.0'],
    'qunxia/':['QunXia006','c78df11fc383179c12ed485ace5f2f922c23ee5a00a4cca62a60e1a1f061a932','1.0.0']
  }
@@ -37,7 +37,7 @@ test('Classics pairs playable H5 links with verified Windows downloads and keeps
  const expected=path?[builds[path]]:[]
  const pal=path==='xianjian/'
  const urls=Array.from(s.matchAll(/href="([^"]*\.zip[^"]*)"/gi),m=>m[1])
- assert.deepEqual(urls.slice().sort(),pal?["HD-Cutscenes","Windows-x64"].map(x=>release.replace("win-v","swordandfairy-v")+"0.3.0/NanoFun-SwordAndFairy-"+x+"-v0.3.0.zip"):expected.map(([name,,version])=>release+version+'/NanoFun-'+name+'-Windows-x64-v'+version+'.zip').sort())
+ assert.deepEqual(urls.slice().sort(),pal?["HD-Cutscenes","Windows-x64"].map(x=>release.replace("win-v","swordandfairy-v")+"0.3.0/NanoFun-SwordAndFairy-"+x+"-v0.3.0.zip"):expected.map(([name,,version])=>(path==='crossgate/'?release.replace('classics-win-v','crossgate-win-v'):release)+version+'/NanoFun-'+name+'-Windows-x64-v'+version+'.zip').sort())
  if(path){
    const [name,digest,version]=builds[path]
    for(const locale of ['','en/','ja/','zh-hant/']){
@@ -64,7 +64,7 @@ test('Classics pairs playable H5 links with verified Windows downloads and keeps
    assert.match(s,/<a [^>]*data-active-download[^>]*>/)
  }
  for(const token of ['id="download"','data-tip','data-web-vip','offers.js','windows.css','wallet-client.js'])assert.ok(s.includes(token),path+token)
- assert.match(read("docs/classics/offers.js"),/随赠 999/)
+ assert.match(read("docs/classics/offers.js"),/每次打赏送 999 枚小游戏币和 24 小时全站 VIP 体验/)
  assert.match(s,/Windows 完整版永久免费/)
  assert.match(s,/brand\/nanofun\.svg/)
  assert.doesNotMatch(s,/60\s*分钟|每个存档累计|立即试玩|\/play\/|\/downloads\/|\.pck|\.wasm|\.rar|\.7z|\.ipa/)
@@ -86,7 +86,7 @@ test('Classics pairs playable H5 links with verified Windows downloads and keeps
 test('Windows support links describe the one-time coffee gift before sign-in and leave the normal wallet intact',()=>{
  const html=read('docs/index.html').split('id="wallet-dialog"')[1].split('</dialog>')[0]
  assert.ok(html.indexOf('nf-coffee-summary')<html.indexOf('id="email-form"'))
- assert.match(html,/nf-coffee-summary[^]*?\$0\.99 USD · 一次性[^]*?自愿支持一次，随赠 999 枚官网小游戏币/)
+ assert.match(html,/nf-coffee-summary[^]*?\$0\.99 USD · 一次性[^]*?打赏一次，送 999 枚小游戏币和 24 小时全站 VIP 体验。体验到期自动结束，不续费/)
  assert.match(html,/验证不会扣款/)
  assert.match(html,/nf-vip-only[^]*?\$9\.99 USD \/ 月 · 自动续费/)
  assert.match(read('docs/arcade.js'),/toggleAttribute\('data-coffee',hash==='#coffee'\)/)
@@ -158,5 +158,16 @@ test('Both Classics offers wait for email login and explicit confirmation, then 
    await element('.offer-buy').onclick()
    assert.equal(redirects.length,1)
    assert.equal(element('.offer-buy').hidden,true)
+ }
+})
+
+test('Coffee explains both benefits on every localized home, topic and checkout',()=>{
+ for(const lang of ['', 'en/', 'ja/', 'zh-hant/']){
+  const root='docs/'+lang
+  for(const file of ['index.html','classics/offers.js',...['','stoneage/','crossgate/','qunxia/','wuxia/','xianjian/'].map(s=>'classics/'+s+'index.html')]){
+   const text=read(root+file)
+   assert.match(text,/999.{0,70}24.{0,40}VIP|999.{0,70}VIP.{0,12}24/,root+file)
+   assert.doesNotMatch(text,/不开通 VIP|不開通 VIP|No recurring charge or VIP|VIP登録はありません/)
+  }
  }
 })
