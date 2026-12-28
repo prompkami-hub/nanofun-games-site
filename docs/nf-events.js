@@ -86,43 +86,14 @@ function mountCounters(){
    return [id,{online,plays,downloads}];
   }
  });
- const [note,about]=/^en/i.test(locale)?['All platforms','~ marks simulated figures generated from preset ranges. They are not live counts from individual platforms.']:
-  /^ja/i.test(locale)?['全プラットフォーム','~ は設定範囲内で乱数を用いて生成した参考値です。各サービスの実測値の合計ではありません。']:
-  /Hant|TW/i.test(locale)?['全平台','~ 表示參考值。數字在設定範圍內隨機生成，並非各平台實測數據的加總。']:
-  ['全平台','~ 表示参考值。数字在设定范围内随机生成，并非各平台实测数据的加总。'];
- const info=document.createElement('div');
- info.className='nf-counts-explainer';info.id='nf-counts-explainer';info.hidden=true;
- info.setAttribute('role','tooltip');info.textContent=about;document.body.append(info);
- let anchor;
- function dismiss(){
-  if(anchor)anchor.setAttribute('aria-expanded','false');
-  info.hidden=true;anchor=null;
- }
- function toggle(el){
-  if(anchor===el)return dismiss();
-  dismiss();anchor=el;el.setAttribute('aria-expanded','true');info.hidden=false;
-  const pos=el.getBoundingClientRect(),pad=10,top=pos.bottom+6;
-  info.style.left=Math.max(pad,Math.min(innerWidth-info.offsetWidth-pad,pos.left+(pos.width-info.offsetWidth)/2))+'px';
-  info.style.top=Math.max(pad,top+info.offsetHeight+pad<=innerHeight?top:pos.top-info.offsetHeight-6)+'px';
- }
- function explain(el){
-  el.classList.add('nf-counts-help');el.tabIndex=0;el.setAttribute('role','button');
-  el.setAttribute('aria-describedby',info.id);el.setAttribute('aria-expanded','false');
-  const open=e=>{e.preventDefault();e.stopPropagation();toggle(el)};
-  el.addEventListener('click',open);
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e)});
- }
- for(const block of stats)explain(block);
- document.addEventListener('pointerdown',e=>{if(anchor&&!anchor.contains(e.target))dismiss()},true);
- document.addEventListener('keydown',e=>{if(anchor&&e.key==='Escape'){e.stopPropagation();dismiss()}},true);
- addEventListener('resize',dismiss);addEventListener('scroll',dismiss,{passive:true});
+ const note=/^en/i.test(locale)?'All platforms':/^ja/i.test(locale)?'全プラットフォーム':'全平台';
  let total=labels[1],timer;
  const fmt=(n,unit)=>Number.isSafeInteger(n)&&n>=0?'~'+n.toLocaleString(locale)+unit:labels[1];
  function ribbon(){
   const brand=document.querySelector('.classics-brand>span');
   if(!brand)return;
   let badge=brand.querySelector('.nf-ribbon-info');
-  if(!badge){badge=document.createElement('span');badge.className='nf-ribbon-info';explain(badge);brand.append(badge)}
+  if(!badge){badge=document.createElement('span');badge.className='nf-ribbon-info';brand.append(badge)}
   const text=total+' '+labels[0]+' · '+note;
   if(badge.textContent!==text)badge.textContent=text;
  }

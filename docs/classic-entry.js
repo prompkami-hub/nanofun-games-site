@@ -10,7 +10,7 @@
   const ribbon=root.querySelector('.classics-ribbon')
   if(!ribbon)return
   ribbon.querySelector('.classics-games').inert=compact.matches
-  // Keep the platform summary and its data note accessible on touch screens.
+  ribbon.querySelector('.classics-brand').inert=compact.matches
  }
  compact.addEventListener('change',syncTargets)
  function mount(){
