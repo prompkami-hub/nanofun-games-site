@@ -6,7 +6,7 @@ const ids=['stoneage','crossgate','wuxia','qunxia','xianjian'],slug=location.pat
 const g=ids.includes(slug)?slug:'site';
 if(top!==self||onGame&&g==='site')return;
 const key=/^#nf-preview-([a-f0-9]{32})$/.exec(location.hash);
-function demo(n){
+function demo({data:n,seeds,now,epoch}){
  const locale=document.documentElement.lang||'zh',lang=/^en/i.test(locale)?1:/^ja/i.test(locale)?2:/hant|TW/i.test(locale)?3:0;
  const labels=[['正在玩','已玩','已下载'],['Playing now','Players','Downloads'],['プレイ中','プレイヤー','ダウンロード'],['正在玩','已玩','已下載']][lang];
  const style=document.createElement('style');
@@ -24,10 +24,41 @@ function demo(n){
   document.querySelector('#download .nf-downloads')?.before(box);
   document.getElementById('download')?.scrollIntoView({behavior:'instant'});
  }
+ if(!seeds)return;
+ // Same Pacific calendar day and ten-minute window across both tabs. No polling.
+ const period=600000,offset=now-Date.now();
+ const daily=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+ const dayIndex=ms=>{
+  const d=Object.fromEntries(daily.formatToParts(ms).map(p=>[p.type,p.value]));
+  return Date.UTC(+d.year,+d.month-1,+d.day)/86400000;
+ };
+ const next=i=>((seeds[i]=(Math.imul(seeds[i],1664525)+1013904223)>>>0)/4294967296);
+ let tick=Math.floor(epoch/period),calendar=dayIndex(epoch),timer;
+ function refresh(){
+  clearTimeout(timer);
+  const t=Date.now()+offset,until=Math.floor(t/period),today=dayIndex(t);
+  while(tick<until){
+   const pick=Math.floor(next(0)*24),delta=pick<12?pick-12:pick-11;
+   const candidate=n[0]+delta;
+   n[0]+=(candidate<500||candidate>2000)?-delta:delta;
+   tick++;
+  }
+  while(calendar<today){
+   n[1]+=30+Math.floor(next(1)*1971);
+   n[2]+=30+Math.floor(next(2)*1971);
+   calendar++;
+  }
+  document.querySelectorAll('.nf-eg').forEach(e=>e.textContent=n[0].toLocaleString(locale)+' 人在线');
+  document.querySelectorAll('.nf-example b').forEach((e,i)=>e.textContent=n[i].toLocaleString(locale));
+  timer=setTimeout(refresh,period-t%period+10);
+ }
+ refresh();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ addEventListener('pageshow',refresh);
 }
 if(key){
  history.replaceState(history.state,'',location.pathname+location.search+(onGame?'':'#download'));
- fetch(api+'/preview',{method:'POST',body:key[1],credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(v=>{if(v.example&&v.g===g)demo(v.data)}).catch(()=>{});
+ fetch(api+'/preview',{method:'POST',body:key[1],credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(v=>{if(v.example&&v.g===g)demo(v)}).catch(()=>{});
  return;
 }
 if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver||!window.crypto?.getRandomValues)return;
