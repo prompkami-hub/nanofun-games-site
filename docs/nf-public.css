@@ -1,0 +1,16 @@
+.nf-public {font:500 14px/1.4 system-ui,sans-serif;letter-spacing:normal;font-variant-numeric:tabular-nums;text-transform:none}
+.nf-public.nf-status {display:inline-flex;align-items:center;white-space:nowrap;gap:4px;vertical-align:middle;color:#c0f6dd;font-size:13px}
+.nf-status:before,.nf-numbers [data-total=online]:before,#nf .nf-ribbon-info:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6fe3af;box-shadow:0 0 9px #64e5af88;margin-right:3px}
+.subtitle .nf-public.nf-status{background:#0e241fe6;border:1px solid #c7eab441;border-radius:20px;padding:3px 10px;margin-inline-start:12px;line-height:1.3}
+.nf-public.nf-numbers{color:#fff3d8;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;width:min(100%,700px);box-sizing:border-box;border-block:1px solid #ddc1895c;background:linear-gradient(90deg,transparent,#0b172388,transparent);padding:13px 0 15px;margin:0 auto 24px}
+.nf-numbers>div+div{border-left:1px solid #e4d5ac44}
+.nf-numbers b{display:block;color:#ffe1a3;font:600 clamp(19px,2.2vw,30px)/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+.nf-numbers [data-total=online]:before{margin:0 7px 4px 0}
+#download .heading:has(+.nf-numbers){margin-bottom:15px}
+#entry .nf-public.nf-status{display:flex;width:fit-content;margin:4px auto 10px;text-shadow:0 1px 3px #091020}
+#tools .nf-public.nf-status{padding:0 5px}
+#nf .classics-brand .nf-ribbon-info{font-size:12px;letter-spacing:normal;line-height:1.3;color:#b0f4d8;display:block;margin-top:5px}
+html.nf-owner-view .nf-public{display:none!important}
+@media(max-width:900px){#tools .nf-public.nf-status{display:none}.nf-public.nf-numbers{font-size:12px}.subtitle .nf-public.nf-status{font-size:11px;padding:2px 7px;margin-inline-start:8px}}
+@media(max-width:940px),(max-height:560px){#nf .classics-brand .nf-ribbon-info{font-size:11px;margin-top:3px}#nf .classics-brand:has(.nf-ribbon-info) small{display:none}}
+@media(max-height:540px) and (orientation:landscape){#entry .nf-public.nf-status{margin:0 auto 4px;font-size:11px}}

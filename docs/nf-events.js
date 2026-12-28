@@ -57,10 +57,61 @@ function demo({data:n,seeds,now,epoch}){
  addEventListener('pageshow',refresh);
 }
 if(key){
+ document.documentElement.classList.add('nf-owner-view');
  history.replaceState(history.state,'',location.pathname+location.search+(onGame?'':'#download'));
  fetch(api+'/preview',{method:'POST',body:key[1],credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(v=>{if(v.example&&v.g===g)demo(v)}).catch(()=>{});
  return;
 }
+function mountCounters(){
+ const stats=document.querySelectorAll('.nf-public[data-counts]');
+ const home=!onGame&&/^\/(?:(?:en|ja|zh-hant)\/)?(?:index\.html)?$/.test(location.pathname);
+ if(!stats.length&&!home)return;
+ const locale=document.documentElement.lang||'zh-CN';
+ const labels=/^en/i.test(locale)?['online','Counting']:/^ja/i.test(locale)?['オンライン','集計中']:/Hant|TW/i.test(locale)?['在線','統計中']:['在线','统计中'];
+ let total=labels[1],timer,active=false;
+ const fmt=(n,unit)=>Number.isSafeInteger(n)&&n>=0?n.toLocaleString(locale)+unit:labels[1];
+ function ribbon(){
+  const brand=document.querySelector('.classics-brand>span');
+  if(!brand)return;
+  let badge=brand.querySelector('.nf-ribbon-info');
+  if(!badge){badge=document.createElement('span');badge.className='nf-ribbon-info';brand.append(badge)}
+  const text=total+' '+labels[0];
+  if(badge.textContent!==text)badge.textContent=text;
+ }
+ if(home){
+  ribbon();
+  const parent=document.querySelector('#nf');
+  if(parent)new MutationObserver(ribbon).observe(parent,{childList:true,subtree:true});
+ }
+ function render(d){
+  if(home){
+   const ns=ids.map(id=>d?.[id]?.online);
+   total=ns.every(Number.isSafeInteger)?fmt(ns.reduce((a,b)=>a+b,0),/^zh/.test(locale)?' 人':''):labels[1];ribbon();
+  }
+  for(const block of stats){
+   const record=d?.[block.dataset.counts];
+   for(const el of block.querySelectorAll('[data-total]')){
+    const field=el.dataset.total;
+    const unit=/^zh/.test(locale)?(field==='online'?' 人':field==='plays'?' 人次':' 次'):'';
+    el.textContent=fmt(record?.[field],unit);
+   }
+  }
+ }
+ async function update(){
+  clearTimeout(timer);
+  if(document.hidden||active)return;
+  active=true;
+  try{
+   const r=await fetch(api+'/counts',{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!r.ok)throw Error();
+   render(await r.json());
+  }catch{render(null)}finally{active=false;timer=setTimeout(update,300000)}
+ }
+ document.addEventListener('visibilitychange',update);
+ addEventListener('pageshow',e=>{if(e.persisted)update()});
+ update();
+}
+mountCounters();
 if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver||!window.crypto?.getRandomValues)return;
 const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
 const date=()=>formatter.format(Date.now());
