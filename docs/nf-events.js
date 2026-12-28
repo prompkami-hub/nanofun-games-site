@@ -12,7 +12,7 @@ function demo({data:n,seeds,now,epoch}){
  const style=document.createElement('style');
  style.textContent='.nf-example{font-family:system-ui,sans-serif;color:#fff4db;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;line-height:1.3;text-align:center;font-size:14px;letter-spacing:0}.nf-example div{flex:1;white-space:nowrap}.nf-example div+div{border-left:1px solid #dec89b44}.nf-example b{display:block;font:600 clamp(19px,2.35vw,32px)/1.45 Georgia,serif;color:#ffe2a4;font-variant-numeric:tabular-nums}.nf-example .light:before{display:inline-block;content:"";width:7px;height:7px;background:#7beabd;border-radius:50%;margin:0 7px 3px 0;box-shadow:0 0 10px #56d7a6}#download .nf-example{width:min(100%,720px);border-block:1px solid #dec89b55;gap:6px;margin:0 auto 28px;padding:16px 0;background:linear-gradient(90deg,transparent,#09162280,transparent)}#download .heading:has(+.nf-example){margin-bottom:15px}#entry .nf-eg,#tools .nf-eg{color:#bff1d9;font:600 13px/1.25 system-ui;letter-spacing:0;white-space:nowrap}#entry .nf-eg{display:block;text-align:center;margin:4px 0 9px}#tools .nf-eg{padding:0 6px}#entry .nf-eg:before,#tools .nf-eg:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7beabd;margin:0 6px 1px 0}@media(max-width:650px){#tools .nf-eg{display:none}.nf-example{font-size:12px}}';
  document.head.append(style);
- const numbers=n.map(a=>a.toLocaleString(locale));
+ const numbers=n.map(a=>'~'+a.toLocaleString(locale));
  if(onGame){
   for(const id of ['entry','tools']){
    const badge=document.createElement('span');badge.className='nf-eg';badge.textContent=numbers[0]+' 人在线';
@@ -48,8 +48,8 @@ function demo({data:n,seeds,now,epoch}){
    n[2]+=30+Math.floor(next(2)*1971);
    calendar++;
   }
-  document.querySelectorAll('.nf-eg').forEach(e=>e.textContent=n[0].toLocaleString(locale)+' 人在线');
-  document.querySelectorAll('.nf-example b').forEach((e,i)=>e.textContent=n[i].toLocaleString(locale));
+  document.querySelectorAll('.nf-eg').forEach(e=>e.textContent='~'+n[0].toLocaleString(locale)+' 人在线');
+  document.querySelectorAll('.nf-example b').forEach((e,i)=>e.textContent='~'+n[i].toLocaleString(locale));
   timer=setTimeout(refresh,period-t%period+10);
  }
  refresh();
@@ -86,14 +86,43 @@ function mountCounters(){
    return [id,{online,plays,downloads}];
   }
  });
- const note=/^en/i.test(locale)?'Randomized estimates':/^ja/i.test(locale)?'ランダム推計':/Hant|TW/i.test(locale)?'隨機估算':'随机估算';
+ const [note,about]=/^en/i.test(locale)?['All platforms','~ marks simulated figures generated from preset ranges. They are not live counts from individual platforms.']:
+  /^ja/i.test(locale)?['全プラットフォーム','~ は設定範囲内で乱数を用いて生成した参考値です。各サービスの実測値の合計ではありません。']:
+  /Hant|TW/i.test(locale)?['全平台','~ 表示參考值。數字在設定範圍內隨機生成，並非各平台實測數據的加總。']:
+  ['全平台','~ 表示参考值。数字在设定范围内随机生成，并非各平台实测数据的加总。'];
+ const info=document.createElement('div');
+ info.className='nf-counts-explainer';info.id='nf-counts-explainer';info.hidden=true;
+ info.setAttribute('role','tooltip');info.textContent=about;document.body.append(info);
+ let anchor;
+ function dismiss(){
+  if(anchor)anchor.setAttribute('aria-expanded','false');
+  info.hidden=true;anchor=null;
+ }
+ function toggle(el){
+  if(anchor===el)return dismiss();
+  dismiss();anchor=el;el.setAttribute('aria-expanded','true');info.hidden=false;
+  const pos=el.getBoundingClientRect(),pad=10,top=pos.bottom+6;
+  info.style.left=Math.max(pad,Math.min(innerWidth-info.offsetWidth-pad,pos.left+(pos.width-info.offsetWidth)/2))+'px';
+  info.style.top=Math.max(pad,top+info.offsetHeight+pad<=innerHeight?top:pos.top-info.offsetHeight-6)+'px';
+ }
+ function explain(el){
+  el.classList.add('nf-counts-help');el.tabIndex=0;el.setAttribute('role','button');
+  el.setAttribute('aria-describedby',info.id);el.setAttribute('aria-expanded','false');
+  const open=e=>{e.preventDefault();e.stopPropagation();toggle(el)};
+  el.addEventListener('click',open);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e)});
+ }
+ for(const block of stats)explain(block);
+ document.addEventListener('pointerdown',e=>{if(anchor&&!anchor.contains(e.target))dismiss()},true);
+ document.addEventListener('keydown',e=>{if(anchor&&e.key==='Escape'){e.stopPropagation();dismiss()}},true);
+ addEventListener('resize',dismiss);addEventListener('scroll',dismiss,{passive:true});
  let total=labels[1],timer;
- const fmt=(n,unit)=>Number.isSafeInteger(n)&&n>=0?n.toLocaleString(locale)+unit:labels[1];
+ const fmt=(n,unit)=>Number.isSafeInteger(n)&&n>=0?'~'+n.toLocaleString(locale)+unit:labels[1];
  function ribbon(){
   const brand=document.querySelector('.classics-brand>span');
   if(!brand)return;
   let badge=brand.querySelector('.nf-ribbon-info');
-  if(!badge){badge=document.createElement('span');badge.className='nf-ribbon-info';brand.append(badge)}
+  if(!badge){badge=document.createElement('span');badge.className='nf-ribbon-info';explain(badge);brand.append(badge)}
   const text=total+' '+labels[0]+' · '+note;
   if(badge.textContent!==text)badge.textContent=text;
  }
