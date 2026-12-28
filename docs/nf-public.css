@@ -14,3 +14,11 @@ html.nf-owner-view .nf-public{display:none!important}
 @media(max-width:900px){#tools .nf-public.nf-status{display:none}.nf-public.nf-numbers{font-size:12px}.subtitle .nf-public.nf-status{font-size:11px;padding:2px 7px;margin-inline-start:8px}}
 @media(max-width:940px),(max-height:560px){#nf .classics-brand .nf-ribbon-info{font-size:11px;margin-top:3px}#nf .classics-brand:has(.nf-ribbon-info) small{display:none}}
 @media(max-height:540px) and (orientation:landscape){#entry .nf-public.nf-status{margin:0 auto 4px;font-size:11px}}
+
+.nf-public.nf-numbers small{grid-column:1/-1;color:#eacfa2;font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.03em;padding-bottom:6px}
+.home .game-route .nf-numbers{width:100%;margin:auto 0 0;padding:10px 3px;align-items:center;font-size:12px;border-bottom:0}
+.home .game-route .nf-numbers b{font:600 clamp(15px,1.1vw,18px)/1.45 Georgia,serif}
+.home .game-route .nf-numbers small{font-size:11px}
+.home .game-route .nf-numbers [data-total=online]:before{display:none}
+html:lang(en) .game-route .nf-numbers,html:lang(ja) .game-route .nf-numbers{font-size:10px}
+@media(max-width:600px){.subtitle .nf-public.nf-status{display:flex;width:fit-content;margin:6px auto 0}.nf-public.nf-numbers{margin-bottom:16px;padding:10px 0}#nf .classics-brand .nf-ribbon-info{font-size:10px}}
