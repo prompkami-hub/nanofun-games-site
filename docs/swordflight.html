@@ -55,4 +55,4 @@ function show(cn){
  const btn=document.getElementById('lang');btn.textContent=cn?'English':'中文';btn.onclick=()=>show(!cn);
 }
 show((new URLSearchParams(location.search).get('lang')||(pref&&pref!=='auto'?pref:navigator.language)).startsWith('zh'))
-</script></body></html>
+</script><script defer src="/nf-events.js?v=1"></script></body></html>
