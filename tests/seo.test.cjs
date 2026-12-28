@@ -45,7 +45,13 @@ for(const [i,[lang,code,,dir]] of languages.entries()){
       assert.ok(html.includes('href="'+game.downloadUrl+'"'))
       assert.equal(game.offers.price,0)
       assert.equal((html.match(/href="[^"]+\.zip"/g)||[]).length,slug.endsWith("xianjian/")?2:1)
-      assert.equal((html.match(/<button [^>]+disabled[^>]*>H5 · [^<]+<\/button>/g)||[]).length,1)
+      const route=slug.split('/')[1]
+      const suffix=dir?'?lang='+dir.slice(0,-1):''
+      const start=html.split('id="download"')[1].match(/<a [^>]*data-h5="([^"]+)"[^>]*href="([^"]+)"[^>]*>/g)
+      assert.equal(start?.length,1)
+      assert.ok(start[0].includes('data-h5="'+route+'"'))
+      assert.ok(start[0].includes('href="https://nanofun-classics-pilot.nanofungames.workers.dev/'+route+'/'+suffix+'"'))
+      assert.doesNotMatch(start[0],/disabled|target="_blank"/)
       assert.equal(html.match(/href="#download"/g).length,2)
       assert.ok(html.indexOf('id="download"')>html.indexOf('id="faq"'))
     }else assert.equal(graph.find(g=>g['@type']==='CollectionPage').mainEntity.itemListElement.length,5)

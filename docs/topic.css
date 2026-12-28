@@ -32,3 +32,50 @@ header .nf-logo img,footer .nf-logo img{margin:0;filter:none}
 @media(max-width:500px){.nf-creator img{width:66px;height:66px}.nf-creator h3{font-size:18px}.nf-creator p{font-size:14px}header .nf-logo{--nf-size:19px}.nf-window{height:100dvh}.nf-extra button{min-height:44px}}
 
 .game-routes .game-route:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Keep browser play first in reading and keyboard order. */
+.feature .nf-downloads .nf-play-now{
+ background:linear-gradient(120deg,color-mix(in srgb,var(--halo) 53%,#0e252c) 0%,#0b1b22f7 100%)!important
+}
+.feature .nf-downloads h3{flex-wrap:wrap;row-gap:8px}
+.feature .nf-downloads h3 span{white-space:nowrap}
+.nf-downloads .nf-play-now h3 span{color:#bff9df;border-color:#9aded067;background:#11372d73}
+.nf-downloads .nf-play-tips{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}
+.nf-downloads .nf-play-tips li{display:flex;align-items:flex-start;gap:10px;font:15px/1.55 system-ui,sans-serif;color:#e0eee9}
+.nf-downloads .nf-play-tips .ico{display:block;flex:none;width:20px;height:20px;margin-top:2px;color:#9ce8cd}
+.nf-downloads .nf-play-info{display:flex;align-items:center;gap:22px;margin-block:auto}
+.nf-downloads .nf-play-info figure{margin:0;flex-shrink:0;text-align:center}
+.nf-downloads .nf-play-info img{display:block;image-rendering:pixelated;max-width:none;border-radius:7px}
+.nf-downloads .nf-play-info figcaption{font:14px/1.4 system-ui,sans-serif;color:#d0f1e6;margin-top:6px}
+.feature .nf-downloads article>.btn{margin:17px 0 3px}
+.feature .nf-downloads .release-file{margin-bottom:0}
+.feature .nf-downloads .nf-hash summary{padding:12px 0}
+.feature .nf-downloads .nf-hash{margin-top:0}
+@media(max-width:1023px){.nf-downloads .nf-play-info figure{display:none}.nf-downloads .nf-play-info{margin-block:0}.nf-downloads .nf-play-tips{margin:0}}
+
+.nf-downloads [data-h5] .ico{display:block;width:22px;height:22px}
+.nf-downloads .btn:focus-visible{outline:3px solid white;outline-offset:4px}
+@media (max-width:820px){
+ .feature .nf-downloads .nf-play-now{padding:18px 16px}
+ .feature .nf-downloads h3{font-size:22px;column-gap:9px}
+ .feature .nf-downloads .release-win .btn{height:auto;min-height:50px;white-space:normal;line-height:1.35;padding:9px 8px;text-align:center}
+ .nf-downloads .nf-play-tips{gap:8px}
+ .feature .nf-downloads .nf-play-now>p{margin-bottom:12px}
+ .feature #download .heading{margin-bottom:18px}
+ .feature #download{padding-top:24px}
+ .nf-downloads .nf-play-tips li{font-size:14px}
+ .feature .nf-downloads [data-h5]{min-height:50px}
+}
+@media (max-height:510px) and (orientation:landscape) and (max-width:1100px){
+ .feature #download{padding-top:16px}
+ .feature #download .heading{margin-bottom:14px}
+ .feature #download .heading h2{font-size:30px;margin-block:0}
+ .feature #download .heading .kicker,.feature #download .heading p{display:none}
+ .feature .release-grid.nf-downloads article{padding:14px 18px}
+ .feature .nf-downloads h3{font-size:20px}
+ .feature .nf-downloads .nf-play-now>p{font-size:14px;line-height:1.45;margin:8px 0 10px}
+ .feature .nf-downloads .nf-play-tips{gap:4px;margin-bottom:0}
+ .feature .nf-downloads .nf-play-tips li{font-size:13px}
+ .feature .nf-downloads .nf-play-tips .ico{width:16px;height:16px}
+ .feature .nf-downloads article.nf-play-now [data-h5]{margin-top:12px}
+}

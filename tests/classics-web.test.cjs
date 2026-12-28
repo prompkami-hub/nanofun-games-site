@@ -19,7 +19,7 @@ test('Checkout binds the correct active NanoFun links to the verified account, a
  await api.refresh()
  assert.throws(()=>api.checkoutUrl('vip_month'))
 })
-test('Classics offers only the published Windows builds with matching checksums, mobile is disabled and local assets resolve',()=>{
+test('Classics pairs playable H5 links with verified Windows downloads and keeps native mobile packages disabled',()=>{
  const builds={
    'xianjian/':['SwordAndFairy','c9175aefe8c20be2399b1132258716b4bc2555d70708825b52fb291a1f6dce52','0.3.0'],
    'stoneage/':['StoneAge001','634db2e1771b50c098fc2e957a371c822fc17b05816d722fad7e571561e42951','1.0.1'],
@@ -51,7 +51,8 @@ test('Classics offers only the published Windows builds with matching checksums,
    assert.ok(s.indexOf('id="faq"')>0&&s.indexOf('id="download"')>s.indexOf('id="faq"'))
    assert.doesNotMatch(bottom,/<section\b/)
    assert.equal((s.match(/href="#download"/g)||[]).length,2)
-   assert.match(bottom,/<button [^>]*disabled[^>]*>H5 · 即将开放<\/button>/)
+   assert.ok(bottom.indexOf('data-h5=') > 0 && bottom.indexOf('data-h5=') < bottom.indexOf('data-windows='))
+   assert.doesNotMatch(bottom,/H5 · 即将开放|data-h5=[^>]*disabled/)
    assert.doesNotMatch(bottom,/\.apk|\.ipa|sandbox\.js|data-nf-action/)
  }else{
    assert.doesNotMatch(s,/releases\/download|data-windows=/)
