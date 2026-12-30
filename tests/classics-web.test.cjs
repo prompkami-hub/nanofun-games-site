@@ -83,6 +83,31 @@ test('Classics pairs playable H5 links with verified Windows downloads and keeps
  assert.match(live,/初代支持者/)
  assert.match(live,/9\.99 USD \/ 月/)
 })
+test('Classic play and download shortcuts stay paired and localized on each slide, card and feature',()=>{
+ for(const locale of ['', 'en/', 'ja/', 'zh-hant/']){
+  const root='docs/'+locale+'classics/'
+  const hub=read(root+'index.html')
+  const header=page=>page.match(/<nav id="menu">([\s\S]+?)<\/nav>/)[1]
+  const row=(page,cls)=>page.split('class="'+cls+'">')[1].split('</div>')[0]
+  function pair(content,url,download,label){
+   const links=Array.from(content.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g),m=>m[1])
+   assert.deepEqual(links,[url,download],locale+label)
+  }
+  for(const game of ['xianjian','stoneage','crossgate','wuxia','qunxia']){
+   const feature=read(root+game+'/index.html')
+   const url=feature.split('data-h5="'+game+'"')[1].match(/href="([^"]+)"/)[1]
+   assert.equal(url,'https://nanofun-classics-pilot.nanofungames.workers.dev/'+game+'/'+(locale?'?lang='+locale.slice(0,-1):''))
+   const slide=hub.split('data-game="'+game+'"')[1].split('</article>')[0]
+   const card=hub.split('class="game-route" data-game="'+game+'"')[1].split('</article>')[0]
+   pair(row(slide,'ctas'),url,game+'/#download',game+' slide')
+   pair(row(card,'route-links'),url,game+'/#download',game+' card')
+   pair(row(feature,'ctas'),url,'#download',game+' feature')
+   assert.ok(header(feature).includes('href="'+url+'">'))
+   assert.ok(slide.includes('href="'+game+'/" class="more-game"'))
+   if(game==='xianjian')assert.ok(header(hub).includes('href="'+url+'" data-active-play'))
+  }
+ }
+})
 test('Windows support links describe the one-time coffee gift before sign-in and leave the normal wallet intact',()=>{
  const html=read('docs/index.html').split('id="wallet-dialog"')[1].split('</dialog>')[0]
  assert.ok(html.indexOf('nf-coffee-summary')<html.indexOf('id="email-form"'))

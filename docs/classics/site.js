@@ -8,8 +8,9 @@ const slides = $$('.slide')
 let selected=slides.findIndex(slide=>slide.classList.contains('on'))
 function series(key) {
   // The header follows the game selected in the hero or the gallery.
-  const target = $('.slide[data-game="'+key+'"] a[href$="#download"]')
-  if(target)$('[data-active-download]').href=target.href
+  const slide = $('.slide[data-game="'+key+'"]')
+  $('[data-active-download]').href=slide.querySelector('a[href$="#download"]').href
+  $('[data-active-play]').href=slide.querySelector('[data-web-play]').href
   $$('[data-series]').forEach(el=>el.hidden=el.dataset.series!==key)
   pressed('[data-series-btn]',$(`[data-series-btn="${key}"]`))
 }
